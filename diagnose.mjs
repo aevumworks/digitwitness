@@ -1,0 +1,50 @@
+import { reference } from './reference.mjs';
+
+const compact = parts => parts.map(({type,value})=>({type,value}));
+const equal = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+const decimal = /^([+-]?)(\d+)(?:\.(\d+))?$/u;
+
+function representation(value) {
+  const m=decimal.exec(value);
+  if (!m) return null;
+  const [,sign,integer,fraction='']=m;
+  return [sign==='-'?'-':'',integer.replace(/^0+(?=\d)/u,''),fraction.replace(/0+$/u,'')].join(':');
+}
+
+function formatArgument(observation, locale, options) {
+  if (!observation || typeof observation.text!=='string') throw new TypeError('expected captured argument text');
+  const {kind,text}=observation;
+  if (kind==='string') return reference(text,locale,options);
+  let value;
+  if (kind==='bigint' && /^[+-]?\d+$/u.test(text)) value=BigInt(text);
+  else if (kind==='number') {
+    value=Number(text);
+    if (!Number.isFinite(value) || (text!=='-0' && String(value)!==text))
+      throw new TypeError('expected finite Number with its canonical String(value), or -0');
+  } else throw new TypeError('invalid captured argument');
+  return compact(new Intl.NumberFormat(locale,options).formatToParts(value));
+}
+
+export function diagnose({input,locale='en-US',options={},argument,parts,visible,accessible}) {
+  const expectedParts=compact(reference(input,locale,options));
+  const expected=expectedParts.map(p=>p.value).join('');
+  const result={expected,expectedParts};
+  if (argument===undefined || argument===null) return {...result,first:'insufficient_evidence',missing:'argument'};
+  const argumentParts=formatArgument(argument,locale,options);
+  const ra=representation(input),rb=representation(argument.text);
+  result.observedArgument=argument;
+  result.argumentTextValueChanged=ra!==null && rb!==null ? ra!==rb : null;
+  if (!equal(expectedParts,argumentParts)) return {...result,first:'input_coercion',argumentParts};
+  if (parts===undefined || parts===null) return {...result,first:'insufficient_evidence',missing:'parts'};
+  if (!Array.isArray(parts) || !parts.every(p=>p && typeof p.type==='string' && typeof p.value==='string'))
+    throw new TypeError('invalid observed formatter parts');
+  if (!equal(expectedParts,compact(parts))) return {...result,first:'formatter_parts'};
+  if (visible===undefined || visible===null) return {...result,first:'insufficient_evidence',missing:'visible'};
+  if (typeof visible!=='string') throw new TypeError('expected visible logical text');
+  if (visible!==expected) return {...result,first:'visible_text'};
+  if (accessible===undefined || accessible===null)
+    return {...result,first:'insufficient_evidence',missing:'accessible'};
+  if (typeof accessible!=='string') throw new TypeError('expected accessible name');
+  if (accessible!==expected) return {...result,first:'accessible_name'};
+  return {...result,first:'none'};
+}

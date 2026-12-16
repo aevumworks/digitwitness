@@ -1,0 +1,62 @@
+[
+  {
+    "id": "unchanged",
+    "expected": "none",
+    "predicted": "none",
+    "locale": "en-US"
+  },
+  {
+    "id": "astral_clean",
+    "expected": "none",
+    "predicted": "none",
+    "locale": "en-u-nu-mathbold"
+  },
+  {
+    "id": "arabic_clean",
+    "expected": "none",
+    "predicted": "none",
+    "locale": "ar-EG-u-nu-arab"
+  },
+  {
+    "id": "coercion_both_channels_agree",
+    "expected": "input_coercion",
+    "predicted": "input_coercion",
+    "locale": "en-US"
+  },
+  {
+    "id": "different_argument_same_display",
+    "expected": "none",
+    "predicted": "none",
+    "locale": "en-US"
+  },
+  {
+    "id": "utf16_slots",
+    "expected": "visible_text",
+    "predicted": "visible_text",
+    "locale": "en-u-nu-mathbold"
+  },
+  {
+    "id": "ascii_only_digit_cast",
+    "expected": "visible_text",
+    "predicted": "visible_text",
+    "locale": "ar-EG-u-nu-arab"
+  },
+  {
+    "id": "stale_accessibility",
+    "expected": "accessible_name",
+    "predicted": "accessible_name",
+    "locale": "en-US"
+  },
+  {
+    "id": "carry_then_rejoin",
+    "expected": "formatter_parts",
+    "predicted": "formatter_parts",
+    "locale": "en-US"
+  },
+  {
+    "id": "missing_visible",
+    "expected": "insufficient_evidence",
+    "predicted": "insufficient_evidence",
+    "locale": "en-US"
+  }
+]

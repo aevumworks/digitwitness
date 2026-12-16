@@ -1,0 +1,38 @@
+{
+  "repo": "daformat/react-number-flow-input",
+  "commit": "e9b83a4ed3efadd2d55291c0ca878e4381c2ccb5",
+  "node": "v24.24.0",
+  "icu": "78.3",
+  "locale": "en-US",
+  "autoAddLeadingZero": false,
+  "separators": {
+    "decimal": ".",
+    "group": ","
+  },
+  "rows": [
+    {
+      "input": "0.9999",
+      "raw": "0.9999",
+      "intlOnly": "1",
+      "formatted": "1.9999",
+      "unformatted": "0.9999",
+      "preserved": false
+    },
+    {
+      "input": "999.9995",
+      "raw": "999.9995",
+      "intlOnly": "1,000",
+      "formatted": "1,000.9995",
+      "unformatted": "999.9995",
+      "preserved": false
+    },
+    {
+      "input": "999.9994",
+      "raw": "999.9994",
+      "intlOnly": "999.999",
+      "formatted": "999.9994",
+      "unformatted": "999.9994",
+      "preserved": true
+    }
+  ]
+}
