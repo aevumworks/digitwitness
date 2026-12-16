@@ -9,23 +9,47 @@ parts, the text assembled by the visible layer, and the accessible name.
 The first observed divergence is more actionable than a final string
 inequality. This is a diagnostic tool, not another UI component or parser.
 
+## Try it in under a minute
+
+Use Node.js 24 with full ICU (tested on 24.24.0). No npm install, browser
+or network needed after cloning.
+
+```sh
+git clone https://github.com/aevumworks/digitwitness.git
+cd digitwitness
+node diagnose-cli.mjs examples/rounded-integer.json
+```
+
+Look for **`"first": "input_coercion"`**. The intended integer ends in 3,
+but the JS Number passed to the formatter already ends in 2. Both the
+display and accessible name agree on that wrong value. Check for early
+conversion to Number **before** debugging the UI. Preserve the exact
+decimal string or use BigInt for integer data when appropriate.
+
+To investigate your own widget, copy [the sample](examples/rounded-integer.json)
+and replace its fields with observations from the **same update**. Keep
+the intended value in `input` as a string. Omit unknown observations rather
+than inventing them. Run `node diagnose-cli.mjs my-capture.json` or pipe
+one JSON observation to stdin. Avoid sharing reports containing private data.
+
+| `first` | Next check |
+| --- | --- |
+| `input_coercion` | Compare the captured argument, including type, with the input. |
+| `formatter_parts` | Compare the actual locale, options and parts with `expectedParts`. |
+| `visible_text` | Inspect how the output tokens are joined or transformed. |
+| `accessible_name` | Check the computed name for stale or different wording. |
+| `insufficient_evidence` | Capture the field named in `missing`. |
+| `none` | No observed difference in this sample; not proof of UI correctness. |
+
+Exit 0 means the report was generated, **not** that all values agreed.
+Invalid input returns 2. Intentional rounding that produces the same result
+under the declared policy is not a visible error.
+
 ```sh
 node --test
 node probes.mjs
 node intl-sweep.mjs
-node diagnose-cli.mjs <<'JSON'
-{"input":"9007199254740993","locale":"en-US","options":{"useGrouping":false},
- "argument":{"kind":"number","text":"9007199254740992"},
- "parts":[{"type":"integer","value":"9007199254740992"}],
- "visible":"9007199254740992","accessible":"9007199254740992"}
-JSON
 ```
-
-Both outputs in that example are wrong even though they agree. The replayed
-argument no longer produces the declared formatter result, so the first
-divergence is `input_coercion`. A changed argument that still renders
-identically under the explicit rounding policy is **not** called a visible
-error. Missing earlier evidence cannot be filled from later differences.
 
 ## Reproducible development cases
 

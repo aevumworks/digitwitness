@@ -1,0 +1,9 @@
+{
+  "input": "9007199254740993",
+  "locale": "en-US",
+  "options": {"useGrouping": false},
+  "argument": {"kind": "number", "text": "9007199254740992"},
+  "parts": [{"type": "integer", "value": "9007199254740992"}],
+  "visible": "9007199254740992",
+  "accessible": "9007199254740992"
+}
