@@ -41,6 +41,13 @@ one JSON observation to stdin. Avoid sharing reports containing private data.
 | `insufficient_evidence` | Capture the field named in `missing`. |
 | `none` | No observed difference in this sample; not proof of UI correctness. |
 
+For `visible_text` and `accessible_name`, `textDifference` reports the
+first differing logical position as a zero-based `codePointIndex` (not a
+UTF-16 offset) with `expected` and `observed` Unicode labels. For example,
+French grouping changed to an ordinary space is index 1,
+`U+202F` → `U+0020`. A `null` label means that string ended. This is a
+positional comparison, not a glyph position or an edit-distance alignment.
+
 Exit 0 means the report was generated, **not** that all values agreed.
 Invalid input returns 2. Intentional rounding that produces the same result
 under the declared policy is not a visible error.

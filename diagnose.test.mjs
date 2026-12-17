@@ -112,3 +112,37 @@ test('CLI diagnoses a JSON observation without parsing the source decimal as a N
   assert.equal(result.first, 'input_coercion');
   assert.equal(result.expected, unsafe);
 });
+
+test('visible differences distinguish an invisible separator from a wrong digit', () => {
+  const o = capture('1234', '1234', {}, 'fr-FR');
+  assert.equal(o.visible, '1\u202f234');
+  for (const [visible, witness] of [
+    ['1 234', {codePointIndex: 1, expected: 'U+202F', observed: 'U+0020'}],
+    ['1\u202f235', {codePointIndex: 4, expected: 'U+0034', observed: 'U+0035'}],
+  ]) {
+    const result = diagnose({...o, visible, accessible: null});
+    assert.equal(result.first, 'visible_text');
+    assert.deepEqual(result.textDifference, witness);
+  }
+});
+
+test('accessible witness uses code points rather than UTF-16 offsets', () => {
+  const o = capture('120.5', '120.5', {}, 'en-u-nu-mathbold');
+  const chars = Array.from(o.accessible);
+  assert.equal(chars.slice(0,4).join('').length, 7);
+  const result = diagnose({...o, accessible: chars.slice(0,4).join('')+'𝟔'});
+  assert.equal(result.first, 'accessible_name');
+  assert.deepEqual(result.textDifference,
+    {codePointIndex: 4, expected: 'U+1D7D3', observed: 'U+1D7D4'});
+});
+
+test('a trailing bidi mark and end of string are distinguishable', () => {
+  const o = capture('84');
+  assert.deepEqual(diagnose({...o, accessible: o.accessible+'\u200f'}).textDifference,
+    {codePointIndex: 2, expected: null, observed: 'U+200F'});
+  assert.deepEqual(diagnose({...o, visible: '8'}).textDifference,
+    {codePointIndex: 1, expected: 'U+0034', observed: null});
+  assert.equal('textDifference' in diagnose({...o, visible: undefined}), false);
+  assert.equal('textDifference' in diagnose({...o, parts: []}), false);
+  assert.equal('textDifference' in diagnose(o), false);
+});

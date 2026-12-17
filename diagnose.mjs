@@ -25,6 +25,19 @@ function formatArgument(observation, locale, options) {
   return compact(new Intl.NumberFormat(locale,options).formatToParts(value));
 }
 
+function firstTextDifference(expected, observed) {
+  const a=expected[Symbol.iterator](), b=observed[Symbol.iterator]();
+  const label=c=>c===undefined ? null :
+    'U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
+  for (let codePointIndex=0;;codePointIndex++) {
+    const left=a.next(), right=b.next();
+    if (left.done && right.done) return null;
+    if (left.value!==right.value) return {
+      codePointIndex, expected:label(left.value), observed:label(right.value),
+    };
+  }
+}
+
 export function diagnose({input,locale='en-US',options={},argument,parts,visible,accessible}) {
   const expectedParts=compact(reference(input,locale,options));
   const expected=expectedParts.map(p=>p.value).join('');
@@ -41,10 +54,10 @@ export function diagnose({input,locale='en-US',options={},argument,parts,visible
   if (!equal(expectedParts,compact(parts))) return {...result,first:'formatter_parts'};
   if (visible===undefined || visible===null) return {...result,first:'insufficient_evidence',missing:'visible'};
   if (typeof visible!=='string') throw new TypeError('expected visible logical text');
-  if (visible!==expected) return {...result,first:'visible_text'};
+  if (visible!==expected) return {...result,first:'visible_text',textDifference:firstTextDifference(expected,visible)};
   if (accessible===undefined || accessible===null)
     return {...result,first:'insufficient_evidence',missing:'accessible'};
   if (typeof accessible!=='string') throw new TypeError('expected accessible name');
-  if (accessible!==expected) return {...result,first:'accessible_name'};
+  if (accessible!==expected) return {...result,first:'accessible_name',textDifference:firstTextDifference(expected,accessible)};
   return {...result,first:'none'};
 }
