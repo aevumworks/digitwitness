@@ -214,3 +214,21 @@ may still be sensitive.
 The real SQLite integration is in `json-id-witness.test.mjs`.
 This is known JavaScript numeric behavior exhibited at a data handoff,
 not a SQLite bug or a claim about arbitrary identifier formats.
+
+### Exact identity even without collisions
+
+Use `--require-exact-ids` to additionally require that each Number
+represents the original mathematical integer exactly (not merely that
+distinct keys stay distinct). In a separate synthetic SQLite table,
+the three keys 42, 9007199254740993 and 9223372036854775807 produce
+three distinct Number keys, but converting those Numbers back to exact
+integers matches only one of the three source keys. The default
+collision audit exits 0; the strict audit exits 1 and reports changed
+zero-based row indices 1 and 2. Exact integers beyond the safe-integer
+range, such as 9007199254740992, still pass when representable.
+The flag checks integer value, not decimal spelling, and does not
+verify a particular application join or recover a lost original token.
+
+```sh
+node json-id-witness.mjs examples/sqlite-numeric-ids.json id --require-exact-ids
+```
