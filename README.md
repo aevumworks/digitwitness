@@ -11,8 +11,9 @@ inequality. This is a diagnostic tool, not another UI component or parser.
 
 ## Try it in under a minute
 
-Use Node.js 24 with full ICU (tested on 24.24.0). No npm install, browser
-or network needed after cloning.
+Use a supported Node.js runtime with full ICU. Tested on Node 22.24.0
+and 24.24.0 (both ICU 78.3). No npm install, browser or network needed
+after cloning.
 
 ```sh
 git clone https://github.com/aevumworks/digitwitness.git
@@ -147,6 +148,14 @@ UTF-16-unit decoding; the mapped code-point baseline passed this entire
 probe. Han decimal glyphs are a concrete reason not to assume that
 every localized digit has Unicode category Nd. These are probes, **not**
 78 observed product failures or guaranteed results for another engine.
+
+A separate Linux x64 compatibility run using the official
+[Node 22.24.0 distribution](https://nodejs.org/en/blog/release/v22.24.0)
+(checksum matched) passed all 45 tests, as did Node 24.24.0. The CLI sample
+and JSON-source reports matched exactly; the live 78-system sweep matched
+except for runtime metadata. Both runtime builds use the same ICU 78.3 /
+CLDR 48.0, so this is not an ICU-version comparison or a guarantee for all
+Node 22 versions or platforms.
 
 ## Pinned real formatter replay
 
