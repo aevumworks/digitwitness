@@ -1,0 +1,9 @@
+{
+  "input": ["9007199254740992", "9007199254740993"],
+  "locale": "en-US",
+  "options": {"useGrouping": false, "maximumFractionDigits": 0},
+  "arguments": [
+    {"kind": "number", "text": "9007199254740992"},
+    {"kind": "number", "text": "9007199254740992"}
+  ]
+}
