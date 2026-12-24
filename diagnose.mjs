@@ -2,13 +2,20 @@ import { reference } from './reference.mjs';
 
 const compact = parts => parts.map(({type,value})=>({type,value}));
 const equal = (a,b) => JSON.stringify(a) === JSON.stringify(b);
-const decimal = /^([+-]?)(\d+)(?:\.(\d+))?$/u;
+const decimal = /^([+-]?)(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/u;
 
 function representation(value) {
   const m=decimal.exec(value);
   if (!m) return null;
-  const [,sign,integer,fraction='']=m;
-  return [sign==='-'?'-':'',integer.replace(/^0+(?=\d)/u,''),fraction.replace(/0+$/u,'')].join(':');
+  // Exponents only reach this function from an already validated canonical
+  // finite Number capture. The intended input and string/BigInt captures
+  // still have fixed-point syntax. Compare decimal text, not binary bits.
+  const [,sign,integer,fraction='',exponent='0']=m;
+  const digits=(integer+fraction).replace(/^0+/u,'');
+  if (!digits) return [sign==='-'?'-':'','0',0].join(':');
+  const coefficient=digits.replace(/0+$/u,'');
+  const power=Number(exponent)-fraction.length+digits.length-coefficient.length;
+  return [sign==='-'?'-':'',coefficient,power].join(':');
 }
 
 function formatArgument(observation, locale, options) {

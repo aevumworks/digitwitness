@@ -125,7 +125,12 @@ correctness has been established.
   differently under the declared policy, not proof of a particular code
   path or that a later layer could not have recovered the digits.
   `argumentTextValueChanged` compares recorded plain-decimal text after
-  normalization; it does not reconstruct an arbitrary IEEE-754 value.
+  normalization, including the scientific notation used by canonical
+  Number strings; it does not reconstruct an arbitrary IEEE-754 value.
+  For example, a capture of `1e+21` agrees with
+  `1000000000000000000000` but differs from
+  `1000000000000000000001`. A difference can still be hidden by the
+  declared display rounding policy. Fixed-point input syntax is unchanged.
 - A formatting-token comparison may detect a parts mismatch even when the
   concatenated text agrees. Missing fields return insufficient evidence
   unless a prior stage already diverged. No API keys, external calls, or

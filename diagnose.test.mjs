@@ -146,3 +146,31 @@ test('a trailing bidi mark and end of string are distinguishable', () => {
   assert.equal('textDifference' in diagnose({...o, parts: []}), false);
   assert.equal('textDifference' in diagnose(o), false);
 });
+
+
+test('canonical scientific Number captures retain exact decimal-text comparison', () => {
+  const cases = [
+    ['1000000000000000000000', '1e+21', false, 'none'],
+    ['1000000000000000000001', '1e+21', true, 'input_coercion'],
+    ['-1000000000000000000001', '-1e+21', true, 'input_coercion'],
+    ['0.0000001000', '1e-7', false, 'none'],
+    ['0.000000100000000000000001', '1e-7', true, 'none'],
+    ['-0.000000100000000000000001', '-1e-7', true, 'none'],
+  ];
+  for (const [input, spelling, changed, first] of cases) {
+    const o = capture(input, Number(input), {useGrouping: false, maximumFractionDigits: 20});
+    assert.equal(o.argument.text, spelling, input);
+    const d = diagnose(o);
+    assert.equal(d.argumentTextValueChanged, changed, input);
+    assert.equal(d.first, first, input);
+  }
+});
+
+test('scientific capture support does not relax fixed-point inputs or canonical Numbers', () => {
+  const o = capture('1000000000000000000000', 1e21);
+  assert.throws(() => diagnose({...o, input: '1e+21'}), TypeError);
+  assert.throws(() => diagnose({...o, argument: {kind:'number', text:'1e21'}}), TypeError);
+  assert.throws(() => diagnose({...o, argument: {kind:'string', text:'1e+21'}}), TypeError);
+  assert.equal(diagnose(capture('-0.0000', -0)).argumentTextValueChanged, false);
+  assert.equal(diagnose(capture('-0.0000', 0)).argumentTextValueChanged, true);
+});
