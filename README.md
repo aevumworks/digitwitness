@@ -164,3 +164,39 @@ node replay-input.mjs /tmp/number-flow-input | diff -u observed-formatter.json -
 This optional harness imports only two hash-checked upstream TypeScript
 files; no installed upstream dependencies, vendored source, or changed
 upstream files. The recorded reports were generated on Node 24.24.0.
+
+## Integer identity can collapse even when the row count is unchanged
+
+The previous probe checks one value before formatting. A separate
+data-delivery diagnostic checks the number of distinct integer
+identifiers preserved when a JSON array is read using JavaScript Number.
+
+```sh
+node json-id-witness.mjs examples/sqlite-numeric-ids.json id
+```
+
+This source fixture was actually exported by SQLite 3.54.1 via Node
+24.24.0's built-in `node:sqlite` module, using a fictional table with
+five distinct signed 64-bit integer primary keys. It is not customer
+data. SQLite's JSON numeric tokens preserve all five exact integers.
+Ordinary JSON.parse still returns five rows, but a Map keyed by those
+numeric IDs has only three keys. Two pairs of distinct IDs become
+the same Number. Exporting `CAST(id AS TEXT)` instead preserves all
+five keys in the explicit string-ID control.
+
+The command reads the original numeric tokens via modern JSON.parse
+reviver source context, compares their exact integer identity with the
+actual Number keys, and reports counts plus zero-based collision row
+indices. Original duplicate numeric IDs are counted separately. It
+accepts one top-level array of records with a selected plain integer
+numeric field; exponent notation, strings, noninteger and nonfinite
+values are refused. Signed zero is the same mathematical integer as zero.
+It does not detect duplicate JSON member names, inspect any external
+database, change imported IDs or establish source provenance. It
+returns 1 if distinct integer IDs collapse, 0 if not, and 2 if unable
+to audit. The report exposes no raw IDs, but row indices and counts
+may still be sensitive.
+
+The real SQLite integration is in `json-id-witness.test.mjs`.
+This is known JavaScript numeric behavior exhibited at a data handoff,
+not a SQLite bug or a claim about arbitrary identifier formats.
