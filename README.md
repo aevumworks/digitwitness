@@ -77,6 +77,39 @@ Use options that intentionally preserve your required digits; intentional
 rounding is not failure. The reference fails closed on an engine that does
 not demonstrate exact decimal-string support.
 
+## When a digit is lost before the formatter: JSON numbers
+
+A plain JSON numeric token may already be rounded when `JSON.parse` returns
+a JavaScript Number. Modern engines expose the original primitive token in
+the [reviver's source context](https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-json.parse).
+Try the formatter-only diagnostic on the raw JSON **before** parsing and
+reserializing it:
+
+```sh
+node json-source-witness.mjs examples/raw-numbers.json count amount safe
+```
+
+On Node 24.24.0 the ordinary Number path changes 9007199254740993 to
+9007199254740992 and 0.1234567890123456789 to 0.12345678901234568.
+Both are diagnosed as `input_coercion`. The original token passed as a
+string avoids the discrepancy under this declared formatting policy.
+The control 42 has no observed formatter discrepancy in either path.
+All successful formatter-only observations still return
+`insufficient_evidence` for the visible layer: no display or accessibility
+tree was observed.
+
+For your own raw JSON object, select one or more top-level numeric
+fields by name. The example accepts finite fixed-point tokens with at most
+20 fractional digits; it rejects exponent notation, missing fields, nested
+fields and unsupported runtimes. It uses explicit en-US formatting with
+no grouping and up to 20 fractional digits, so trailing zeros may be
+intentionally suppressed. This is not a replacement JSON parser, a
+schema validator, or an automatic conversion of an application's numbers.
+Like JSON.parse, it observes the last surviving member of a duplicate key;
+it does not detect duplicate keys. Keep reports private if source values
+are sensitive. Exit 0 means the report was generated, not that UI
+correctness has been established.
+
 ## Scope
 
 - Compare logical Unicode tokens exactly, including separators and bidi
