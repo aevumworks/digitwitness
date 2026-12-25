@@ -368,3 +368,43 @@ present, and subsequent deduplication rejects the missing rows.
 A same-count swapped-ID control also fails despite an identical
 integer multiset. This check is orthogonal to the single-file audit
 and is not a proof that any system's identifier is semantically correct.
+
+## A single blank CSV identifier can corrupt other rows
+
+A CSV import can lose integer identity before a JavaScript formatter
+or JSON handoff even sees the data. In a fixed synthetic example, three
+IDs around 2^53 are distinct and exactly represented without missing
+values. Appending one row with a blank ID changes default pandas type
+inference. The [pandas 2.2 nullable integer documentation](https://pandas.pydata.org/pandas-docs/version/2.2/user_guide/integer_na.html)
+explains this floating-point promotion.
+
+Run the optional local experiment (actual pandas 2.2.3):
+
+    python pandas-nullable-id-replay.py
+
+An independent Python CSV/Decimal decoder compares the original
+row labels and mathematical integers to the exported CSV. It does
+not use pandas to determine the expected result.
+
+| Import policy | Rows | ID dtype | Distinct nonblank IDs | Changed nonblank IDs |
+| --- | ---: | --- | ---: | ---: |
+| Default, no blank row | 3 | int64 | 3 | 0 |
+| Default, one blank row | 4 | float64 | 2 | 2 |
+| Default, then cast to nullable integer | 4 | Int64 | 2 | 2 |
+| Explicit nullable integer at import | 4 | Int64 | 3 | 0 |
+| Explicit text at import | 4 | string | 3 | 0 |
+| Nullable backend at import | 4 | Int64 | 3 | 0 |
+
+The late cast produces a plausible integer column but cannot recover
+the two changed values. All five nullable cases retain four row labels
+and one blank. Explicit text is preferable for opaque identifiers,
+especially where leading zeros matter; these particular fixtures
+test mathematical integer identity only, not text fidelity, arbitrary
+CSV dialects, or all missing-value conventions. All computations are
+local, with no customer records or external service. The observed
+result is not a new pandas bug claim.
+
+The optional Node integration test executes the real replay when
+Python and pandas 2.2.3 are available. Other pandas versions can be
+investigated with the standalone script; the pinned regression
+deliberately does not assert that the observation is version-invariant.
