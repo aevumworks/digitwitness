@@ -326,10 +326,14 @@ zero equivalence) without converting the original token to Number.
 Numeric-to-text conversion and row reordering are allowed; changing
 the association of an ID to its row, missing rows or new rows are not.
 The reference must contain at least one row; each input is capped at
-16 MiB and integer tokens at 256 characters. JSON duplicate member
-names still follow the parser's last-member behavior; do not use
-ambiguous source JSON. This is not a general schema or identity
-generator, and it cannot validate the source key's provenance.
+16 MiB and integer tokens at 256 characters. The two-file receipt now
+rejects duplicate JSON member names in either input, including escaped
+spellings of the same decoded name and nested objects. Unlike ordinary
+JSON.parse, it does not silently accept a surviving last value. On Node
+24.24.0, 392 synthetic nested-object cases agreed with an independent
+Python object-pairs oracle (44 duplicate cases); all eight targeted tests,
+including the actual jq replay, passed. This is not a general schema or
+identity generator, and it cannot validate the source key's provenance.
 
 Exit 0 means matched, 1 means observed differences, and 2 means
 unable to audit. The report includes zero-based positions, not raw
