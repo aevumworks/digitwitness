@@ -340,6 +340,27 @@ unable to audit. The report includes zero-based positions, not raw
 identifier values. Keep reports local if row positions are sensitive.
 No source or output file is modified.
 
+### Duplicate-name check cost (single-machine replay)
+
+Fresh checkout `2f3a499`: Node 24.24.0 ran all 58 tests locally,
+with no skips. For an additional offline measurement, synthetic records
+had a distinct string row key, an exact integer above 2^53, and a
+nested object containing two text fields. The delivery reversed the
+record order. The old and new checkers agreed exactly on every report.
+After one warmup per checker, seven timed runs per checker alternated
+order; below are the medians on this particular Linux cloud worker.
+
+| Rows per input | UTF-8 bytes per input | Old median (ms) | Duplicate-aware median (ms) |
+| --- | ---: | ---: | ---: |
+| 1,000 | 82,891 | 22.71 | 25.97 |
+| 10,000 | 838,891 | 285.72 | 375.68 |
+| 50,000 | 4,238,891 | 1698.20 | 2121.71 |
+
+The observed additional time was about 14–31% for these valid synthetic
+arrays; this is not a general throughput or memory guarantee. The
+old source was blob `01814e328c95497f85f4be94882445e78a3c5f3f`.
+Both inputs were checked on every timed run; no file I/O was timed.
+
 The actual jq replay above is now an optional integration test:
 unchanged and text-first results match the original on the observed
 build; adding zero rejects three changed IDs even with five rows
