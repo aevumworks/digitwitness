@@ -531,3 +531,43 @@ independent exact-integer/binary64 calculation agrees with both counts
 and all changed row indices. Existing duplicates are reported separately
 and do not count as newly collapsed IDs. This is a synthetic stress
 fixture, not a real database error-rate or performance claim.
+
+## SQLite-to-pandas: an explicit final Int64 dtype may still lose an identifier
+
+In [the native replay](pandas-sql-id-replay.py), a four-row in-memory
+SQLite INTEGER table stores three distinct nonmissing values near
+2^53 and one SQL NULL. A direct sqlite3 query independently verifies
+all exact integers before pandas reads them. Actual pandas 2.2.3 and
+3.1.2 (SQLite 3.55.0) show the same value results:
+
+| Materialization path | Wrong ID in memory and exported CSV |
+| --- | --- |
+| Ordinary full SQL read | b |
+| Ordinary two-row chunks, then concat | b |
+| Explicit `dtype={"id":"Int64"}`, full read | b |
+| Explicit Int64, two-row chunks, then concat | none in this layout |
+| `dtype_backend="numpy_nullable"`, full or two-row chunks | none |
+| SQL `CAST(id AS TEXT)` before materialization | none |
+| `dtype_backend="pyarrow"` (optional) | none |
+
+The two ordinary chunks are individually numerically exact; concatenation
+promotes them to float64 and rounds the large odd integer. More
+surprisingly, the full explicit nullable-int read displays `Int64`
+but has already rounded the identifier. For this fixture both nullable
+backend paths preserve the original numeric values, and SQL text
+projection avoids numeric inference of the identifier. This is a
+controlled result for the stated versions and layouts, not a guarantee
+for arbitrary databases, types or queries. Never rely on chunk size
+as a precision contract; compare against an independent source key/ID
+record. The replay checks numerical integer identity, not lexical
+formatting such as leading zeros.
+
+```sh
+python pandas-sql-id-replay.py
+node --test pandas-sql-id-replay.test.mjs
+```
+
+See the [official SQL reader options](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html) for backend and dtype configuration.
+The native replay needs pandas; pyarrow is optional. No database
+connection beyond a disposable local in-memory SQLite table, no
+external data, and no claim of a new pandas defect.
