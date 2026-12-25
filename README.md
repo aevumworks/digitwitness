@@ -232,3 +232,47 @@ verify a particular application join or recover a lost original token.
 ```sh
 node json-id-witness.mjs examples/sqlite-numeric-ids.json id --require-exact-ids
 ```
+
+## Nanosecond differences before formatting
+
+[OTLP's JSON encoding](https://opentelemetry.io/docs/specs/otlp/#json-protobuf-encoding)
+uses decimal strings for 64-bit numbers, including nanosecond
+timestamps. Being able to represent one timestamp exactly in a double
+does not prove its nearby values or their differences are exact.
+
+The pinned official v1.3.2
+[trace](https://github.com/open-telemetry/opentelemetry-proto/blob/v1.3.2/examples/trace.json),
+[logs](https://github.com/open-telemetry/opentelemetry-proto/blob/v1.3.2/examples/logs.json)
+and [metrics](https://github.com/open-telemetry/opentelemetry-proto/blob/v1.3.2/examples/metrics.json)
+teaching examples contain nine timestamp occurrences. All nine
+strings happen to round-trip mathematically through Number on Node
+24.24.0; they are not safe-integer guarantees. To stress the conversion,
+generate 513 **synthetic** consecutive integers centered on the actual
+example's starting timestamp, from minus 256 ns to plus 256 ns.
+They collapse to just three distinct Number values. All 512 adjacent
+one-nanosecond intervals are changed; 510 become zero. This is a
+counterfactual Number-coercion experiment, not a bug report against
+OTLP or an observation of real telemetry loss.
+
+Download the three original teaching JSON files and run the pinned
+offline replay (it verifies their Git blob hashes):
+
+```sh
+node otlp-examples-replay.mjs trace.json logs.json metrics.json
+```
+
+For your own local measurements, provide a JSON array of canonical
+uint64 decimal strings in the order you want to compare:
+
+```sh
+node timestamp-delta-witness.mjs timestamps.json
+```
+
+The tool compares exact BigInt differences with Number conversion
+before subtraction, including cases where both endpoints are exact
+but the difference is rounded. Exit 1 means either timestamps or
+intervals changed under that conversion, 0 means no observed change,
+and 2 means invalid data. It reports positions/counts, not the original
+timestamps; repeated identical strings are not new collisions. This
+does not parse arbitrary OTLP exports, determine event ordering,
+measure clock precision, or certify a viewer's actual rendering.
