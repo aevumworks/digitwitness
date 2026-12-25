@@ -505,3 +505,29 @@ not an assurance about arbitrary JSON lexical representations, duplicate
 members or other identifier formats. Do not silently cast an already
 rounded REAL back to INTEGER and call it recovered. This local demo
 contains only fictional records; it does not access an external database.
+
+### Check your own approved integer list against the native SQLite projection
+
+```sh
+node sqlite-json-id-audit.mjs approved-ids.txt
+```
+
+Create the independent local input before any numeric conversion: one
+canonical decimal integer per line, no header/blank row, leading zero,
+negative zero, exponent or fraction. LF and CRLF work. Up to 10,000 IDs,
+40 digits each, 500,000 input bytes. A local in-memory SQLite database
+constructs one simple JSON object per ID and compares exact integer
+identity, SQL scalar grouping and source duplicates. The report includes
+only statistics and zero-based row indices, not raw IDs; the source file
+remains unchanged. Exit 0 means all mathematical IDs remained exact, 1
+indicates changes or new collisions, 2 an invalid/unavailable audit.
+An exactly representable REAL may pass identity but is reported as REAL.
+This is not a verifier of an arbitrary existing table, SQL affinity,
+JSON object syntax, key provenance or external database.
+
+Actual 10,000 distinct consecutive integers around the signed-64-bit
+boundary give 5,003 SQL scalar identities and 4,997 changed IDs. An
+independent exact-integer/binary64 calculation agrees with both counts
+and all changed row indices. Existing duplicates are reported separately
+and do not count as newly collapsed IDs. This is a synthetic stress
+fixture, not a real database error-rate or performance claim.

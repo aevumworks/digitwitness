@@ -5,12 +5,15 @@ import { pathToFileURL } from 'node:url';
 
 const values = [2n**53n-1n,2n**53n,2n**53n+1n,2n**63n-1n,2n**63n,2n**63n+1n,2n**64n-1n,-(2n**63n),-(2n**63n)-1n];
 
-export function replay() {
+export function replay(source=values) {
+  if (!Array.isArray(source) || !source.length || source.length>10000 ||
+      source.some(v=>typeof v!=='bigint' || v.toString().replace(/^-/,'').length>40))
+    throw new Error('expected up to 10000 exact integers of at most 40 digits');
   const db = new DatabaseSync(':memory:');
   try {
     db.exec('create table items(row_id integer primary key, doc text)');
     const put=db.prepare('insert into items values (?,?)');
-    values.forEach((n,i)=>put.run(i,`{"id":${n}}`));
+    source.forEach((n,i)=>put.run(i,`{"id":${n}}`));
     const query=db.prepare(`select row_id,json_type(doc,'$.id') as json_kind,
       typeof(json_extract(doc,'$.id')) as sql_kind,json_extract(doc,'$.id') as scalar,
       doc -> '$.id' as token,doc ->> '$.id' as arrow_scalar from items order by row_id`);
@@ -18,10 +21,10 @@ export function replay() {
     query.setReadBigInts(true);
     const rows=query.all().map(r=>{
       const i=Number(r.row_id);
-      if (r.scalar!==r.arrow_scalar || BigInt(r.token)!==values[i]) throw Error('control disagrees');
+      if (r.scalar!==r.arrow_scalar || BigInt(r.token)!==source[i]) throw Error('control disagrees');
       return {row:i,json_kind:r.json_kind,sql_kind:r.sql_kind,
-        expected:values[i].toString(),scalar_integer:BigInt(r.scalar).toString(),token:r.token,
-        exact_scalar:BigInt(r.scalar)===values[i]};
+        expected:source[i].toString(),scalar_integer:BigInt(r.scalar).toString(),token:r.token,
+        exact_scalar:BigInt(r.scalar)===source[i]};
     });
     const counts=db.prepare(`select count(*) as rows,count(distinct json_extract(doc,'$.id')) as scalar_distinct,
       count(distinct doc -> '$.id') as token_distinct from items`).get();
