@@ -10,14 +10,15 @@ function pandasReplay(t, script) {
       version.stderr?.includes("No module named 'pandas'"))
     return t.skip('optional Python/pandas unavailable');
   assert.equal(version.status, 0, version.stderr);
-  if (version.stdout.trim() !== '2.2.3') return t.skip('replay pinned to pandas 2.2.3');
+  if (!['2.2.3','3.0.0','3.1.2'].includes(version.stdout.trim()))
+    return t.skip('replay pinned to observed pandas versions');
   const result = spawnSync('python3', [fileURLToPath(new URL(script, import.meta.url))],
                            {encoding: 'utf8', timeout: 15000});
   assert.equal(result.status, 0, result.stderr);
   return JSON.parse(result.stdout).cases;
 }
 
-test('actual pandas 2.2.3: a blank ID changes inference and a late cast cannot undo it', t => {
+test('actual pinned pandas: a blank ID changes inference and a late cast cannot undo it', t => {
   const cases = pandasReplay(t, './pandas-nullable-id-replay.py');
   if (!cases) return;
   assert.deepEqual(cases.complete_default, {
@@ -37,7 +38,7 @@ test('actual pandas 2.2.3: a blank ID changes inference and a late cast cannot u
   }
 });
 
-test('actual pandas 2.2.3: separately exact signed and unsigned partitions can round on concat', t => {
+test('actual pinned pandas: separately exact signed and unsigned partitions can round on concat', t => {
   const cases = pandasReplay(t, './pandas-signed-unsigned-replay.py');
   if (!cases) return;
   for (const [name,dtype] of [['mixed_native','float64'],['mixed_nullable','Float64'],['late_text','string']]) {

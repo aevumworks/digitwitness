@@ -405,9 +405,9 @@ local, with no customer records or external service. The observed
 result is not a new pandas bug claim.
 
 The optional Node integration test executes the real replay when
-Python and pandas 2.2.3 are available. Other pandas versions can be
-investigated with the standalone script; the pinned regression
-deliberately does not assert that the observation is version-invariant.
+Python and one of the explicitly observed pandas versions below are
+available. Other versions can be investigated with the standalone
+script; the regression does not assert version-invariant behavior.
 
 ## Individually exact partitions can lose IDs when concatenated
 
@@ -440,4 +440,30 @@ explicit text schema for opaque IDs. These are fixed synthetic controls,
 not a pandas defect claim, a general integer cast recommendation, or
 an audit of arbitrary CSV. See [NumPy promotion rules](https://numpy.org/doc/stable/reference/arrays.promotion.html)
 for the common dtype issue. The existing optional pandas regression
-test executes both experiments with the pinned version.
+test executes both experiments with the observed versions below.
+
+### Cross-version actual wheel replay
+
+Both pandas studies were repeated in isolated temporary package targets
+on Python 3.12.16 with the same NumPy 2.3.5 runtime. We compared every
+reported field of all six nullable-column and seven signed/unsigned
+partition cases, not just the final pass count. The complete case
+reports agree across pandas 2.2.3, 3.0.0 and 3.1.2.
+
+| Observed pandas version | Cases matching the 2.2.3 baseline | Full local tests |
+| --- | ---: | ---: |
+| 2.2.3 | 13/13 | 60 passed, zero skipped |
+| 3.0.0 | 13/13 | 60 passed, zero skipped |
+| 3.1.2 | 13/13 | 60 passed, zero skipped |
+
+The newer versions were installed from downloaded CPython 3.12 Linux
+x86-64 wheels in separate temporary directories. Recorded SHA-256 for
+the local downloaded wheel files (not independent signature claims):
+
+- 3.0.0: `69780c98f286076dcafca38d8b8eee1676adf220199c0a39f0ecbf976b68151a`
+- 3.1.2: `fd9db4e343bdea7949c1daa8c532839ebf3ab00176b435b51cd8528af1e3d045`
+
+These are three specific releases and one common dependency environment.
+The two optional tests accept exactly these observed versions; a newer
+library or different dtype backend is not presumed equivalent. No
+runtime dependency or package files were added to DigitWitness.
