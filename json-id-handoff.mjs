@@ -5,6 +5,33 @@ import { pathToFileURL } from 'node:url';
 const INTEGER = /^-?(0|[1-9][0-9]*)$/;
 const MAX_BYTES = 16 * 1024 * 1024;
 
+// JSON.parse already validated syntax. Inspect names before relying on its
+// last-value-wins object representation. Each object owns its own name set.
+function rejectDuplicateMembers(text) {
+  const stack = [];
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '{') stack.push(new Set());
+    else if (c === '[') stack.push(null);
+    else if (c === '}' || c === ']') stack.pop();
+    else if (c === '"') {
+      const start = i;
+      while (++i < text.length) {
+        if (text[i] === '\\') i++;
+        else if (text[i] === '"') break;
+      }
+      let next = i + 1;
+      while (next < text.length && /[ \t\r\n]/.test(text[next])) next++;
+      if (text[next] === ':') {
+        const names = stack.at(-1);
+        const name = JSON.parse(text.slice(start, i + 1));
+        if (names.has(name)) throw new Error('duplicate JSON member name');
+        names.add(name);
+      }
+    }
+  }
+}
+
 function indexRows(text, key, field) {
   if (typeof text !== 'string' || Buffer.byteLength(text) > MAX_BYTES) throw new Error('JSON exceeds input budget');
   const token = Symbol('numeric token');
@@ -13,6 +40,7 @@ function indexRows(text, key, field) {
     if (typeof context?.source !== 'string') throw new Error('JSON source context unavailable');
     return { [token]: context.source };
   });
+  rejectDuplicateMembers(text);
   if (!Array.isArray(rows)) throw new Error('expected a top-level record array');
   const result = new Map();
   rows.forEach((row, index) => {
@@ -58,3 +86,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exitCode = 2;
   }
 }
+
