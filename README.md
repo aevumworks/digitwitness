@@ -310,3 +310,36 @@ identity before accepting any transformed or deduplicated result.
 Converting to text after arithmetic cannot recover digits already lost.
 No external dataset, network, real customer records or write to the
 source fixture is involved.
+
+## Compare IDs with an independent original export
+
+The single-file Number diagnostic cannot establish what a prior tool
+already changed. If a stable, unique string row key is available, use
+the two-file exact integer receipt:
+
+    node json-id-handoff.mjs original.json delivered.json label id
+
+It accepts top-level arrays of records with distinct nonempty string
+keys and plain integer IDs, as JSON number tokens or canonical integer
+strings. It compares mathematical integer values (including signed
+zero equivalence) without converting the original token to Number.
+Numeric-to-text conversion and row reordering are allowed; changing
+the association of an ID to its row, missing rows or new rows are not.
+The reference must contain at least one row; each input is capped at
+16 MiB and integer tokens at 256 characters. JSON duplicate member
+names still follow the parser's last-member behavior; do not use
+ambiguous source JSON. This is not a general schema or identity
+generator, and it cannot validate the source key's provenance.
+
+Exit 0 means matched, 1 means observed differences, and 2 means
+unable to audit. The report includes zero-based positions, not raw
+identifier values. Keep reports local if row positions are sensitive.
+No source or output file is modified.
+
+The actual jq replay above is now an optional integration test:
+unchanged and text-first results match the original on the observed
+build; adding zero rejects three changed IDs even with five rows
+present, and subsequent deduplication rejects the missing rows.
+A same-count swapped-ID control also fails despite an identical
+integer multiset. This check is orthogonal to the single-file audit
+and is not a proof that any system's identifier is semantically correct.
