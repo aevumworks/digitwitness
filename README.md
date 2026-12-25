@@ -276,3 +276,37 @@ and 2 means invalid data. It reports positions/counts, not the original
 timestamps; repeated identical strings are not new collisions. This
 does not parse arbitrary OTLP exports, determine event ordering,
 measure clock precision, or certify a viewer's actual rendering.
+
+## An apparently harmless jq arithmetic step can alter IDs before JavaScript
+
+The same five-row SQLite export above is enough to exhibit a separate
+handoff failure. An actual local jq executable (reported version 1.7;
+build configuration includes a 1.7.1 source directory) was run with six
+filters. Python's integer-preserving JSON decoder independently compared
+each synthetic row label and mathematical integer with the original:
+
+| Filter | Rows | Distinct integer values | Changed surviving IDs | Missing rows |
+| --- | ---: | ---: | ---: | ---: |
+| Identity | 5 | 5 | 0 | 0 |
+| `map(.id |= tonumber)` | 5 | 5 | 0 | 0 |
+| `map(.id |= .+0)` | 5 | 3 | 3 | 0 |
+| `unique_by(.id)` | 5 | 5 | 0 | 0 |
+| Add zero, then unique by ID | 3 | 3 | 1 | 2 |
+| Convert to text, then unique by ID | 5 | 5 | 0 | 0 |
+
+All six commands exited successfully. In particular, adding zero
+retains the row count but changes three original integer values.
+Deduplicating afterward silently drops two different original rows.
+The source-preserving text control avoids both on this build.
+
+    python jq-id-replay.py
+
+This is documented [jq 1.7 number behavior](https://jqlang.org/manual/v1.7/),
+not a new defect report. The replay uses already numeric JSON tokens,
+not a test of converting arbitrary strings with `tonumber`. Build
+options and versions can change preservation behavior. Prefer explicit
+text identifiers at export and compare against independent source
+identity before accepting any transformed or deduplicated result.
+Converting to text after arithmetic cannot recover digits already lost.
+No external dataset, network, real customer records or write to the
+source fixture is involved.
