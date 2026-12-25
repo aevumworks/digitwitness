@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-test('actual pandas 2.2.3: a blank ID changes inference and a late cast cannot undo it', t => {
+function pandasReplay(t, script) {
   const version = spawnSync('python3', ['-c', 'import pandas; print(pandas.__version__)'],
                             {encoding: 'utf8', timeout: 15000});
   if (version.error?.code === 'ENOENT' ||
@@ -11,10 +11,15 @@ test('actual pandas 2.2.3: a blank ID changes inference and a late cast cannot u
     return t.skip('optional Python/pandas unavailable');
   assert.equal(version.status, 0, version.stderr);
   if (version.stdout.trim() !== '2.2.3') return t.skip('replay pinned to pandas 2.2.3');
-  const result = spawnSync('python3', [fileURLToPath(new URL('./pandas-nullable-id-replay.py', import.meta.url))],
+  const result = spawnSync('python3', [fileURLToPath(new URL(script, import.meta.url))],
                            {encoding: 'utf8', timeout: 15000});
   assert.equal(result.status, 0, result.stderr);
-  const cases = JSON.parse(result.stdout).cases;
+  return JSON.parse(result.stdout).cases;
+}
+
+test('actual pandas 2.2.3: a blank ID changes inference and a late cast cannot undo it', t => {
+  const cases = pandasReplay(t, './pandas-nullable-id-replay.py');
+  if (!cases) return;
   assert.deepEqual(cases.complete_default, {
     rows: 3, dtype: 'int64', distinct_nonempty_ids: 3, missing_ids: 0, changed_labels: []
   });
@@ -30,4 +35,19 @@ test('actual pandas 2.2.3: a blank ID changes inference and a late cast cannot u
       rows: 4, dtype, distinct_nonempty_ids: 3, missing_ids: 1, changed_labels: []
     });
   }
+});
+
+test('actual pandas 2.2.3: separately exact signed and unsigned partitions can round on concat', t => {
+  const cases = pandasReplay(t, './pandas-signed-unsigned-replay.py');
+  if (!cases) return;
+  for (const [name,dtype] of [['mixed_native','float64'],['mixed_nullable','Float64'],['late_text','string']]) {
+    assert.deepEqual(cases[name],{rows:4,dtype,distinct_ids:3,
+      changed_in_memory:['b','c','d'],changed_in_csv:['b','c','d']});
+  }
+  for(const [name,dtype] of [['text_before','string'],['unsigned_before_positive_only','uint64'],
+                            ['text_before_with_negative','string']]) {
+    assert.deepEqual(cases[name],{rows:4,dtype,distinct_ids:4,changed_in_memory:[],changed_in_csv:[]});
+  }
+  assert.deepEqual(cases.unsigned_cast_with_negative,{rows:4,dtype:'uint64',distinct_ids:4,
+    changed_in_memory:['a'],changed_in_csv:['a']});
 });

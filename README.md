@@ -408,3 +408,36 @@ The optional Node integration test executes the real replay when
 Python and pandas 2.2.3 are available. Other pandas versions can be
 investigated with the standalone script; the pinned regression
 deliberately does not assert that the observation is version-invariant.
+
+## Individually exact partitions can lose IDs when concatenated
+
+The missing-value experiment above is not the only way a data pipeline
+promotes an integer column. In actual pandas 2.2.3, two explicitly typed
+partitions (`int64` and `uint64`) containing four distinct integers
+around 2^53 and 2^63 were each checked against independent Python
+integers before concatenation. No missing values are present.
+
+```sh
+python pandas-signed-unsigned-replay.py
+```
+
+| Concatenation policy | Output ID dtype | Distinct IDs | IDs changed before and after CSV export |
+| --- | --- | ---: | ---: |
+| Native mixed signed/unsigned | float64 | 3 | 3 |
+| Nullable mixed signed/unsigned | Float64 | 3 | 3 |
+| Convert to text after concatenation | string | 3 | 3 |
+| Convert each exact source to text first | string | 4 | 0 |
+| Both uint64, verified nonnegative inputs | uint64 | 4 | 0 |
+| Force uint64 with a negative input | uint64 | 4 | 1 |
+| Text first with a negative input | string | 4 | 0 |
+
+Every case keeps four stable row labels. The reference comparison uses
+Python integers before export and an independent CSV/Decimal consumer
+after export. Nullable integer dtypes alone do not prevent mixed-sign
+promotion, and blindly casting to unsigned can change a valid negative
+identifier even while the distinct count remains four. Prefer an
+explicit text schema for opaque IDs. These are fixed synthetic controls,
+not a pandas defect claim, a general integer cast recommendation, or
+an audit of arbitrary CSV. See [NumPy promotion rules](https://numpy.org/doc/stable/reference/arrays.promotion.html)
+for the common dtype issue. The existing optional pandas regression
+test executes both experiments with the pinned version.
