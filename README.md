@@ -467,3 +467,41 @@ These are three specific releases and one common dependency environment.
 The two optional tests accept exactly these observed versions; a newer
 library or different dtype backend is not presumed equivalent. No
 runtime dependency or package files were added to DigitWitness.
+
+## SQLite JSON extraction can lose integer identity before JavaScript reads it
+
+A second native SQLite route is different from the signed INTEGER export
+above: store authored JSON documents with plain integer tokens, including
+values outside the SQL signed 64-bit INTEGER range. In SQLite 3.54.1
+(Node 24.24.0), `json_type(doc,'$.id')` reports `integer` for all nine
+source values, but `typeof(json_extract(doc,'$.id'))` reports `real`
+for four of them. The SQL scalar projection and `->>` agree. Using
+`setReadBigInts(true)` keeps in-range SQL integers exact in the driver;
+it cannot repair a value already rounded to REAL by SQL.
+
+| Projection on the same 9 rows | Distinct IDs | Changed mathematical integers |
+| --- | ---: | ---: |
+| JSON integer text (`doc -> '$.id'`) | 9 | 0 |
+| SQL scalar (`json_extract` or `->>`) | 7 | 3 |
+
+The actual SQL `COUNT(DISTINCT ...)` already finds only seven scalar
+identities **inside SQLite**, not merely after a JavaScript Map. The
+collisions are 2^63 versus 2^63+1 and -2^63 versus -2^63-1.
+Exactly 2^63 is representable as REAL; its successor is not. The
+third changed value (2^64-1) does not collide in this fixture.
+A separate native Python SQLite 3.55.0 check reproduced counts 9/7/9
+and the same two collapsed groups. This is documented storage-class
+behavior, not a SQLite bug.
+
+```sh
+node sqlite-json-scalar-replay.mjs
+node --test sqlite-json-scalar-replay.test.mjs
+```
+
+Where the independently approved contract is a plain decimal integer
+identifier, check the original token and parse with an exact integer
+type or retain validated text before grouping. `->` returns JSON text,
+not an assurance about arbitrary JSON lexical representations, duplicate
+members or other identifier formats. Do not silently cast an already
+rounded REAL back to INTEGER and call it recovered. This local demo
+contains only fictional records; it does not access an external database.
