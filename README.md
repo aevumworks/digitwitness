@@ -545,8 +545,10 @@ all exact integers before pandas reads them. Actual pandas 2.2.3 and
 | Ordinary full SQL read | b |
 | Ordinary two-row chunks, then concat | b |
 | Explicit `dtype={"id":"Int64"}`, full read | b |
+| `coerce_float=False`, alone or with explicit Int64 full read | b |
+| Explicit `dtype={"id":"string"}`, full read | b |
 | Explicit Int64, two-row chunks, then concat | none in this layout |
-| `dtype_backend="numpy_nullable"`, full or two-row chunks | none |
+| `dtype_backend="numpy_nullable"`, full or two-row chunks, including explicit Int64 with backend | none |
 | SQL `CAST(id AS TEXT)` before materialization | none |
 | `dtype_backend="pyarrow"` (optional) | none |
 
@@ -557,8 +559,8 @@ but has already rounded the identifier. For this fixture both nullable
 backend paths preserve the original numeric values, and SQL text
 projection avoids numeric inference of the identifier. This is a
 controlled result for the stated versions and layouts, not a guarantee
-for arbitrary databases, types or queries. Never rely on chunk size
-as a precision contract; compare against an independent source key/ID
+for arbitrary databases, types or queries. Never rely on chunk size, disabling float coercion, or an apparent
+final string/integer dtype as a precision contract; compare against an independent source key/ID
 record. The replay checks numerical integer identity, not lexical
 formatting such as leading zeros.
 
@@ -568,6 +570,11 @@ node --test pandas-sql-id-replay.test.mjs
 ```
 
 See the [official SQL reader options](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html) for backend and dtype configuration.
+The earlier [pandas discussion #13049](https://github.com/pandas-dev/pandas/issues/13049)
+reports chunk-dependent inference and has a comment suggesting the
+explicit Int64 workaround. The full-read counterexample here is a
+separate, version-pinned observation about that suggestion; it does not
+assert the entire long-running issue is unresolved.
 The native replay needs pandas; pyarrow is optional. No database
 connection beyond a disposable local in-memory SQLite table, no
 external data, and no claim of a new pandas defect.

@@ -33,6 +33,10 @@ def replay():
         cases={}
         configurations={
             "default_full":(sql,None,{}),
+            "no_float_coercion_full":(sql,None,{"coerce_float":False}),
+            "no_float_coercion_Int64":(sql,None,{"coerce_float":False,"dtype":{"id":"Int64"}}),
+            "explicit_string_full":(sql,None,{"dtype":{"id":"string"}}),
+            "nullable_backend_with_dtype":(sql,None,{"dtype_backend":"numpy_nullable","dtype":{"id":"Int64"}}),
             "default_in_two_chunks":(sql,2,{}),
             "explicit_Int64_full":(sql,None,{"dtype":{"id":"Int64"}}),
             "explicit_Int64_in_two_chunks":(sql,2,{"dtype":{"id":"Int64"}}),
