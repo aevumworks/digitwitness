@@ -809,3 +809,64 @@ is native Number behavior, not a BatchReceipt or Node bug. The original
 source bytes are unchanged. No external data, service or model is used.
 Run the standalone contract and Node regressions with
 `python3 -m unittest test_json_decimal_receipt -v`.
+
+## An INTEGER update may succeed without applying the exact increment
+
+A declaration of INTEGER (or even a successful STRICT INTEGER update) is
+not sufficient evidence of exact integer arithmetic. In a synthetic
+two-build replay, a signed 64-bit counter at its lower boundary was
+decremented and native SQL arithmetic was compared to an independent
+unbounded integer calculation.
+
+```sh
+python -B sqlite-integer-transition-replay.py
+node --test sqlite-integer-transition-audit.test.mjs
+python -B -m unittest test_sqlite_integer_transition_replay -v
+```
+
+Observed with Node 24.24.0 / SQLite 3.54.1 and Python 3.12.16 /
+SQLite 3.55.0. Every case uses a fresh in-memory database, a parameterized
+`UPDATE t SET v=v+?`, and an exact reference sequence.
+The initial value is signed integer MAX or MIN; the four deltas move
+twice beyond the bound and then mathematically return to the initial value.
+
+| Native build and initial boundary | Ordinary INTEGER first overflow | STRICT INTEGER first overflow |
+| --- | --- | --- |
+| 3.54.1, maximum + 1 | accepted; REAL | rejected; original integer retained |
+| 3.55.0, maximum + 1 | accepted; REAL | rejected; original integer retained |
+| 3.54.1, minimum − 1 | accepted; REAL rounded to MIN | rejected; original integer retained |
+| 3.55.0, minimum − 1 | accepted; INTEGER equal to old MIN | accepted; INTEGER equal to old MIN |
+
+The last control is especially important: the tested 3.55.0 STRICT
+operation reports one changed row although the exact decrement was
+lost. Continuing with the four-delta sequence underflows twice, then
+increments twice, leaving MIN+2 rather than the intended MIN. In the
+upper-bound ordinary table, later ±1 updates leave the same REAL
+number. Both builds preserve an in-range control above the JavaScript
+safe-integer range when using actual signed integer bindings/readout.
+These are measured native version-specific observations, not an
+assertion about every SQLite release or a claim of a known upstream defect.
+
+For an explicit proposed transition plan, store the starting value and
+ordered deltas as canonical decimal signed-64-bit strings:
+
+```json
+["-9223372036854775808", "-1", "-1", "1", "1"]
+```
+
+```sh
+node sqlite-integer-transition-audit.mjs plan.json
+```
+
+The audit uses independent BigInt prefix arithmetic; it reports the first
+outside-range step, actual storage class, actual integer represented by
+each value (including exact conversion of a finite integral REAL),
+rejected steps, and whether the entire sequence remained exact.
+Exit 0 means all steps are in range and exact in both isolated
+native tables; 1 means not; 2 means input or comparison unavailable.
+Up to 1,000 deltas, no existing database is opened or modified.
+Do not treat a successful SQL statement, INTEGER storage class,
+or later return to range as proof of exact progress. Check every
+intermediate exact intended transition and transaction/concurrent-state
+preconditions before applying it to real data.
+[Frozen two-build output](sqlite-integer-transition-observed.json).

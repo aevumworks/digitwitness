@@ -1,0 +1,344 @@
+{
+  "python_sqlite": "3.55.0",
+  "rows": [
+    {
+      "name": "inside",
+      "node": {
+        "sqlite": "3.54.1",
+        "steps": 2,
+        "first_outside_int64": null,
+        "exact_final": "9007199254740993",
+        "loose": [
+          {
+            "index": 0,
+            "expected": "9007199254740994",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "9007199254740994",
+            "exact_integer_match": true
+          },
+          {
+            "index": 1,
+            "expected": "9007199254740993",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "9007199254740993",
+            "exact_integer_match": true
+          }
+        ],
+        "strict": [
+          {
+            "index": 0,
+            "expected": "9007199254740994",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "9007199254740994",
+            "exact_integer_match": true
+          },
+          {
+            "index": 1,
+            "expected": "9007199254740993",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "9007199254740993",
+            "exact_integer_match": true
+          }
+        ],
+        "all_steps_exact": true
+      },
+      "python": {
+        "loose": [
+          {
+            "index": 0,
+            "expected": "9007199254740994",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "9007199254740994",
+            "exact_integer_match": true
+          },
+          {
+            "index": 1,
+            "expected": "9007199254740993",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "9007199254740993",
+            "exact_integer_match": true
+          }
+        ],
+        "strict": [
+          {
+            "index": 0,
+            "expected": "9007199254740994",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "9007199254740994",
+            "exact_integer_match": true
+          },
+          {
+            "index": 1,
+            "expected": "9007199254740993",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "9007199254740993",
+            "exact_integer_match": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "upper",
+      "node": {
+        "sqlite": "3.54.1",
+        "steps": 4,
+        "first_outside_int64": 0,
+        "exact_final": "9223372036854775807",
+        "loose": [
+          {
+            "index": 0,
+            "expected": "9223372036854775808",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 1,
+            "expected": "9223372036854775809",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 2,
+            "expected": "9223372036854775808",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 3,
+            "expected": "9223372036854775807",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "9223372036854775808",
+            "exact_integer_match": false
+          }
+        ],
+        "strict": [
+          {
+            "index": 0,
+            "expected": "9223372036854775808",
+            "accepted": false,
+            "changes": null,
+            "storage": "integer",
+            "integer_value": "9223372036854775807",
+            "exact_integer_match": false
+          }
+        ],
+        "all_steps_exact": false
+      },
+      "python": {
+        "loose": [
+          {
+            "index": 0,
+            "expected": "9223372036854775808",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 1,
+            "expected": "9223372036854775809",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 2,
+            "expected": "9223372036854775808",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 3,
+            "expected": "9223372036854775807",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "9223372036854775808",
+            "exact_integer_match": false
+          }
+        ],
+        "strict": [
+          {
+            "index": 0,
+            "expected": "9223372036854775808",
+            "accepted": false,
+            "changes": null,
+            "storage": "integer",
+            "integer_value": "9223372036854775807",
+            "exact_integer_match": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "lower",
+      "node": {
+        "sqlite": "3.54.1",
+        "steps": 4,
+        "first_outside_int64": 0,
+        "exact_final": "-9223372036854775808",
+        "loose": [
+          {
+            "index": 0,
+            "expected": "-9223372036854775809",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "-9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 1,
+            "expected": "-9223372036854775810",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "-9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 2,
+            "expected": "-9223372036854775809",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "-9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 3,
+            "expected": "-9223372036854775808",
+            "accepted": true,
+            "changes": 1,
+            "storage": "real",
+            "integer_value": "-9223372036854775808",
+            "exact_integer_match": false
+          }
+        ],
+        "strict": [
+          {
+            "index": 0,
+            "expected": "-9223372036854775809",
+            "accepted": false,
+            "changes": null,
+            "storage": "integer",
+            "integer_value": "-9223372036854775808",
+            "exact_integer_match": false
+          }
+        ],
+        "all_steps_exact": false
+      },
+      "python": {
+        "loose": [
+          {
+            "index": 0,
+            "expected": "-9223372036854775809",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "-9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 1,
+            "expected": "-9223372036854775810",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "-9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 2,
+            "expected": "-9223372036854775809",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "-9223372036854775807",
+            "exact_integer_match": false
+          },
+          {
+            "index": 3,
+            "expected": "-9223372036854775808",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "-9223372036854775806",
+            "exact_integer_match": false
+          }
+        ],
+        "strict": [
+          {
+            "index": 0,
+            "expected": "-9223372036854775809",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "-9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 1,
+            "expected": "-9223372036854775810",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "-9223372036854775808",
+            "exact_integer_match": false
+          },
+          {
+            "index": 2,
+            "expected": "-9223372036854775809",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "-9223372036854775807",
+            "exact_integer_match": false
+          },
+          {
+            "index": 3,
+            "expected": "-9223372036854775808",
+            "accepted": true,
+            "changes": 1,
+            "storage": "integer",
+            "integer_value": "-9223372036854775806",
+            "exact_integer_match": false
+          }
+        ]
+      }
+    }
+  ]
+}
