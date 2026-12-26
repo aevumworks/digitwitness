@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync, truncateSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -76,6 +76,42 @@ test('optional NUL member name policy is applied in actual CLI', () => {
     assert.match(guarded.stderr, /NUL in JSON member name/);
     assert.equal(guarded.stdout, '');
   } finally { rmSync(tmp, {recursive:true, force:true}); }
+});
+
+
+test('CLI refuses invalid UTF-8 before distinct source bytes can collapse to one row key', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'digitwitness-utf8-'));
+  try {
+    const before = join(tmp, 'before.json'), after = join(tmp, 'after.json');
+    const args = ['json-id-handoff.mjs', before, after, 'key', 'id'];
+    const framed = byte => Buffer.concat([Buffer.from('[{"key":"A'), Buffer.from([byte]), Buffer.from('","id":2}]')]);
+    const valid = '[{"key":"A\ufffd","id":2}]';
+    const invalidA = framed(0xff), invalidB = framed(0xfe);
+    const both = (a,b) => {
+      writeFileSync(before,a); writeFileSync(after,b);
+      return spawnSync(process.execPath,args,{encoding:'utf8'});
+    };
+    for (const [a,b] of [[invalidA,invalidB],[valid,invalidA],[invalidB,valid]]) {
+      const r=both(a,b);
+      assert.equal(r.status,2,r.stderr);
+      assert.match(r.stderr,/invalid UTF-8/);
+      assert.equal(r.stdout,'');
+    }
+    assert.equal(both(valid,valid).status,0); // a legitimate replacement character is data
+    assert.equal(both('[{"key":"中文😀","id":2}]','[{"key":"中文😀","id":2}]').status,0);
+    // Preserve the existing JSON parser's rejection of a leading BOM.
+    assert.equal(both('\ufeff'+valid,valid).status,2);
+    writeFileSync(before,valid);
+    writeFileSync(after,'');
+    truncateSync(after,16*1024*1024+1);
+    const oversized=spawnSync(process.execPath,args,{encoding:'utf8'});
+    assert.equal(oversized.status,2);
+    assert.match(oversized.stderr,/input budget/);
+    const directory=spawnSync(process.execPath,['json-id-handoff.mjs',before,tmp,'key','id'], {encoding:'utf8'});
+    assert.equal(directory.status,2);
+    assert.match(directory.stderr,/ordinary JSON file/);
+
+  } finally { rmSync(tmp,{recursive:true,force:true}); }
 });
 
 const jq = spawnSync('jq',['--version'],{encoding:'utf8',timeout:5000});

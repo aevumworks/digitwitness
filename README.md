@@ -335,6 +335,16 @@ Python object-pairs oracle (44 duplicate cases); all eight targeted tests,
 including the actual jq replay, passed. This is not a general schema or
 identity generator, and it cannot validate the source key's provenance.
 
+The CLI reads both files as strict UTF-8 before comparing identities.
+In a real local negative control, two otherwise identical JSON records
+whose row keys contained different invalid UTF-8 bytes (FF versus FE)
+were previously decoded to the same replacement character by Node's
+ordinary text reader and falsely matched. The CLI now refuses malformed
+UTF-8 with exit 2 instead; a legitimately encoded U+FFFD, Chinese text
+and supplementary characters still work. The existing JSON parser's
+leading-BOM policy remains unchanged. String API callers are responsible
+for decoding their original bytes without information loss.
+
 Exit 0 means matched, 1 means observed differences, and 2 means
 unable to audit. The report includes zero-based positions, not raw
 identifier values. Keep reports local if row positions are sensitive.

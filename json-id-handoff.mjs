@@ -1,9 +1,24 @@
 // Compare exact integer identity across two local JSON record arrays.
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const INTEGER = /^-?(0|[1-9][0-9]*)$/;
 const MAX_BYTES = 16 * 1024 * 1024;
+
+// Decode bytes without replacement before comparing independent identities.
+function readInput(path) {
+  const stat = statSync(path);
+  if (!stat.isFile() || stat.size > MAX_BYTES)
+    throw new Error('expected a local ordinary JSON file within the input budget');
+  const raw = readFileSync(path);
+  if (raw.length > MAX_BYTES) throw new Error('JSON exceeds input budget');
+  // Retain a leading BOM so JSON.parse applies its existing syntax policy.
+  try {
+    return new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(raw);
+  } catch {
+    throw new Error('invalid UTF-8 in input JSON');
+  }
+}
 
 // JSON.parse already validated syntax. Inspect names before relying on its
 // last-value-wins object representation. Each object owns its own name set.
@@ -83,7 +98,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (args.length !== 4 && !rejectNulMemberNames)
       throw new Error('usage: node json-id-handoff.mjs BEFORE AFTER ROW_KEY ID_FIELD [--reject-nul-member-names]');
     const [before, after, key, field] = args;
-    const result = auditHandoff(readFileSync(before, 'utf8'), readFileSync(after, 'utf8'), key, field, {rejectNulMemberNames});
+    const result = auditHandoff(readInput(before), readInput(after), key, field, {rejectNulMemberNames});
     console.log(JSON.stringify(result, null, 2));
     process.exitCode = result.matched ? 0 : 1;
   } catch (err) {
