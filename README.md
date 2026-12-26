@@ -712,3 +712,49 @@ If identifiers are lexical, prefer an explicitly text-preserving
 data contract and verify the actual downstream consumer as well.
 
 - [Exact integer SUM order audit](SQLITE-INTEGER-SUM-REPLAY.md): native SQLite overflow can depend on order even when the final integer total fits.
+
+## Exact TEXT storage does not establish exact identifier equality in a join
+
+A database can preserve every input identifier byte-for-byte yet apply
+a different equality relation in `DISTINCT`, grouping or joining.
+The new bounded [SQLite collation audit](sqlite-collation-audit.mjs)
+checks the effect of one explicitly selected built-in policy on a list
+of independently distinct literal identifier strings using disposable
+in-memory SQLite tables.
+
+```sh
+node sqlite-collation-audit.mjs --demo
+node sqlite-collation-audit.mjs approved-identifiers.json NOCASE
+node --test sqlite-collation-audit.test.mjs
+```
+
+Actual Node 24.24.0 / SQLite 3.54.1 and independent Python 3.12.16 /
+SQLite 3.55.0 agreed on 16 invented strings, including four ASCII
+case variants, three trailing-space variants, Unicode case variants,
+composed/decomposed letters, fullwidth digits, and a trailing tab:
+
+| Collation | Exact stored text | DISTINCT IDs | Same-roster join rows | Cross-identity matches |
+| --- | ---: | ---: | ---: | ---: |
+| BINARY | 16 | 16 | 16 | 0 |
+| NOCASE | 16 | 13 | 28 | 12 |
+| RTRIM | 16 | 14 | 22 | 6 |
+
+No text was rewritten. With the explicit built-in NOCASE policy, the
+four ASCII case variants form one group; the non-ASCII case variants
+in this fixture remain distinct. RTRIM groups the three differently
+space-suffixed strings, not the tab control. A native SQL equality
+operation therefore expands the join even though storage is intact.
+The offline test independently checks 511 nonempty subsets of nine
+literal controls against an ASCII-only case or trailing-space oracle
+for each of the three policies (1,533 comparisons).
+
+Supply a JSON array of 1–1,000 distinct nonempty literal strings.
+Exit 0 means the chosen policy preserved one-to-one literal equality
+on the supplied roster, 1 means it created aliases, and 2 means review
+unavailable. Output lists counts and zero-based collision indices,
+not literal identifiers. The audit neither opens the user's database
+nor changes collation or schema. It does not infer SQL collation
+precedence, examine an actual query plan, handle custom collations,
+NUL-containing or malformed strings, or declare that BINARY is
+appropriate for every business rule. The three policies are compared
+only against the explicitly declared literal-identity contract.
