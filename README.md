@@ -779,8 +779,46 @@ The trusted small-input contract limits each file to 4 MiB, 10,000 rows,
 32 selected fields, 256 characters per number token and an absolute Decimal
 tuple exponent of 10,000. Reports contain field names and row indices, not
 record keys or numeric contents. It does not compare unrelated members,
-record order, numeric spelling, signed-zero representation or approve a
-business decision; it does not modify either file.
+record order, numeric spelling or approve a business decision; by default
+signed-zero representation is ignored. It does not modify either file.
+
+### Optional signed-zero direction contract
+
+For scientific/directional numeric data, the sign of exact zero can
+matter even when the mathematical value is equal. Enable the explicit
+opt-in (the ordinary default is unchanged):
+
+```sh
+python3 json_decimal_receipt.py approved.json delivered.json --key key --field value --preserve-signed-zero
+python3 json_signed_zero_replay.py
+```
+
+The receipt uses the sign retained by the source JSON number token's
+Decimal value. It records `preserve_signed_zero: true` and reports
+`different_zero_sign` only when two exact zeros differ in sign.
+A nonzero that underflows to zero is still `different_value`, not a
+zero-sign event. Equivalent negative zero spellings compare equal.
+
+An original eight-record fixture was parsed and serialized with actual
+CPython 3.12.16 and Node 24.24.0. The source negative zero spellings
+are -0, -0.0 and -0e5, plus three positive zeros, a nonzero near zero
+and an ordinary finite control. A native direction probe uses the sign
+of each runtime's atan2(value, -1) result. For zero this distinguishes
+the two sides of the branch cut; it is not a geospatial inference.
+
+| Native JSON round-trip | Negative-zero tokens retained | Changed exact values (ordinary) | Additional zero-sign changes |
+| --- | ---: | ---: | ---: |
+| CPython | 2 of 3 | 1 (underflow) | 1 |
+| Node | 0 of 3 | 1 (underflow) | 3 |
+
+Node parsed all three negative zeros with negative direction, then
+serialized all as positive zero, reversing that direction. CPython
+already parsed the integer spelling -0 as int zero; the two float
+spellings retained negative direction. The exact source-token contract
+locates all losses without reporting numeric contents or keys.
+Only use the optional sign constraint when the intended numerical
+contract calls for it; it is not full IEEE-754 bit equivalence or
+a promise about every JSON consumer.
 
 ### Independently reproducible BatchReceipt integration
 

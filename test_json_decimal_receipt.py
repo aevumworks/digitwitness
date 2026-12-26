@@ -50,3 +50,37 @@ class DecimalReceiptTests(unittest.TestCase):
                 self.assertNotIn('9007199254740993',run.stdout+run.stderr)
                 if status!=2:
                     self.assertEqual(json.loads(run.stdout)['matched'],status==0)
+
+    def test_signed_zero_opt_in_comparison(self):
+        a='[{"k":"a","n":-0},{"k":"b","n":-0.000e3},{"k":"c","n":1e-500}]'
+        b='[{"k":"a","n":0},{"k":"b","n":-0.0},{"k":"c","n":0}]'
+        self.assertEqual([r["status"] for r in compare(a,b,"k",["n"])["changes"]],
+                         ["different_value"])
+        strict=compare(a,b,"k",["n"],preserve_signed_zero=True)
+        self.assertTrue(strict["preserve_signed_zero"])
+        self.assertEqual([r["status"] for r in strict["changes"]],
+                         ["different_zero_sign","different_value"])
+        self.assertEqual([r["reference_index"] for r in strict["changes"]],[0,2])
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);a=root/"a.json";b=root/"b.json"
+            a.write_text('[{"k":"sensitive-key","n":-0}]')
+            b.write_text('[{"k":"sensitive-key","n":0}]')
+            cmd=[sys.executable,"json_decimal_receipt.py",str(a),str(b),"--key","k","--field","n"]
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0)
+            strict_result=subprocess.run(cmd+["--preserve-signed-zero"],capture_output=True,text=True)
+            self.assertEqual(strict_result.returncode,1)
+            self.assertNotIn("sensitive-key",strict_result.stdout)
+            self.assertEqual(json.loads(strict_result.stdout)["changes"][0]["status"],"different_zero_sign")
+
+    @unittest.skipUnless(shutil.which("node"),"native Node runtime")
+    def test_native_signed_zero_direction(self):
+        from json_signed_zero_replay import replay
+        py,js=replay()["results"]
+        self.assertEqual([r["reference_index"] for r in py["ordinary_changes"]],[6])
+        self.assertEqual([r["reference_index"] for r in py["signed_zero_changes"]],[0,6])
+        self.assertEqual([r["reference_index"] for r in js["ordinary_changes"]],[6])
+        self.assertEqual([r["reference_index"] for r in js["signed_zero_changes"]],[0,1,2,6])
+        self.assertEqual(js["before_direction_sign"][:6],[-1,-1,-1,1,1,1])
+        self.assertEqual(js["after_direction_sign"][:6],[1]*6)
+        self.assertEqual(py["before_direction_sign"][:3],[1,-1,-1])
+        self.assertEqual(py["after_direction_sign"][:3],[1,-1,-1])
