@@ -662,3 +662,51 @@ assert the entire long-running issue is unresolved.
 The native replay needs pandas; pyarrow is optional. No database
 connection beyond a disposable local in-memory SQLite table, no
 external data, and no claim of a new pandas defect.
+
+## SQLite column affinity can collapse literal identifiers before export
+
+A string-bound identifier is not necessarily stored as text. For example,
+the strings `000123`, `123`, `+00123` and ` 123 ` can become the same
+integer in an ordinary numeric-affinity column. A high-precision value
+can also lose its distinction before any JavaScript or CSV conversion.
+
+```sh
+node sqlite-text-affinity-audit.mjs --demo
+node sqlite-text-affinity-audit.mjs approved-id-strings.json NUMERIC
+node --test sqlite-text-affinity-audit.test.mjs
+```
+
+Use a small JSON array of independently approved **strings**, with no
+header or numeric JSON values. Select one of TEXT, NUMERIC, INTEGER,
+REAL, ANY (ordinary table), or STRICT_ANY (strict table). The audit
+inserts the strings through bound parameters into disposable SQLite,
+reports storage type changes, changed textual spellings, SQL distinct
+count and new collision row indices. Exit 0 requires exact text for
+every row; 1 means the tested affinity does not preserve it; 2 means
+invalid or unavailable evidence. Source duplicate strings are not new
+collisions. Output contains row indices, not the original ID contents.
+The input is limited to 10,000 strings, 256 UTF-16 units each, and
+500,000 UTF-8 bytes; NUL and unpaired surrogates are rejected.
+
+Actual Node 24.24.0 (SQLite 3.54.1) and independent CPython 3.12.16
+(SQLite 3.55.0) replayed the same twelve distinct text IDs, including
+leading zeros, exponent notation, surrounding spaces, large integer
+spellings, and a full-width numeric string:
+
+| Declared column | Exact text rows | SQL distinct values |
+| --- | ---: | ---: |
+| TEXT | 12/12 | 12/12 |
+| NUMERIC / INTEGER / REAL / ordinary ANY | 3/12 | 7/12 |
+| ANY in STRICT table | 12/12 | 12/12 |
+
+All twelve rows remain present in every case. SQLite also collapses
+`9223372036854775808` and `9223372036854775809` into the same REAL
+under numeric affinity. These are expected SQLite affinity semantics,
+not a database defect. See [SQLite type affinity](https://sqlite.org/datatype3.html)
+and [the STRICT table ANY type](https://sqlite.org/stricttables.html).
+
+This is a disposable bound-string simulation, not a reader or migration
+of an existing database; it does not model arbitrary SQL expressions,
+collations, constraints, adapters, or transformations after insertion.
+If identifiers are lexical, prefer an explicitly text-preserving
+data contract and verify the actual downstream consumer as well.
