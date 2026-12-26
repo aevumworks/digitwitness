@@ -758,3 +758,54 @@ precedence, examine an actual query plan, handle custom collations,
 NUL-containing or malformed strings, or declare that BINARY is
 appropriate for every business rule. The three policies are compared
 only against the explicitly declared literal-identity contract.
+
+## Exact decimal fields through a real JSON batch
+
+A structurally valid JSON export can still change numeric values. This
+source-only receipt compares independently approved numeric fields **by a
+stable string record key**, using Python's exact `Decimal` parser for raw
+JSON tokens instead of binary floating point. It compares mathematical
+values, not spellings (`1.0` and `1e0`, or signed and unsigned zero, agree).
+A numeric string or null does not satisfy a required numeric field.
+
+```sh
+python3 json_decimal_receipt.py approved.json delivered.json --key key --field value
+```
+
+Exit 0 matches the selected numbers and membership; 1 reports changed,
+missing or nonnumeric fields, missing or added record indices; 2 means the
+review is unavailable. Duplicate object names and row keys are rejected.
+The trusted small-input contract limits each file to 4 MiB, 10,000 rows,
+32 selected fields, 256 characters per number token and an absolute Decimal
+tuple exponent of 10,000. Reports contain field names and row indices, not
+record keys or numeric contents. It does not compare unrelated members,
+record order, numeric spelling, signed-zero representation or approve a
+business decision; it does not modify either file.
+
+### Independently reproducible BatchReceipt integration
+
+Use the [BatchReceipt source at 7381c53](https://github.com/aevumworks/batchreceipt/tree/7381c5303cd11bb5c9183e1a758b10ba8d92ea0b)
+and the local Node runtime, then run:
+
+```sh
+python3 json_decimal_batch_replay.py /path/to/batchreceipt.py
+```
+
+The invented six-record source goes through two actual output paths: a
+verbatim copy and Node `JSON.parse` followed by `JSON.stringify`.
+Observed on Node 24.24.0 and CPython 3.12.16:
+
+| Producer | Rows | BatchReceipt structural acceptance | Exact decimal check |
+| --- | ---: | --- | --- |
+| Verbatim | 6 | Pass | Pass |
+| Node round trip | 6 | Pass | Four changed fields |
+
+The latter rounds a large integer and a high-precision fraction, converts
+`1e-400` to zero, and serializes the nonfinite result of parsing `1e400`
+as null. Two controls, `1.25` and `42.00`, retain their exact mathematical
+values. The real producer and BatchReceipt each exited 0 with exact stage
+inventory. Both tools correctly answer their different questions; this
+is native Number behavior, not a BatchReceipt or Node bug. The original
+source bytes are unchanged. No external data, service or model is used.
+Run the standalone contract and Node regressions with
+`python3 -m unittest test_json_decimal_receipt -v`.
