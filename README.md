@@ -340,6 +340,47 @@ unable to audit. The report includes zero-based positions, not raw
 identifier values. Keep reports local if row positions are sensitive.
 No source or output file is modified.
 
+### Native SQLite and JavaScript can make opposite delivery decisions
+
+Run the [offline replay](sqlite-json-duplicate-replay.mjs) with Node
+24 or later providing the required SQLite module and JSON source context:
+
+```sh
+node sqlite-json-duplicate-replay.mjs
+node --test sqlite-json-duplicate-replay.test.mjs
+```
+
+The independently approved row has ID 2. The same six synthetic JSON
+arrays were parsed using Node 24.24.0 (SQLite 3.54.1) and independently
+using Python 3.12.16 with SQLite 3.55.0. Native Python object parsing
+and JavaScript agree on the last surviving member in these fixtures;
+both SQLite versions project the first matching ID.
+
+| Input case | SQLite ID | JavaScript ID | Strict handoff |
+| --- | ---: | ---: | --- |
+| Duplicate ID, 1 then 2 | 1 | 2 | Refused |
+| Duplicate ID, 2 then 1 | 2 | 1 | Refused |
+| Escaped name for first ID, 1 then 2 | 1 | 2 | Refused |
+| Unique outer ID, nested duplicate | 2 | 2 | Refused |
+| IDs in distinct object scopes | 2 | 2 | Matched |
+| Identical duplicate ID, 2 then 2 | 2 | 2 | Refused |
+
+All six report `json_valid=1` in both tested SQLite builds; `json()`
+also returned exactly the same minified fixture bytes, preserving the
+duplicates. Three cases produce opposite ID acceptance decisions.
+Even checking the projected value and syntax together is therefore
+insufficient on these inputs. Reject ambiguous members at the original
+text boundary, before projection or normalization, not only after a
+lossy object parse. The existing two-file receipt accepts the valid
+separate-object control and refuses all five ambiguous arrays.
+
+[SQLite documents](https://www.sqlite.org/json1.html#the_json_function)
+that preserving duplicate labels through `json()` is not guaranteed.
+This is an interoperability observation of specific native runtime
+versions, not a claim that SQLite or JavaScript is defective or that
+every future version chooses the same member. It tests synthetic
+integer identity, not authentication or arbitrary SQL/JSON syntax.
+
 ### Duplicate-name check cost (single-machine replay)
 
 Fresh checkout `2f3a499`: Node 24.24.0 ran all 58 tests locally,
