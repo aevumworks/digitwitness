@@ -7,7 +7,7 @@ const MAX_BYTES = 16 * 1024 * 1024;
 
 // JSON.parse already validated syntax. Inspect names before relying on its
 // last-value-wins object representation. Each object owns its own name set.
-function rejectDuplicateMembers(text) {
+function reviewMemberNames(text, rejectNulMemberNames) {
   const stack = [];
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
@@ -26,13 +26,15 @@ function rejectDuplicateMembers(text) {
         const names = stack.at(-1);
         const name = JSON.parse(text.slice(start, i + 1));
         if (names.has(name)) throw new Error('duplicate JSON member name');
+        if (rejectNulMemberNames && name.includes('\u0000'))
+          throw new Error('NUL in JSON member name is not allowed by the selected policy');
         names.add(name);
       }
     }
   }
 }
 
-function indexRows(text, key, field) {
+function indexRows(text, key, field, rejectNulMemberNames) {
   if (typeof text !== 'string' || Buffer.byteLength(text) > MAX_BYTES) throw new Error('JSON exceeds input budget');
   const token = Symbol('numeric token');
   const rows = JSON.parse(text, (k, value, context) => {
@@ -40,7 +42,7 @@ function indexRows(text, key, field) {
     if (typeof context?.source !== 'string') throw new Error('JSON source context unavailable');
     return { [token]: context.source };
   });
-  rejectDuplicateMembers(text);
+  reviewMemberNames(text, rejectNulMemberNames);
   if (!Array.isArray(rows)) throw new Error('expected a top-level record array');
   const result = new Map();
   rows.forEach((row, index) => {
@@ -55,12 +57,12 @@ function indexRows(text, key, field) {
   return result;
 }
 
-export function auditHandoff(beforeText, afterText, key, field) {
+export function auditHandoff(beforeText, afterText, key, field, {rejectNulMemberNames = false} = {}) {
   if (typeof key !== 'string' || typeof field !== 'string' || !key || !field || key === field) {
     throw new Error('distinct nonempty key and identifier fields required');
   }
-  const before = indexRows(beforeText, key, field);
-  const after = indexRows(afterText, key, field);
+  const before = indexRows(beforeText, key, field, rejectNulMemberNames);
+  const after = indexRows(afterText, key, field, rejectNulMemberNames);
   if (!before.size) throw new Error('empty reference provides no identity evidence');
   const missing = [], added = [], changed = [];
   for (const [k, row] of before) {
@@ -76,9 +78,12 @@ export function auditHandoff(beforeText, afterText, key, field) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    if (process.argv.length !== 6) throw new Error('usage: node json-id-handoff.mjs BEFORE AFTER ROW_KEY ID_FIELD');
-    const [before, after, key, field] = process.argv.slice(2);
-    const result = auditHandoff(readFileSync(before, 'utf8'), readFileSync(after, 'utf8'), key, field);
+    const args = process.argv.slice(2);
+    const rejectNulMemberNames = args.length === 5 && args[4] === '--reject-nul-member-names';
+    if (args.length !== 4 && !rejectNulMemberNames)
+      throw new Error('usage: node json-id-handoff.mjs BEFORE AFTER ROW_KEY ID_FIELD [--reject-nul-member-names]');
+    const [before, after, key, field] = args;
+    const result = auditHandoff(readFileSync(before, 'utf8'), readFileSync(after, 'utf8'), key, field, {rejectNulMemberNames});
     console.log(JSON.stringify(result, null, 2));
     process.exitCode = result.matched ? 0 : 1;
   } catch (err) {

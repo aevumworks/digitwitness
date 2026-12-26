@@ -381,6 +381,39 @@ versions, not a claim that SQLite or JavaScript is defective or that
 every future version chooses the same member. It tests synthetic
 integer identity, not authentication or arbitrary SQL/JSON syntax.
 
+### Optional member-name guard for SQLite JSON path consumers
+
+Two distinct JSON members can still alias in a SQLite path lookup.
+For example, the raw JSON names `"id\u0000legacy"` and `"id"` are distinct
+after decoding; ordinary JavaScript and Python object parsing retrieves
+the exact `id` member. The native SQLite versions above instead use the
+prefix before U+0000 for this lookup, as described in
+[SQLite's JSON quirks](https://www.sqlite.org/json1.html#quirks).
+
+In a synthetic approved row with ID 2, the delivered row
+`{"key":"a","id\u0000legacy":1,"id":2}` passes the default exact JSON ID
+receipt, but actual SQLite `json_extract(...,'$[0].id')` returns 1.
+Reversing the two member positions returns 2; with only the NUL-suffixed
+name, SQLite returns 1 although neither JavaScript nor Python has an
+exact `id` member. Both tested SQLite versions reported valid JSON.
+This is an observed consumer difference, not a duplicate-name bug
+in the exact-object receipt.
+
+If your downstream consumer uses SQLite JSON paths and you want a
+conservative rule that refuses this class of alias, opt in:
+
+```sh
+node json-id-handoff.mjs original.json delivered.json label id --reject-nul-member-names
+```
+
+Both original and delivered text are checked; any decoded member name
+containing U+0000 (including nested ones) causes exit 2. An ordinary
+string value containing U+0000 is unaffected by this rule, and the
+default exact JSON identity behavior is unchanged. It does not
+rewrite names, predict all path syntax, or guarantee SQL extraction
+semantics for other cases. The executable regression checks the native
+SQLite projection as well as the actual CLI exit/status behavior.
+
 ### Duplicate-name check cost (single-machine replay)
 
 Fresh checkout `2f3a499`: Node 24.24.0 ran all 58 tests locally,
