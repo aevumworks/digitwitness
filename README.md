@@ -870,3 +870,50 @@ or later return to range as proof of exact progress. Check every
 intermediate exact intended transition and transaction/concurrent-state
 preconditions before applying it to real data.
 [Frozen two-build output](sqlite-integer-transition-observed.json).
+
+### Prevent the overflow before the update: a guarded statement
+
+The [single-row guarded counter statement](sqlite-guarded-counter.sql)
+is an executable reference for the narrow trigger-free fixture above.
+It binds an exact signed INTEGER delta and qualifies the **current**
+stored integer. For a positive delta, compare against MAX minus delta;
+for a negative delta, compare against MIN minus delta. Both corresponding
+bound subtractions are inside signed 64-bit range by construction.
+The addition is only eligible when the range comparison passes.
+Zero is a valid delta. A missing row, non-INTEGER value or non-INTEGER
+binding deliberately produces no returned row. No independent pre-read
+is used to decide whether the statement may update.
+
+```sh
+node sqlite-guarded-counter-replay.mjs
+python -B sqlite-guarded-counter-replay.py
+node --test sqlite-guarded-counter-replay.test.mjs
+python -B -m unittest test_sqlite_guarded_counter_replay -v
+```
+
+Actual SQLite 3.54.1 (Node) and 3.55.0 (Python), each with 9 starting
+integers × 9 delta integers × 2 storage modes (ordinary and STRICT):
+
+| Native build | Exact accepted transitions | Rejected overflow transitions | Other refused controls |
+| --- | ---: | ---: | ---: |
+| SQLite 3.54.1 | 122 | 40 | 11 |
+| SQLite 3.55.0 | 122 | 40 | 11 |
+
+Independent unbounded integer arithmetic verifies each allowed post-state,
+while every out-of-range guard leaves the original integer unchanged.
+The controls include integral REAL bindings, nonintegral REAL, text,
+NULL, missing rows and a preexisting REAL value in the ordinary table.
+
+The Python replay additionally uses two actual connections to one
+temporary database. For both upper and lower boundaries, in each table
+mode, connection A holds a write transaction and makes the last safe
+increment. Connection B's overlapping statement reports SQLITE_BUSY.
+After A commits, B runs the same single guarded statement again and
+receives zero rows; the committed boundary value remains exact. All four
+controlled cases pass. This is a statement-level arithmetic pattern,
+not generic retry advice, idempotency, a migration or proof of committed
+state in the presence of triggers, additional writes, failed transactions,
+or different schemas. Adapt the row identity to the actual application;
+check the returned row count and the surrounding transaction result.
+Do not run the fixture as a migration against a production database.
+[Frozen observed matrix and two-connection controls](sqlite-guarded-counter-observed.json).

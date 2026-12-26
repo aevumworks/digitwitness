@@ -1,0 +1,52 @@
+{
+  "node": {
+    "accepted": 122,
+    "cases": 162,
+    "other_controls": 11,
+    "rejected": 40,
+    "sqlite": "3.54.1"
+  },
+  "python": {
+    "matrix": {
+      "accepted": 122,
+      "cases": 162,
+      "other_controls": 11,
+      "rejected": 40,
+      "sqlite": "3.55.0"
+    },
+    "two_connections": [
+      {
+        "delta": 1,
+        "first_returned": 1,
+        "second_after_commit": 0,
+        "second_while_locked": "SQLITE_BUSY",
+        "stored": "9223372036854775807",
+        "strict": false
+      },
+      {
+        "delta": -1,
+        "first_returned": 1,
+        "second_after_commit": 0,
+        "second_while_locked": "SQLITE_BUSY",
+        "stored": "-9223372036854775808",
+        "strict": false
+      },
+      {
+        "delta": 1,
+        "first_returned": 1,
+        "second_after_commit": 0,
+        "second_while_locked": "SQLITE_BUSY",
+        "stored": "9223372036854775807",
+        "strict": true
+      },
+      {
+        "delta": -1,
+        "first_returned": 1,
+        "second_after_commit": 0,
+        "second_while_locked": "SQLITE_BUSY",
+        "stored": "-9223372036854775808",
+        "strict": true
+      }
+    ]
+  }
+}
