@@ -1,0 +1,24 @@
+name: Native SQLite storage-class receipt
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  storage-class:
+    name: Storage class / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - name: Record native SQLite and require both actual tests
+        run: python -S -B -c "import sqlite3,unittest; print(sqlite3.sqlite_version); s=unittest.defaultTestLoader.loadTestsFromName('test_sqlite_float_class_receipt'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"

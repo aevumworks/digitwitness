@@ -955,3 +955,69 @@ or different schemas. Adapt the row identity to the actual application;
 check the returned row count and the surrounding transaction result.
 Do not run the fixture as a migration against a production database.
 [Frozen observed matrix and two-connection controls](sqlite-guarded-counter-observed.json).
+
+## SQLite numeric categories can collapse before export
+
+In data and model-score delivery, an intentionally absent measurement
+is not necessarily interchangeable with a NaN. Actual CPython 3.12.16
+and SQLite 3.55.0 bound seven fictional values into a STRICT REAL
+table. The database retained all seven row IDs.
+
+| Intended value | SQLite type / read-back category | Actual JSON export |
+| --- | --- | --- |
+| NaN | null / null | null |
+| Explicit NULL | null / null | null |
+| Positive infinity | real / positive infinity | 9.0e+999 |
+| Negative infinity | real / negative infinity | -9.0e+999 |
+| 3.25 | real / finite | 3.25 |
+| -0.0 | real / negative zero | 0.0 |
+| +0.0 | real / positive zero | 0.0 |
+
+The JSON number tokens shown are the actual observed SQLite export,
+not a promise that consumers preserve their meaning. Even without a
+JSON export, the stored NaN and explicit NULL are indistinguishable
+in this fixture. For the two opposing infinities, row count and
+nonnull count were both 2, yet SUM, TOTAL and AVG returned NULL.
+An explicit SQL CHECK accepting NULL or values within ±1e308 rejected
+both infinities; the NaN binding still arrived as an allowed NULL.
+Validate intended numeric categories before binding, not only through
+row counts or a range-or-null SQL check.
+
+### Independent storage-class receipt
+
+```sh
+python -B sqlite_float_class_receipt.py received.sqlite expected-classes.json --table measurements --key id --column value
+```
+
+The independently supplied JSON plan maps each exact text ID to
+an intended category, for example
+
+```json
+{"001":"finite_real","002":"nan","003":"null"}
+```
+
+Recognized categories: `null`, `nan`, `positive_infinity`,
+`negative_infinity`, `positive_zero_real`, `negative_zero_real`,
+`finite_real` (nonzero), `integer`. Text and blob storage are reported
+as different, not automatically coerced. Exit 0 means exact
+ID/category membership matched; 1 identifies changed/missing/extra
+IDs; 2 refuses an unavailable, ambiguous or unsupported review.
+This is a standard-library read-only SQL transaction over a small
+trusted settled database, explicit ordinary main table and text-key
+column (64 MiB DB, 10,000 rows, 2 MiB plan). It compares categories,
+not finite magnitudes, NaN payload bits, source authenticity or
+aggregate accuracy; it cannot recover a previously lost NaN.
+SQLite may consult WAL/auxiliary files if present. Reports contain
+row IDs, so keep them private. No source database changes are made.
+
+```sh
+python -B sqlite_float_class_replay.py
+python -S -B -m unittest test_sqlite_float_class_receipt -v
+```
+
+[Actual observed native replay](sqlite-float-class-observed.json).
+Two runs with the same SQLite toolchain produced identical JSON.
+The targeted Linux/Windows workflow requires both native receipt
+tests to run, and records the SQLite version; it is not a claim
+that all other repository experiments are covered. Runtime JSON
+serialization and signed-zero behavior can vary by SQLite build.

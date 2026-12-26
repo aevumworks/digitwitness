@@ -1,0 +1,78 @@
+{
+  "finite_or_null_guard": {
+    "nan": "null",
+    "neginf": "rejected",
+    "negzero": "negative_zero_real",
+    "null": "null",
+    "number": "finite_real",
+    "posinf": "rejected",
+    "poszero": "positive_zero_real"
+  },
+  "opposing_infinities_aggregate": [
+    2,
+    2,
+    null,
+    null,
+    null
+  ],
+  "receipt": {
+    "changes": [
+      {
+        "expected": "nan",
+        "id": "nan",
+        "observed": "null"
+      }
+    ],
+    "expected_rows": 7,
+    "matches": false,
+    "missing": [],
+    "observed_rows": 7,
+    "scope": "explicit_sqlite_numeric_storage_class_by_literal_id",
+    "unexpected": []
+  },
+  "sqlite": "3.55.0",
+  "stored": [
+    {
+      "class": "null",
+      "id": "nan",
+      "json": "{\"value\":null}",
+      "type": "null"
+    },
+    {
+      "class": "negative_infinity",
+      "id": "neginf",
+      "json": "{\"value\":-9.0e+999}",
+      "type": "real"
+    },
+    {
+      "class": "negative_zero_real",
+      "id": "negzero",
+      "json": "{\"value\":0.0}",
+      "type": "real"
+    },
+    {
+      "class": "null",
+      "id": "null",
+      "json": "{\"value\":null}",
+      "type": "null"
+    },
+    {
+      "class": "finite_real",
+      "id": "number",
+      "json": "{\"value\":3.25}",
+      "type": "real"
+    },
+    {
+      "class": "positive_infinity",
+      "id": "posinf",
+      "json": "{\"value\":9.0e+999}",
+      "type": "real"
+    },
+    {
+      "class": "positive_zero_real",
+      "id": "poszero",
+      "json": "{\"value\":0.0}",
+      "type": "real"
+    }
+  ]
+}
