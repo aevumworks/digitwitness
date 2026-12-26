@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { pythonRun } from './python-oracle.mjs';
 import { fileURLToPath } from 'node:url';
 
 test('actual SQLite-to-pandas: final nullable dtype does not prove exact input',t=>{
-  const version=spawnSync('python3',['-c','import pandas; print(pandas.__version__)'],{encoding:'utf8',timeout:15000});
+  const version=pythonRun(['-c','import pandas; print(pandas.__version__)'],{encoding:'utf8',timeout:15000});
   if(version.error?.code==='ENOENT'||version.stderr?.includes("No module named 'pandas'"))
     return t.skip('optional Python/pandas unavailable');
   assert.equal(version.status,0,version.stderr);
   if(!['2.2.3','3.1.2'].includes(version.stdout.trim()))return t.skip('replay pinned to observed pandas versions');
-  const result=spawnSync('python3',[fileURLToPath(new URL('./pandas-sql-id-replay.py',import.meta.url))],{encoding:'utf8',timeout:15000});
+  const result=pythonRun([fileURLToPath(new URL('./pandas-sql-id-replay.py',import.meta.url))],{encoding:'utf8',timeout:15000});
   assert.equal(result.status,0,result.stderr);
   const {cases}=JSON.parse(result.stdout);
   for(const name of ['default_full','default_in_two_chunks','explicit_Int64_full','no_float_coercion_full','no_float_coercion_Int64','explicit_string_full']){

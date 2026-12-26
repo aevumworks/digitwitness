@@ -1017,7 +1017,34 @@ python -S -B -m unittest test_sqlite_float_class_receipt -v
 
 [Actual observed native replay](sqlite-float-class-observed.json).
 Two runs with the same SQLite toolchain produced identical JSON.
-The targeted Linux/Windows workflow requires both native receipt
-tests to run, and records the SQLite version; it is not a claim
-that all other repository experiments are covered. Runtime JSON
-serialization and signed-zero behavior can vary by SQLite build.
+The [first targeted Linux/Windows workflow run](https://github.com/aevumworks/digitwitness/actions/runs/52015285343)
+executed both actual tests without skips: native SQLite 3.46.1 and
+3.49.1 respectively. The local recorded JSON uses 3.55.0. Runtime
+JSON serialization and signed-zero behavior can vary by SQLite build.
+
+## Run offline checks without installing packages
+
+With Python 3.12 and Node.js 24 on PATH, from this repository:
+
+```sh
+python -S -B -m unittest discover -v
+node verify-offline.mjs
+```
+
+Set `DIGITWITNESS_PYTHON` to the desired Python executable when it
+is not named `python3`; the Linux/Windows workflow uses `python`.
+The Node verifier invokes all shipped test files, selects the same
+explicit Python executable for its independent JSON oracle, and
+disables Python site packages. Only the three named optional pandas
+tests and the optional jq integration may skip. Unexpected skips
+fail the gate, even if the underlying Node test runner exits zero.
+
+Actual local offline run: Python 11/11, Node 79/82 (three explicitly
+optional pandas skipped; jq present). A negative control pointing
+the Python oracle to an unavailable executable made the ordinary
+Node runner succeed with four skips, but the gate rejected the
+additional required oracle skip (exit 1). The expanded workflow
+runs both suites as well as the two focused native SQLite tests.
+Optional pandas/other integration research remains separately
+reproducible; the offline gate does not pretend those skipped tests
+ran.

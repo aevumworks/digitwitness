@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { auditHandoff } from './json-id-handoff.mjs';
-import { spawnSync } from 'node:child_process';
+import { pythonRun } from './python-oracle.mjs';
 
 const reference = '[{"row":"A","id":9007199254740993}]';
 const check = value => auditHandoff(reference, value, 'row', 'id');
@@ -28,7 +28,7 @@ test('compares object names to independently decoded Python pairs', t => {
     variants.push('[{"row":"A","id":9007199254740993,"extra":'+obj+'}]');
     variants.push('[{"row":"A","id":9007199254740993,"extra":['+obj+',{'+a+':3}]}]');
   }
-  const oracle = spawnSync('python3', ['-c', [
+  const oracle = pythonRun( ['-c', [
     'import json,sys',
     'def hook(pairs):',
     '    if len({k for k,v in pairs}) != len(pairs): raise ValueError("duplicate")',

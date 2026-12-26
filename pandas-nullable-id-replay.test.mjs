@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { pythonRun } from './python-oracle.mjs';
 import { fileURLToPath } from 'node:url';
 
 function pandasReplay(t, script) {
-  const version = spawnSync('python3', ['-c', 'import pandas; print(pandas.__version__)'],
+  const version = pythonRun( ['-c', 'import pandas; print(pandas.__version__)'],
                             {encoding: 'utf8', timeout: 15000});
   if (version.error?.code === 'ENOENT' ||
       version.stderr?.includes("No module named 'pandas'"))
@@ -12,7 +12,7 @@ function pandasReplay(t, script) {
   assert.equal(version.status, 0, version.stderr);
   if (!['2.2.3','3.0.0','3.1.2'].includes(version.stdout.trim()))
     return t.skip('replay pinned to observed pandas versions');
-  const result = spawnSync('python3', [fileURLToPath(new URL(script, import.meta.url))],
+  const result = pythonRun( [fileURLToPath(new URL(script, import.meta.url))],
                            {encoding: 'utf8', timeout: 15000});
   assert.equal(result.status, 0, result.stderr);
   return JSON.parse(result.stdout).cases;
