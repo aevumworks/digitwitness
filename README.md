@@ -710,3 +710,5 @@ of an existing database; it does not model arbitrary SQL expressions,
 collations, constraints, adapters, or transformations after insertion.
 If identifiers are lexical, prefer an explicitly text-preserving
 data contract and verify the actual downstream consumer as well.
+
+- [Exact integer SUM order audit](SQLITE-INTEGER-SUM-REPLAY.md): native SQLite overflow can depend on order even when the final integer total fits.
