@@ -63,3 +63,9 @@ jobs:
           python -m pip install pandas==2.2.3 numpy==2.3.5 python-dateutil==4.0.0 pytz==2026.6 tzdata==2026.6
           python -B local_event_native_replay.py > observed-local-event-run.json
           python -c "import json; assert json.load(open('observed-local-event-run.json', encoding='utf-8-sig')) == json.load(open('observed-local-event.json'))"
+      - name: Require 10000-event independent delivery trial
+        env:
+          PYTHONTZPATH: ''
+        run: |
+          python -B try_event_delivery.py --json > observed-event-trial-run.json
+          python -c "import json; assert json.load(open('observed-event-trial-run.json', encoding='utf-8-sig')) == json.load(open('observed-event-delivery-trial.json'))"

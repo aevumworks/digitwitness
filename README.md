@@ -1324,3 +1324,23 @@ python -B local_event_native_replay.py
 pandas conversions, three successful independent UTC receipts,
 three normal no-fold cases, nine ambiguous/gap/impossible-fold
 refusals, and wrong pin/existing destination controls.
+
+### One-command event-delivery acceptance trial
+
+```sh
+python -B try_event_delivery.py
+```
+
+Requires Python 3.12 and IANA timezone data (native CI uses pinned
+tzdata 2026.6). No pandas or API is needed for this trial. In a
+temporary directory, generate 10,000 explicitly disambiguated
+synthetic events and an independently constructed UTC approval,
+using the fixture's supplied offsets rather than the resolver.
+The positive delivery matches all values. One deliberately wrong but
+plausible fold choice passes resolution while the independent delivery
+receipt rejects its single changed instant without a row-count change.
+An absent fold and a nonexistent local clock time are refused before
+output. The original and approval bytes are preserved. This is a
+workflow test, not proof of the historical truth of an input timestamp.
+Use `--events 4` for a tiny trial or `--json` for the machine-readable
+result. [Recorded outcomes](observed-event-delivery-trial.json).
