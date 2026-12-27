@@ -1249,3 +1249,41 @@ a value above JavaScript's safe integer range. Correct/reordered
 columns match; wrong relationship, duplicated pair and lost zero
 prefix all fail. The additional six malformed/pin cases fail closed.
 Run `python -S -B -m unittest test_sqlite_join_pair_csv -v`.
+
+## Equal local datetimes can identify different event instants
+
+During an autumn clock rollback, two events can have the same local
+time and same ZoneInfo zone but different UTC offsets. Actual Python
+3.12 datetime comparisons with the same ZoneInfo instance treat
+both as equal; subtraction is zero and a set retains only one key.
+In three fictional native controls (New York, Berlin, Lord Howe),
+the UTC differences are 3600, 3600 and 1800 seconds respectively.
+This is documented datetime wall-time behavior, not a defect claim.
+A deduplication or export keyed by local time can lose an event even
+though a schema or a row count still looks reasonable.
+
+```sh
+python -S -B instant_receipt.py approved.csv observed.csv --require-approved-sha256 APPROVED_HASH
+```
+
+Each UTF-8 CSV must have exactly the header `id,timestamp`, one
+unique stable ID per event, and explicit numeric UTC offset or Z.
+For example `a,2025-11-02T01:30:00-04:00` and
+`b,2025-11-02T01:30:00-05:00`. The receipt compares the exact
+UTC instant per ID independent of row order or formatting-equivalent
+offsets, returns only hashes and counts, and never modifies files.
+Exit 0: same roster and instants; 1: missing, unexpected or changed
+instants; 2: unsupported/ambiguous input or wrong independent pin.
+Rejects naive local timestamps, unknown offset -00:00, sub-microsecond
+precision and duplicates. Limits: 50,000 records, 8 MiB per input;
+not validation of source timezone policy, event chronology, clock
+accuracy or an arbitrary CSV dialect.
+
+```sh
+python -B instant_fold_replay.py
+python -S -B -m unittest test_instant_receipt -v
+```
+
+The native replay needs an IANA timezone database (CI pins tzdata
+2026.6), but the receiver CLI only needs Python 3.12 standard library.
+[Observed native controls](observed-instant-fold.json).

@@ -48,3 +48,11 @@ jobs:
         run: python -S -B sqlite-join-pair-replay.py
       - name: Require native SQLite CSV pair delivery acceptance
         run: python -S -B -m unittest test_sqlite_join_pair_csv -v
+      - name: Require real timezone fold identity replay
+        env:
+          PYTHONTZPATH: ''
+        run: |
+          python -m pip install tzdata==2026.6
+          python -B instant_fold_replay.py > observed-fold-run.json
+          python -c "import json; assert json.load(open('observed-fold-run.json', encoding='utf-8-sig')) == json.load(open('observed-instant-fold.json'))"
+          python -S -B -m unittest test_instant_receipt -v
