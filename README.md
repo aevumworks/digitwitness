@@ -1208,3 +1208,44 @@ identical pairs are a mismatch. Up to 4,096 rows and 1 MiB per file are
 supported; the approved pin checks independently obtained exact bytes.
 This is not an outer-join/null policy, a cardinality estimate, a proof
 of complete extraction or a substitute for approving the relation.
+
+#### Check actual CSV exports without hand-converting them to JSON
+
+For a practical SQLite or other SQL export, keep the independently
+approved pair inventory and the observed query export as CSVs. The
+default header names are left_id and right_id; column order can differ.
+Additional columns are allowed but not emitted. Use literal stable text
+IDs rather than numerical values:
+
+```csv
+left_id,right_id
+00017,9007199254740993
+```
+
+```sh
+python -S -B sqlite-join-pair-csv.py approved.csv observed.csv --require-approved-sha256 "$APPROVED_CSV_SHA256"
+# For differently named fields:
+python -S -B sqlite-join-pair-csv.py approved.csv observed.csv --left-column source_id --right-column target_id
+```
+
+The [CSV adapter](sqlite-join-pair-csv.py) reads the native Python comma
+and quote dialect from UTF-8 (optional leading BOM), preserving spaces,
+leading zeros, large integer spellings and embedded quoted newlines.
+It projects only the selected columns into temporary JSON and invokes
+the same Node receipt. The output binds both actual CSV byte hashes plus
+the projected pair hashes. The independently approved CSV pin is checked
+before reading the observed file. No source file is changed. Exit
+0 matches, 1 differs and 2 is unavailable. It rejects duplicate
+or ambiguous headers, malformed row widths, empty selected identifiers,
+invalid UTF-8 and excessive input. It does not infer spreadsheet types,
+execute formulas, certify complete extraction, or support arbitrary
+CSV dialects or outer joins. Python 3.12 and Node 24 are the tested
+runtime pair.
+
+The [native SQLite CSV delivery test](test_sqlite_join_pair_csv.py)
+exports five actual or deliberately altered equal-count results with
+BOM, CRLF, quoted commas/newlines, quotes, leading zeros, CJK and
+a value above JavaScript's safe integer range. Correct/reordered
+columns match; wrong relationship, duplicated pair and lost zero
+prefix all fail. The additional six malformed/pin cases fail closed.
+Run `python -S -B -m unittest test_sqlite_join_pair_csv -v`.
