@@ -1,0 +1,92 @@
+{
+  "yaml": "2.8.2",
+  "cases": {
+    "yaml12_boolean_control": {
+      "matches": true,
+      "projection_matches": true,
+      "source": 4,
+      "map": 4,
+      "object": 4,
+      "unsafe_number_keys": 0,
+      "collision_groups": 0
+    },
+    "boolean_to_string": {
+      "matches": false,
+      "projection_matches": false,
+      "source": 2,
+      "map": 2,
+      "object": 1,
+      "unsafe_number_keys": 0,
+      "collision_groups": 1
+    },
+    "integer_to_string": {
+      "matches": false,
+      "projection_matches": false,
+      "source": 2,
+      "map": 2,
+      "object": 1,
+      "unsafe_number_keys": 0,
+      "collision_groups": 1
+    },
+    "null_to_empty": {
+      "matches": false,
+      "projection_matches": false,
+      "source": 2,
+      "map": 2,
+      "object": 1,
+      "unsafe_number_keys": 0,
+      "collision_groups": 1
+    },
+    "nested_overwrite": {
+      "matches": false,
+      "projection_matches": false,
+      "source": 5,
+      "map": 5,
+      "object": 2,
+      "unsafe_number_keys": 0,
+      "collision_groups": 1
+    },
+    "quoted_control": {
+      "matches": true,
+      "projection_matches": true,
+      "source": 2,
+      "map": 2,
+      "object": 2,
+      "unsafe_number_keys": 0,
+      "collision_groups": 0
+    },
+    "unsafe_key": {
+      "matches": false,
+      "projection_matches": true,
+      "source": 1,
+      "map": 1,
+      "object": 1,
+      "unsafe_number_keys": 1,
+      "collision_groups": 0
+    },
+    "unsafe_key_bigint": {
+      "matches": true,
+      "projection_matches": true,
+      "source": 1,
+      "map": 1,
+      "object": 1,
+      "unsafe_number_keys": 0,
+      "collision_groups": 0
+    },
+    "adjacent_default": {
+      "matches": null,
+      "status": "review_unavailable",
+      "parse_error": "DUPLICATE_KEY"
+    },
+    "adjacent_bigint": {
+      "matches": true,
+      "projection_matches": true,
+      "source": 2,
+      "map": 2,
+      "object": 2,
+      "unsafe_number_keys": 0,
+      "collision_groups": 0
+    }
+  },
+  "refusal_and_cli_controls": true
+}

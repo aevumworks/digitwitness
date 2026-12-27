@@ -38,3 +38,9 @@ jobs:
         run: |
           python -m pip install PyYAML==6.0.3
           python -B yaml_key_receipt_native.py
+      - name: Reproduce actual YAML 1.2 Map and object projection
+        run: |
+          npm pack yaml@2.8.2 --ignore-scripts --silent
+          node -e "const h=require('crypto').createHash('sha256').update(require('fs').readFileSync('yaml-2.8.2.tgz')).digest('hex'); if(h!=='bf99551503fa80b353bab949227e18bd05f28b4f3117b593614f478e37c443b2')process.exit(1)"
+          tar -xzf yaml-2.8.2.tgz
+          node yaml_js_projection_native.mjs package

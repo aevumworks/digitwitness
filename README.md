@@ -1098,3 +1098,52 @@ nonstring key. This does **not** mean GitHub Actions parses that file
 incorrectly; it illustrates why using a different library as an
 independent configuration reader can alter the keys before any
 downstream check executes.
+
+### YAML 1.2 parser success isn't enough for JavaScript object projection
+
+The installed [yaml 2.8.2 package](https://www.npmjs.com/package/yaml/v/2.8.2)
+provides separate native Map and plain-object projections. The optional
+receipt checks actual counts in both, with a controlled scalar-key scope:
+
+```sh
+npm pack yaml@2.8.2 --ignore-scripts
+tar -xzf yaml-2.8.2.tgz
+node yaml_js_projection_receipt.mjs package config.yaml
+node yaml_js_projection_receipt.mjs package config.yaml --bigint
+```
+
+The exact package tarball SHA-256 used here and checked in CI is
+`bf99551503fa80b353bab949227e18bd05f28b4f3117b593614f478e37c443b2`.
+Use a clean scratch folder for extraction; the parser is an optional
+dependency, not bundled by DigitWitness.
+
+[Ten actual Node observations](observed-yaml-js-projection.json) show
+that the same YAML 1.2 document can retain both typed keys in a native
+Map but collapse into one plain-object property:
+
+| Input keys | Map entries | Plain object entries |
+| --- | ---: | ---: |
+| yes, on, true, 1 | 4 | 4 |
+| true, "true" | 2 | 1 |
+| 1, "1" | 2 | 1 |
+| null, "" | 2 | 1 |
+| true: nested two-key map, "true": nested one-key map | 5 including nested | 2 including nested |
+
+The same prior pinned DigitWitness workflow from the Python study has
+34 source, 34 Map and 34 plain-object entries under this YAML 1.2 parser.
+That doesn't guarantee Map-to-object conversion is lossless for other
+inputs. Two adjacent 16-digit integer keys are refused as a parser
+duplicate in the default number mode, but retain distinct entries under
+`--bigint`. A single unsafe-integer Number key is marked conservatively
+even if entry counts match.
+
+The report includes positions/types, not key names or values. Exit 0
+means the tested projection retains the supported key count and no
+unsafe-integer Number key was detected; 1 means a detected collapse or
+unsafe integer range; 2 means the review is unavailable. It requires one
+UTF-8 YAML 1.2 document ≤1 MiB with standard implicit scalar keys and
+bounded nesting. It refuses directives selecting another version,
+parse errors/warnings, aliases, anchors, merge/explicit/custom tags,
+complex and nonfinite keys. It is not a general YAML or numeric fidelity
+validator, and it does not claim that every application uses an object
+projection. Reproduce independently: `node yaml_js_projection_native.mjs package`.
