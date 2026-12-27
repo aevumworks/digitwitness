@@ -1147,3 +1147,64 @@ parse errors/warnings, aliases, anchors, merge/explicit/custom tags,
 complex and nonfinite keys. It is not a general YAML or numeric fidelity
 validator, and it does not claim that every application uses an object
 projection. Reproduce independently: `node yaml_js_projection_native.mjs package`.
+
+### Equal-count joins can silently change which records were paired
+
+SQLite's [collation precedence](https://sqlite.org/datatype3.html#collating_sequences)
+can make the orientation of an equality expression or a USING clause
+matter when its two columns have different collations. In a closed
+fixture, the left column uses NOCASE and the right column uses RTRIM.
+Both tables contain three distinct, exact literal row IDs and code
+values. With the independently approved NOCASE pairing, matching `A`
+to `a` and `C` to `C` is correct. Reversing the comparison instead
+matches `B ` to `B` and `C` to `C`. The same row count (two), distinct
+pair count (two) and input rows therefore hide a lost and an unexpected
+relationship.
+
+| Native SQLite query | Result rows | Approved pair receipt |
+| --- | ---: | --- |
+| l JOIN r ON l.code = r.code | 2 | match |
+| l JOIN r ON r.code = l.code | 2 | reject |
+| l JOIN r USING(code) | 2 | match |
+| r JOIN l USING(code) | 2 | reject |
+| Explicit NOCASE | 2 | match |
+| Explicit RTRIM | 2 | reject |
+| Explicit BINARY | 1 | reject |
+
+The [Node native fixture](sqlite-join-pair-receipt.mjs) and independent
+[Python native replay](sqlite-join-pair-replay.py) use actual SQLite
+without network or external data. All seven query outputs agree.
+This is expected collation semantics, not an SQLite defect or a general
+prescription to use NOCASE. The supplied case explicitly approves that
+relationship policy.
+
+```sh
+node sqlite-join-pair-receipt.mjs --demo
+python -S -B sqlite-join-pair-replay.py
+node --test sqlite-join-pair-receipt.test.mjs
+```
+
+#### Review your own exported row pairs independently
+
+Prepare the approved pair roster independently and export the observed
+join's actual stable left and right row IDs. Both files are JSON arrays
+of two-element string arrays, e.g.:
+
+```json
+[["left-record-1","right-record-1"],["left-record-3","right-record-3"]]
+```
+
+```sh
+node sqlite-join-pair-receipt.mjs approved.json observed.json --require-approved-sha256 "$APPROVED_SHA256"
+```
+
+The command compares unique pair membership without regard to row order,
+reports missing approval positions, unexpected observation positions and
+duplicate observation positions (zero-based), plus both input hashes. It
+does not print row IDs, execute supplied SQL or modify a database. Exit
+0 means exact membership, 1 mismatch and 2 unavailable. Use only a closed
+inner-join result with independent, unique stable identifiers; repeated
+identical pairs are a mismatch. Up to 4,096 rows and 1 MiB per file are
+supported; the approved pin checks independently obtained exact bytes.
+This is not an outer-join/null policy, a cardinality estimate, a proof
+of complete extraction or a substitute for approving the relation.

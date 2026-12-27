@@ -1,0 +1,173 @@
+{
+  "leftRows": 3,
+  "rightRows": 3,
+  "approved": [
+    [
+      "l1",
+      "r1"
+    ],
+    [
+      "l3",
+      "r3"
+    ]
+  ],
+  "outputs": {
+    "left_equality": {
+      "pairs": [
+        [
+          "l1",
+          "r1"
+        ],
+        [
+          "l3",
+          "r3"
+        ]
+      ],
+      "receipt": {
+        "matches": true,
+        "approvedRows": 2,
+        "observedRows": 2,
+        "distinctObservedPairs": 2,
+        "missingApprovedIndices": [],
+        "unexpectedObservedIndices": [],
+        "duplicateObservedIndices": []
+      }
+    },
+    "right_equality": {
+      "pairs": [
+        [
+          "l2",
+          "r2"
+        ],
+        [
+          "l3",
+          "r3"
+        ]
+      ],
+      "receipt": {
+        "matches": false,
+        "approvedRows": 2,
+        "observedRows": 2,
+        "distinctObservedPairs": 2,
+        "missingApprovedIndices": [
+          0
+        ],
+        "unexpectedObservedIndices": [
+          0
+        ],
+        "duplicateObservedIndices": []
+      }
+    },
+    "left_using": {
+      "pairs": [
+        [
+          "l1",
+          "r1"
+        ],
+        [
+          "l3",
+          "r3"
+        ]
+      ],
+      "receipt": {
+        "matches": true,
+        "approvedRows": 2,
+        "observedRows": 2,
+        "distinctObservedPairs": 2,
+        "missingApprovedIndices": [],
+        "unexpectedObservedIndices": [],
+        "duplicateObservedIndices": []
+      }
+    },
+    "right_using": {
+      "pairs": [
+        [
+          "l2",
+          "r2"
+        ],
+        [
+          "l3",
+          "r3"
+        ]
+      ],
+      "receipt": {
+        "matches": false,
+        "approvedRows": 2,
+        "observedRows": 2,
+        "distinctObservedPairs": 2,
+        "missingApprovedIndices": [
+          0
+        ],
+        "unexpectedObservedIndices": [
+          0
+        ],
+        "duplicateObservedIndices": []
+      }
+    },
+    "explicit_nocase": {
+      "pairs": [
+        [
+          "l1",
+          "r1"
+        ],
+        [
+          "l3",
+          "r3"
+        ]
+      ],
+      "receipt": {
+        "matches": true,
+        "approvedRows": 2,
+        "observedRows": 2,
+        "distinctObservedPairs": 2,
+        "missingApprovedIndices": [],
+        "unexpectedObservedIndices": [],
+        "duplicateObservedIndices": []
+      }
+    },
+    "explicit_rtrim": {
+      "pairs": [
+        [
+          "l2",
+          "r2"
+        ],
+        [
+          "l3",
+          "r3"
+        ]
+      ],
+      "receipt": {
+        "matches": false,
+        "approvedRows": 2,
+        "observedRows": 2,
+        "distinctObservedPairs": 2,
+        "missingApprovedIndices": [
+          0
+        ],
+        "unexpectedObservedIndices": [
+          0
+        ],
+        "duplicateObservedIndices": []
+      }
+    },
+    "explicit_binary": {
+      "pairs": [
+        [
+          "l3",
+          "r3"
+        ]
+      ],
+      "receipt": {
+        "matches": false,
+        "approvedRows": 2,
+        "observedRows": 1,
+        "distinctObservedPairs": 1,
+        "missingApprovedIndices": [
+          0
+        ],
+        "unexpectedObservedIndices": [],
+        "duplicateObservedIndices": []
+      }
+    }
+  }
+}
