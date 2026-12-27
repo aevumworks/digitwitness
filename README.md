@@ -1048,3 +1048,53 @@ runs both suites as well as the two focused native SQLite tests.
 Optional pandas/other integration research remains separately
 reproducible; the offline gate does not pretend those skipped tests
 ran.
+
+## YAML mapping keys can disappear in a successful configuration parse
+
+The [YAML 1.2 changes](https://yaml.org/spec/1.2.2/ext/changes/) describe
+different boolean/integer resolution from YAML 1.1. This **optional,
+parser-specific** receipt measures what the installed
+[PyYAML SafeLoader](https://pyyaml.org/wiki/PyYAMLDocumentation.html)
+actually constructs. It reports line/column, resolved tag and Python
+type for collisions, without echoing key names or values:
+
+```sh
+python -m pip install PyYAML==6.0.3
+python -B yaml_key_receipt.py config.yaml --string-keys
+```
+
+Exit 0 means no scalar-key collision in the supported scope (and no
+nonstring keys when explicitly requested); 1 means a collision or key
+type violation; 2 means unavailable. The regular gate permits a
+nonstring key when it does not collide; `--string-keys` is intended for
+configuration protocols requiring strings. The tool reports source pair
+count, native local map sizes, and entries reachable from the constructed
+root separately, since a duplicate parent can discard a whole map.
+Only one trusted local UTF-8 document ≤1 MiB, standard scalar keys,
+mapping/sequence collections, and depth ≤32 are supported. Anchors,
+aliases, merge keys, nonfinite mapping keys, and custom tags are refused;
+this is not a YAML conformance checker or a parser migration.
+
+Run the [native regression](yaml_key_receipt_native.py):
+
+```sh
+python -B yaml_key_receipt_native.py
+```
+
+The [measured eight-case matrix](observed-yaml-key-receipt.json) on
+PyYAML 6.0.3 contrasts SafeLoader with BaseLoader (that loader is an
+all-string-oriented control, **not** a YAML 1.2 recommendation).
+Four plain keys `yes`, `on`, `true`, `1` collapse into one Python
+mapping entry; three keys `01`, `1`, `1.0` also collapse into one.
+A quoted-string control retains all three keys. An overwritten nested
+mapping retains only two reachable entries out of six declared source
+pairs, though four native local entries exist across source maps.
+The controlled tests never need a real configuration secret.
+
+In the exact prior [public DigitWitness CI configuration](https://github.com/aevumworks/digitwitness/blob/b02158ce0f0043e749717efbcc82f08446cf6749/.github/workflows/native-storage.yml)
+the actual PyYAML string-key gate flags line 2, column 1 (`on`):
+34 source entries, 34 native reachable entries, no collision, one
+nonstring key. This does **not** mean GitHub Actions parses that file
+incorrectly; it illustrates why using a different library as an
+independent configuration reader can alter the keys before any
+downstream check executes.

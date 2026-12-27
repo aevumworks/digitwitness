@@ -34,3 +34,7 @@ jobs:
         run: node verify-offline.mjs
       - name: Record native SQLite and require both actual tests
         run: python -S -B -c "import sqlite3,unittest; print(sqlite3.sqlite_version); s=unittest.defaultTestLoader.loadTestsFromName('test_sqlite_float_class_receipt'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
+      - name: Reproduce optional native PyYAML key-identity receipt
+        run: |
+          python -m pip install PyYAML==6.0.3
+          python -B yaml_key_receipt_native.py

@@ -1,0 +1,85 @@
+{
+  "pyyaml": "6.0.3",
+  "cases": {
+    "bool_aliases": {
+      "source_entries": 4,
+      "native_reachable_entries": 1,
+      "base_loader_reachable_entries": 4,
+      "native_pair_groups": 1,
+      "non_string_keys": 4,
+      "collision_groups": 1,
+      "ordinary_gate": false,
+      "string_key_gate": false
+    },
+    "numeric_equivalence": {
+      "source_entries": 3,
+      "native_reachable_entries": 1,
+      "base_loader_reachable_entries": 3,
+      "native_pair_groups": 1,
+      "non_string_keys": 3,
+      "collision_groups": 1,
+      "ordinary_gate": false,
+      "string_key_gate": false
+    },
+    "nested_false": {
+      "source_entries": 4,
+      "native_reachable_entries": 2,
+      "base_loader_reachable_entries": 4,
+      "native_pair_groups": 2,
+      "non_string_keys": 3,
+      "collision_groups": 1,
+      "ordinary_gate": false,
+      "string_key_gate": false
+    },
+    "quoted_control": {
+      "source_entries": 3,
+      "native_reachable_entries": 3,
+      "base_loader_reachable_entries": 3,
+      "native_pair_groups": 3,
+      "non_string_keys": 0,
+      "collision_groups": 0,
+      "ordinary_gate": true,
+      "string_key_gate": true
+    },
+    "exact_duplicate": {
+      "source_entries": 2,
+      "native_reachable_entries": 1,
+      "base_loader_reachable_entries": 1,
+      "native_pair_groups": 1,
+      "non_string_keys": 0,
+      "collision_groups": 1,
+      "ordinary_gate": false,
+      "string_key_gate": false
+    },
+    "on_without_collision": {
+      "source_entries": 1,
+      "native_reachable_entries": 1,
+      "base_loader_reachable_entries": 1,
+      "native_pair_groups": 1,
+      "non_string_keys": 1,
+      "collision_groups": 0,
+      "ordinary_gate": true,
+      "string_key_gate": false
+    },
+    "nested_sequence": {
+      "source_entries": 4,
+      "native_reachable_entries": 3,
+      "base_loader_reachable_entries": 4,
+      "native_pair_groups": 3,
+      "non_string_keys": 2,
+      "collision_groups": 1,
+      "ordinary_gate": false,
+      "string_key_gate": false
+    },
+    "overwritten_mapping": {
+      "source_entries": 6,
+      "native_reachable_entries": 2,
+      "base_loader_reachable_entries": 3,
+      "native_pair_groups": 4,
+      "non_string_keys": 2,
+      "collision_groups": 2,
+      "ordinary_gate": false,
+      "string_key_gate": false
+    }
+  }
+}
