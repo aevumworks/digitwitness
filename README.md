@@ -1287,3 +1287,40 @@ python -S -B -m unittest test_instant_receipt -v
 The native replay needs an IANA timezone database (CI pins tzdata
 2026.6), but the receiver CLI only needs Python 3.12 standard library.
 [Observed native controls](observed-instant-fold.json).
+
+### Recover explicitly disambiguated local exports, not guessed instants
+
+Actual pandas 2.2.3 preserves both timezone-aware fold events.
+`tz_localize(None)` instead produces two identical local timestamp
+values, while `tz_convert(None)` produces two distinct UTC values.
+The native replay proves this in the three timezones above.
+These operations have different intended semantics.
+
+For an export where the zone and fold are independently known:
+
+```sh
+python -B local_event_resolve.py approved-local.csv --require-source-sha256 SOURCE_HASH --out normalized.csv
+```
+
+Input header: `id,local_timestamp,zone,fold`. The timestamp must be
+naive ISO local time with up to six fractional digits. Zone is an IANA
+key; fold is 0, 1 or empty. For genuinely ambiguous times, both possible
+instants round-trip; no choice is made without explicit fold evidence.
+Nonexistent times and an impossible fold are also refused. The report
+counts unresolved rows, and a fresh UTC CSV is produced only when
+every row resolves. The input and existing destinations are not
+modified. The resulting two-column file can be independently checked
+by `instant_receipt.py`. Exit 0 all resolved; 1 unresolved rows;
+2 invalid/unavailable evidence or existing destination.
+Requires suitable local zoneinfo data; pin the timezone database
+separately for real reproducibility. A known source hash does not
+authenticate its asserted zone or fold semantics.
+
+```sh
+python -B local_event_native_replay.py
+```
+
+[Native results](observed-local-event.json) include three actual
+pandas conversions, three successful independent UTC receipts,
+three normal no-fold cases, nine ambiguous/gap/impossible-fold
+refusals, and wrong pin/existing destination controls.

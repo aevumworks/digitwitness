@@ -56,3 +56,10 @@ jobs:
           python -B instant_fold_replay.py > observed-fold-run.json
           python -c "import json; assert json.load(open('observed-fold-run.json', encoding='utf-8-sig')) == json.load(open('observed-instant-fold.json'))"
           python -S -B -m unittest test_instant_receipt -v
+      - name: Require native pandas timezone export and explicit fold recovery
+        env:
+          PYTHONTZPATH: ''
+        run: |
+          python -m pip install pandas==2.2.3 numpy==2.3.5 python-dateutil==4.0.0 pytz==2026.6 tzdata==2026.6
+          python -B local_event_native_replay.py > observed-local-event-run.json
+          python -c "import json; assert json.load(open('observed-local-event-run.json', encoding='utf-8-sig')) == json.load(open('observed-local-event.json'))"
