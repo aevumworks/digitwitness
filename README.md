@@ -1640,3 +1640,22 @@ control passes all eight. See the [recorded outcomes](examples/numpy-npy-members
 python -B -m examples.numpy_npy_membership_replay
 python -S -B -m unittest test_npy_membership_receipt -v
 ```
+
+**Try without installing anything:** from a source checkout or extracted ZIP,
+run this one command with Python 3.10+:
+
+```sh
+python -S -B try_npy_membership.py
+```
+
+It generates 10,000 synthetic epoch-scale integer IDs and twenty binary64
+lookup values in a temporary directory with mixed Unicode/space filenames.
+Exact equality selects twenty IDs; an intentionally rounded candidate
+selects 5,012. The real verifier identifies all 4,992 extra selections,
+rejects an equal-count wrong-row mask, and refuses three malformed or
+unapproved inputs. All source files are checked unchanged; only temporary
+fixtures are used. No dependency, downloads, or private input is needed.
+This rounded demonstration is an illustrative producer, separately from
+the eight actual NumPy replay groups above. Machine-readable output is
+available with `--json` and compared to the
+[recorded trial](observed-npy-membership-trial.json) in CI.

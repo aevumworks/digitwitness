@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "case": "exact",
+      "exit": 0,
+      "false_negatives": 0,
+      "false_positives": 0
+    },
+    {
+      "case": "rounded",
+      "exit": 1,
+      "false_negatives": 0,
+      "false_positives": 4992
+    },
+    {
+      "case": "equal_count_wrong_rows",
+      "exit": 1,
+      "false_negatives": 1,
+      "false_positives": 1
+    },
+    {
+      "case": "short_mask",
+      "exit": 2,
+      "false_negatives": null,
+      "false_positives": null
+    },
+    {
+      "case": "noncanonical_boolean",
+      "exit": 2,
+      "false_negatives": null,
+      "false_positives": null
+    },
+    {
+      "case": "wrong_source_pin",
+      "exit": 2,
+      "false_negatives": null,
+      "false_positives": null
+    }
+  ],
+  "exact_matches": 20,
+  "lookup_rows": 20,
+  "rounded_matches": 5012,
+  "rows": 10000,
+  "source_arrays_unchanged": true
+}
