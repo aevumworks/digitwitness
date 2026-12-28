@@ -84,3 +84,5 @@ jobs:
           python -S -B -m unittest test_grouped_membership_receipt -v
           python -B -m examples.pandas_group_membership_replay > observed-membership-run.json
           python -c "import json; assert json.load(open('observed-membership-run.json', encoding='utf-8-sig')) == json.load(open('examples/pandas-group-membership-observed.json'))"
+      - name: Require install-free grouped delivery trial
+        run: python -S -B try_group_delivery.py

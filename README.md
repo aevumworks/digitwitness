@@ -9,6 +9,25 @@ parts, the text assembled by the visible layer, and the accessible name.
 The first observed divergence is more actionable than a final string
 inequality. This is a diagnostic tool, not another UI component or parser.
 
+## Check a grouped CSV delivery in under a minute
+
+Have a CSV export with group totals that look right? Run this independent
+fictional-data trial with Python 3.10+; no packages, network, or setup
+required after cloning.
+
+```sh
+git clone https://github.com/aevumworks/digitwitness.git
+cd digitwitness
+python -S -B try_group_delivery.py
+```
+
+Eleven CLI checks demonstrate overflow, missing and duplicate member
+identities, incorrect null sums, exact text IDs and refused overwrites.
+In particular, **wrong_members_aggregate_passes** returns 0 while
+**wrong_members_detected** returns 1. No files outside the temporary
+trial workspace are modified. Use [the real-data receipt](#verify-the-members-not-just-the-sums)
+with your independently observed membership CSV when ready.
+
 ## Try it in under a minute
 
 Use a supported Node.js runtime with full ICU. Tested on Node 22.24.0
