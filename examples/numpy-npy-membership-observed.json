@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "actual_matched": false,
+      "false_positive_ordinals": [
+        1,
+        4
+      ],
+      "float_endian": "<",
+      "integer_endian": "<",
+      "reference_matched": true,
+      "version": 1
+    },
+    {
+      "actual_matched": false,
+      "false_positive_ordinals": [
+        1,
+        4
+      ],
+      "float_endian": "<",
+      "integer_endian": "<",
+      "reference_matched": true,
+      "version": 2
+    },
+    {
+      "actual_matched": false,
+      "false_positive_ordinals": [
+        1,
+        4
+      ],
+      "float_endian": ">",
+      "integer_endian": "<",
+      "reference_matched": true,
+      "version": 1
+    },
+    {
+      "actual_matched": false,
+      "false_positive_ordinals": [
+        1,
+        4
+      ],
+      "float_endian": ">",
+      "integer_endian": "<",
+      "reference_matched": true,
+      "version": 2
+    },
+    {
+      "actual_matched": false,
+      "false_positive_ordinals": [
+        1,
+        4
+      ],
+      "float_endian": "<",
+      "integer_endian": ">",
+      "reference_matched": true,
+      "version": 1
+    },
+    {
+      "actual_matched": false,
+      "false_positive_ordinals": [
+        1,
+        4
+      ],
+      "float_endian": "<",
+      "integer_endian": ">",
+      "reference_matched": true,
+      "version": 2
+    },
+    {
+      "actual_matched": false,
+      "false_positive_ordinals": [
+        1,
+        4
+      ],
+      "float_endian": ">",
+      "integer_endian": ">",
+      "reference_matched": true,
+      "version": 1
+    },
+    {
+      "actual_matched": false,
+      "false_positive_ordinals": [
+        1,
+        4
+      ],
+      "float_endian": ">",
+      "integer_endian": ">",
+      "reference_matched": true,
+      "version": 2
+    }
+  ],
+  "numpy": "2.5.5"
+}

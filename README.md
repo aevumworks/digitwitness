@@ -1607,3 +1607,36 @@ receipt does not prove that independently by itself.
 
 Reproduce the pinned [actual results](examples/numpy-mixed-membership-observed.json)
 with NumPy 2.5.5 and `python -B -m examples.numpy_mixed_membership_replay`.
+
+#### Verify actual NPY artifacts without NumPy or JSON conversion
+
+The same exact membership check can consume the two **original approved**
+NumPy arrays and the actual delivered mask as files. This avoids exporting
+large integer identifiers through a JSON or spreadsheet conversion first.
+
+```sh
+python -S -B -m npy_membership_receipt approved-int64.npy approved-float64.npy actual-mask.npy \
+  --require-integers-sha256 <approved-integer-file-digest> \
+  --require-floats-sha256 <approved-float-file-digest>
+```
+
+The verifier uses the standard library, with no pickle loading, NumPy import,
+network, rewriting, or data disclosure. It supports only bounded
+one-dimensional NPY v1/v2 primitive arrays: signed int64 and float64 in either
+byte order, plus a canonical bool mask. Header schema, duplicate keys, payload
+extent, dtype, shape, and original file digests are checked independently.
+Other NPY formats and noncanonical bool bytes fail closed (exit 2).
+A mismatched mask exits 1, with false-positive and false-negative ordinals;
+exact agreement exits 0. The source digests must come from original approved
+arrays, not from the candidate's own claims.
+
+The [actual NumPy replay](examples/numpy_npy_membership_replay.py) writes all
+eight combinations of integer/float byte order and NPY v1/v2 using
+`numpy.lib.format.write_array`. NumPy 2.5.5 falsely selects two neighboring
+large integer IDs in each combination; the exact independently generated bool
+control passes all eight. See the [recorded outcomes](examples/numpy-npy-membership-observed.json).
+
+```sh
+python -B -m examples.numpy_npy_membership_replay
+python -S -B -m unittest test_npy_membership_receipt -v
+```

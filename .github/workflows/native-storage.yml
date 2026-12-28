@@ -102,3 +102,8 @@ jobs:
           python -S -B -m unittest test_mixed_membership_receipt -v
           python -B -m examples.numpy_mixed_membership_replay > observed-mixed-membership-run.json
           python -c "import json; assert json.load(open('observed-mixed-membership-run.json', encoding='utf-8-sig')) == json.load(open('examples/numpy-mixed-membership-observed.json'))"
+      - name: Require actual NPY array membership delivery
+        run: |
+          python -S -B -m unittest test_npy_membership_receipt -v
+          python -B -m examples.numpy_npy_membership_replay > observed-npy-membership-run.json
+          python -c "import json; assert json.load(open('observed-npy-membership-run.json', encoding='utf-8-sig')) == json.load(open('examples/numpy-npy-membership-observed.json'))"
