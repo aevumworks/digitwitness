@@ -1787,3 +1787,33 @@ python -B review_probe.py raw.json
 ```
 
 [Recorded native projection outcomes](examples/java-structured-time/observed.json).
+
+### Check SQLite restoration of text containing NUL
+
+Successful SQL restoration and `PRAGMA integrity_check` do not establish
+that the original values survived. On Python 3.12.16 / SQLite 3.55.0,
+a native `iterdump()` followed by `executescript()` restored all eight
+fictional rows and passed integrity checking, yet truncated three TEXT
+values containing U+0000. The same eight rows survived the native
+`Connection.backup()` path, including a BLOB with the same bytes as one
+TEXT value, NULL, empty text, and ordinary quoted text. SQLite documents
+[this dump limitation](https://sqlite.org/nulinstr.html); this is not a
+claim of a new SQLite defect or that every dump tool has this behavior.
+
+Verify an independently approved original against a restored database:
+
+```sh
+python -S -B sqlite_text_restore_receipt.py original.db restored.db --table records --key id --column value
+python -S -B -m unittest test_sqlite_text_restore_receipt -v
+```
+
+Only an explicitly selected ordinary UTF-8 main table, single integer
+primary key, and TEXT/BLOB/NULL column are supported. Raw stored byte
+digests and storage class distinguish empty text, empty blob, NULL,
+embedded NUL, and missing or extra keys; the report contains counts only.
+Exit 0 matches the selected observations, 1 means a mismatch, and 2 means
+unavailable or unsupported. The read-only snapshots are separate, so
+provide quiescent independently approved files, including relevant
+SQLite auxiliary files. Limits: 100,000 rows, 1 MiB per value, 64 MiB
+total value bytes per database. This is not a full database, schema,
+transaction, security or backup certification.
