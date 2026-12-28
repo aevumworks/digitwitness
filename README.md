@@ -1834,3 +1834,41 @@ provide quiescent independently approved files, including relevant
 SQLite auxiliary files. Limits: 100,000 rows, 1 MiB per value, 64 MiB
 total value bytes per database. This is not a full database, schema,
 transaction, security or backup certification.
+
+## SQLite restore: identical current rows can allocate previously used IDs
+
+A successful integrity check and equality of current keys are not
+proof that an AUTOINCREMENT table retained its allocator history.
+Actual SQLite 3.55.0 via Python 3.12.16: a fictional task table allocated
+IDs 1–10 and then kept only IDs 1–2. An ordinary schema-and-current-rows
+restore recreates the exact SQL and all remaining rows, but does not
+recreate the `sqlite_sequence` high-water mark. Native backup and native
+SQL dump preserve it in the controlled fixture.
+
+| Restore method | Integrity check | Current rows | Next generated ID |
+|---|---|---|---:|
+| SQLite backup | ok | identical | 11 |
+| SQLite iterdump | ok | identical | 11 |
+| DDL + surviving rows | ok | identical | 3 |
+
+The test also covers an emptied table with prior IDs, and a table
+that has never allocated an ID. All nine native restores are checked;
+the next ID is independently observed by inserting into a fresh
+in-memory backup of each fixture, never into the reviewed databases.
+
+```sh
+python -S -B sqlite_sequence_receipt.py approved.db restored.db --table tasks --key id
+python -S -B -m unittest test_sqlite_sequence_receipt -v
+```
+
+Use trusted, settled database snapshots and an explicitly selected
+ordinary AUTOINCREMENT rowid table with a single integer primary key.
+The read-only receipt compares SQL declaration, ordered current key
+roster, and literal selected `sqlite_sequence` row independently.
+Missing and explicit zero are distinct; malformed or duplicate
+allocator records are unavailable. It does not report key values,
+sequence values or other table data. The comparison is exact rather
+than semantic schema equivalence. It does not validate all rows,
+triggers, foreign keys, concurrent changes, or future behavior outside
+the tested fixture, and does not edit or repair the database. Exit 0
+matches, 1 differs, 2 unavailable.
