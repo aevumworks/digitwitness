@@ -74,3 +74,8 @@ jobs:
           python -S -B -m unittest test_grouped_integer_receipt -v
           python -B -m examples.pandas_group_receipt_replay > observed-pandas-group-run.json
           python -c "import json; assert json.load(open('observed-pandas-group-run.json', encoding='utf-8-sig')) == json.load(open('examples/pandas-group-receipt-observed.json'))"
+      - name: Require exact composite grouped export and receiver roundtrip
+        run: |
+          python -S -B -m unittest test_grouped_integer_table -v
+          python -B -m examples.pandas_group_table_replay > observed-pandas-group-table-run.json
+          python -c "import json; assert json.load(open('observed-pandas-group-table-run.json', encoding='utf-8-sig')) == json.load(open('examples/pandas-group-table-observed.json'))"

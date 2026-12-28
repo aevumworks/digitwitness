@@ -1,0 +1,11 @@
+{
+  "default_receiver_match": false,
+  "delimited_key_groups": 6,
+  "distinct_tuple_groups": 7,
+  "existing_output_exit": 2,
+  "explicit_text_receiver_match": true,
+  "independent_pandas_tuple_match": true,
+  "originals_unchanged": true,
+  "pandas": "2.2.3",
+  "source_rows": 8
+}

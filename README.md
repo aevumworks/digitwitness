@@ -1389,3 +1389,42 @@ Independent 10,000-row closed-form control verifies 100 totals larger
 than int64. This is a specific pandas 2.2.3 experiment and caller-declared
 null/sum semantics, not a claim about every pandas version or a report
 of a new upstream defect.
+
+### Produce and review a multi-column exact summary
+
+The machine-readable `grouped_integer_table.py` command generalizes the
+fixed-column receipt to one through eight explicitly ordered text keys
+and a named, canonical integer amount field. Extra source columns can
+remain present without being part of aggregation. Keys are actual
+tuples, not delimited joined strings. Source headers must be unique;
+summary columns are the chosen keys followed by row_count, value_count,
+and amount_sum. Null token and exact integer rules remain unchanged.
+
+```sh
+python -S -B grouped_integer_table.py export source.csv --group-key team --group-key period --amount cents --require-source-sha256 HEX --out fresh-summary.csv
+python -S -B grouped_integer_table.py review source.csv received-summary.csv --group-key team --group-key period --amount cents --require-source-sha256 HEX --require-policy-sha256 POLICY_HEX
+```
+
+Export validates the source first, orders groups deterministically,
+uses Python arbitrary-precision integers and checks a CSV parse
+round-trip before exclusive creation. The receipt exposes the grouping
+policy SHA-256; supply an independently approved policy digest to
+reject changed key selection/order or amount column. The flags remain
+explicit, and a successful match does not prove that the business
+grouping choice was correct. Keys can contain delimiters and line
+breaks. The output is machine-readable exact text, not a sanitized
+spreadsheet file: untrusted text should not be opened as formulas.
+Do not import it with implicit numeric or NA coercion.
+
+```python
+# pandas text-preserving receiver
+df = pd.read_csv("fresh-summary.csv", dtype=str, keep_default_na=False)
+```
+
+A native pandas 2.2.3 experiment demonstrates seven exact composite
+groups versus six naive delimiter-joined groups; downstream default
+CSV parsing fails the receipt, while the explicit text receiver and
+independent Python-int totals from native tuple grouping both pass.
+The original source and generated file remain unchanged after a
+refused replacement. [Recorded native trial](examples/pandas-group-table-observed.json)
+and independent 10,000-row/200-tuple closed form test.
