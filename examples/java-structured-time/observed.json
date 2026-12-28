@@ -1,0 +1,399 @@
+{
+  "cases": 24,
+  "model_called": false,
+  "parse_schema_disagreements": 14,
+  "projection": [
+    {
+      "input": "2027-03-14T18:15:00-06:00",
+      "instant_equal": true,
+      "match": true,
+      "offset_equal": false,
+      "policy": "instant",
+      "type": "OffsetDateTime",
+      "wall_equal": false,
+      "zone_label_equal": true
+    },
+    {
+      "input": "2027-03-14T18:15:00-06:00",
+      "instant_equal": true,
+      "match": false,
+      "offset_equal": false,
+      "policy": "wall_offset",
+      "type": "OffsetDateTime",
+      "wall_equal": false,
+      "zone_label_equal": true
+    },
+    {
+      "input": "2027-03-15T00:15:00Z",
+      "instant_equal": true,
+      "match": true,
+      "offset_equal": true,
+      "policy": "instant",
+      "type": "Instant",
+      "wall_equal": true,
+      "zone_label_equal": true
+    },
+    {
+      "input": "2027-03-15T00:15:00Z",
+      "instant_equal": true,
+      "match": true,
+      "offset_equal": true,
+      "policy": "wall_offset",
+      "type": "Instant",
+      "wall_equal": true,
+      "zone_label_equal": true
+    },
+    {
+      "input": "2027-03-14T18:15:00-06:00",
+      "instant_equal": true,
+      "match": true,
+      "offset_equal": false,
+      "policy": "instant",
+      "type": "Instant",
+      "wall_equal": false,
+      "zone_label_equal": true
+    },
+    {
+      "input": "2027-03-14T18:15:00-06:00",
+      "instant_equal": true,
+      "match": false,
+      "offset_equal": false,
+      "policy": "wall_offset",
+      "type": "Instant",
+      "wall_equal": false,
+      "zone_label_equal": true
+    },
+    {
+      "input": "2027-03-14T18:15:00-06:00",
+      "instant_equal": true,
+      "match": true,
+      "offset_equal": false,
+      "policy": "instant",
+      "type": "ZonedDateTime",
+      "wall_equal": false,
+      "zone_label_equal": true
+    },
+    {
+      "input": "2027-03-14T18:15:00-06:00",
+      "instant_equal": true,
+      "match": false,
+      "offset_equal": false,
+      "policy": "wall_offset",
+      "type": "ZonedDateTime",
+      "wall_equal": false,
+      "zone_label_equal": true
+    },
+    {
+      "input": "2027-03-14T18:15:00-06:00[America/Denver]",
+      "instant_equal": true,
+      "match": true,
+      "offset_equal": false,
+      "policy": "instant",
+      "type": "ZonedDateTime",
+      "wall_equal": false,
+      "zone_label_equal": false
+    },
+    {
+      "input": "2027-03-14T18:15:00-06:00[America/Denver]",
+      "instant_equal": true,
+      "match": false,
+      "offset_equal": false,
+      "policy": "zone_identity",
+      "type": "ZonedDateTime",
+      "wall_equal": false,
+      "zone_label_equal": false
+    }
+  ],
+  "sdk": "5.12.0",
+  "sdk_jar_sha256": "aa2d2dd3d653553f4426b188ba13519e4c76b7b1f0e3374a591a3ce5a2363e00",
+  "types": [
+    {
+      "cases": [
+        {
+          "input": "17:45:00",
+          "schema_subset_accepts": false,
+          "sdk_parsed": true,
+          "value": "17:45"
+        },
+        {
+          "input": "17:45:00-06:00",
+          "schema_subset_accepts": true,
+          "sdk_parsed": false,
+          "value": null
+        },
+        {
+          "input": "17:45:00Z",
+          "schema_subset_accepts": true,
+          "sdk_parsed": false,
+          "value": null
+        }
+      ],
+      "property_schema": {
+        "format": "time",
+        "type": "string"
+      },
+      "type": "LocalTime"
+    },
+    {
+      "cases": [
+        {
+          "input": "2027-03-14T18:15:00",
+          "schema_subset_accepts": false,
+          "sdk_parsed": true,
+          "value": "2027-03-14T18:15"
+        },
+        {
+          "input": "2027-03-14T18:15:00-06:00",
+          "schema_subset_accepts": true,
+          "sdk_parsed": false,
+          "value": null
+        },
+        {
+          "input": "2027-03-14T18:15:00Z",
+          "schema_subset_accepts": true,
+          "sdk_parsed": true,
+          "value": "2027-03-14T18:15"
+        }
+      ],
+      "property_schema": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "type": "LocalDateTime"
+    },
+    {
+      "cases": [
+        {
+          "input": "17:45:00-06:00",
+          "schema_subset_accepts": true,
+          "sdk_parsed": true,
+          "value": "17:45-06:00"
+        },
+        {
+          "input": "17:45:00",
+          "schema_subset_accepts": false,
+          "sdk_parsed": false,
+          "value": null
+        }
+      ],
+      "property_schema": {
+        "format": "time",
+        "type": "string"
+      },
+      "type": "OffsetTime"
+    },
+    {
+      "cases": [
+        {
+          "input": "2027-03-14T18:15:00-06:00",
+          "schema_subset_accepts": true,
+          "sdk_parsed": true,
+          "value": "2027-03-15T00:15Z"
+        },
+        {
+          "input": "2027-03-14T18:15:00",
+          "schema_subset_accepts": false,
+          "sdk_parsed": false,
+          "value": null
+        }
+      ],
+      "property_schema": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "type": "OffsetDateTime"
+    },
+    {
+      "cases": [
+        {
+          "input": "2027-03-14",
+          "schema_subset_accepts": true,
+          "sdk_parsed": true,
+          "value": "2027-03-14"
+        },
+        {
+          "input": "2027-02-30",
+          "schema_subset_accepts": false,
+          "sdk_parsed": false,
+          "value": null
+        }
+      ],
+      "property_schema": {
+        "format": "date",
+        "type": "string"
+      },
+      "type": "LocalDate"
+    },
+    {
+      "cases": [
+        {
+          "input": "2027-03-15T00:15:00Z",
+          "schema_subset_accepts": true,
+          "sdk_parsed": true,
+          "value": "2027-03-15T00:15:00Z"
+        },
+        {
+          "input": "2027-03-14T18:15:00-06:00",
+          "schema_subset_accepts": true,
+          "sdk_parsed": true,
+          "value": "2027-03-15T00:15:00Z"
+        }
+      ],
+      "property_schema": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "type": "Instant"
+    },
+    {
+      "cases": [
+        {
+          "input": "2027-03-14T18:15:00-06:00",
+          "schema_subset_accepts": true,
+          "sdk_parsed": true,
+          "value": "2027-03-15T00:15Z"
+        },
+        {
+          "input": "2027-03-14T18:15:00-06:00[America/Denver]",
+          "schema_subset_accepts": false,
+          "sdk_parsed": true,
+          "value": "2027-03-15T00:15Z"
+        }
+      ],
+      "property_schema": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "type": "ZonedDateTime"
+    },
+    {
+      "cases": [
+        {
+          "input": "2029-03",
+          "schema_subset_accepts": false,
+          "sdk_parsed": true,
+          "value": "2029-03"
+        },
+        {
+          "input": {
+            "month": 3,
+            "year": 2029
+          },
+          "schema_subset_accepts": true,
+          "sdk_parsed": false,
+          "value": null
+        }
+      ],
+      "property_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "type": "integer"
+          },
+          "year": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month",
+          "year"
+        ],
+        "type": "object"
+      },
+      "type": "YearMonth"
+    },
+    {
+      "cases": [
+        {
+          "input": "--03-14",
+          "schema_subset_accepts": false,
+          "sdk_parsed": true,
+          "value": "--03-14"
+        },
+        {
+          "input": {
+            "month": 3
+          },
+          "schema_subset_accepts": true,
+          "sdk_parsed": false,
+          "value": null
+        }
+      ],
+      "property_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month"
+        ],
+        "type": "object"
+      },
+      "type": "MonthDay"
+    },
+    {
+      "cases": [
+        {
+          "input": "EUR",
+          "schema_subset_accepts": false,
+          "sdk_parsed": true,
+          "value": "EUR"
+        },
+        {
+          "input": {
+            "currencyCode": "EUR"
+          },
+          "schema_subset_accepts": true,
+          "sdk_parsed": false,
+          "value": null
+        }
+      ],
+      "property_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "currencyCode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "currencyCode"
+        ],
+        "type": "object"
+      },
+      "type": "Currency"
+    },
+    {
+      "cases": [
+        {
+          "input": "-05:00",
+          "schema_subset_accepts": false,
+          "sdk_parsed": true,
+          "value": "-05:00"
+        },
+        {
+          "input": {
+            "totalSeconds": -18000
+          },
+          "schema_subset_accepts": true,
+          "sdk_parsed": false,
+          "value": null
+        }
+      ],
+      "property_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "totalSeconds": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "totalSeconds"
+        ],
+        "type": "object"
+      },
+      "type": "ZoneOffset"
+    }
+  ]
+}

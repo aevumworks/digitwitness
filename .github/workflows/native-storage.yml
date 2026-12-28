@@ -178,3 +178,25 @@ jobs:
         run: |
           node --test arrow_int64_exact.test.mjs
           node -e "const c=require('node:child_process'),a=require('node:assert/strict'),f=require('node:fs');a.deepEqual(JSON.parse(c.execFileSync(process.execPath,['studies/arrow-js-validity/replay.mjs'],{encoding:'utf8'})),JSON.parse(f.readFileSync('studies/arrow-js-validity/observed.json','utf8')))"
+  native-java-time:
+    name: Actual Java SDK schema and time projection
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require actual installed SDK schema/parser replay
+        working-directory: examples/java-structured-time
+        run: |
+          mvn -B -DincludeScope=runtime -Dmdep.outputFile=classpath.txt org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+          java --class-path "$(cat classpath.txt)" Probe.java > raw-run.json
+          python -B review_probe.py raw-run.json > observed-run.json
+          cmp observed-run.json observed.json

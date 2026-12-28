@@ -1739,3 +1739,51 @@ raw typed output can preserve every 64-bit slot while dropping null semantics
 and sometimes sharing its source buffer. Native Apache Arrow 21.2.0 tests
 4,800 slice/chunk layouts. The bounded adapter keeps owned integer values,
 an explicit validity bitmap and exact decimal-string/null JSON handoff.
+
+## Structured time: parser acceptance is not representation fidelity
+
+[OpenAI Java #1579](https://github.com/openai/openai-java/issues/1579)
+reports schema/parser disagreement for Java time and scalar types.
+The [native Java 21 probe](examples/java-structured-time) loads the
+actual SDK runtime 5.12.0 JAR (resolved via core) with its SHA-256 verified, invokes its
+existing schema generator and JSON response parser reflectively, and
+uses 24 invented value fixtures over 11 Java types. No provider calls
+or generated model answers.
+
+The independent bounded schema check (ordinary date/time/date-time
+subset with explicit offsets and exactly the observed object shape)
+finds 14 disagreements between schema acceptance and actual parsing.
+LocalTime's offset-bearing examples fail parsing; LocalDateTime with
+Z parses and removes the Z. YearMonth, MonthDay, Currency and
+ZoneOffset accept scalar strings while their generated schemas describe
+objects. The probe also tests a **separate** outcome: actual successful
+OffsetDateTime and ZonedDateTime parses normalize the fixture to UTC.
+The intended instant is retained, but the wall-clock value, original
+offset and (for the named Denver sample) original zone label are not.
+
+These results are scoped to the pinned SDK, mapper and synthetic
+inputs. They are not a complete JSON Schema/RFC3339 validator,
+provider behavior, a model-quality test or an upstream fix.
+
+```sh
+python -S -B time_projection_receipt.py approved.json observed.json --require-contract-sha256 PIN
+```
+
+Contract: `{"schema":"digitwitness.time-projection.v1","source":"2027-03-14T18:15:00-06:00","policy":"instant"}`.
+Observation: `{"value":"2027-03-15T00:15Z"}`. This passes instant
+identity but fails `wall_offset`. Named source+observed regions can
+be checked with `zone_identity` (requires IANA zone data); region and
+offset must agree at that instant. Explicit offset required; unknown
+-00:00, missing offset and invalid time are unavailable rather than
+silently normalized. Fractional precision capped at six digits; no
+leap seconds, full timezone scheduling or arbitrary date formats.
+Only equality flags are printed. Exit 0 match, 1 mismatch, 2 invalid.
+
+```sh
+cd examples/java-structured-time
+mvn -B -DincludeScope=runtime -Dmdep.outputFile=classpath.txt org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath
+java --class-path "$(cat classpath.txt)" Probe.java > raw.json
+python -B review_probe.py raw.json
+```
+
+[Recorded native projection outcomes](examples/java-structured-time/observed.json).
