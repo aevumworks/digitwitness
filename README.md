@@ -1659,3 +1659,32 @@ This rounded demonstration is an illustrative producer, separately from
 the eight actual NumPy replay groups above. Machine-readable output is
 available with `--json` and compared to the
 [recorded trial](observed-npy-membership-trial.json) in CI.
+
+### ORC timestamp fraction portability (limited raw-stream audit)
+
+[Arrow #56394](https://github.com/apache/arrow/issues/56394) reports
+negative fractional timestamps being written to an unsigned ORC stream.
+The [ORC v1 specification](https://orc.apache.org/specification/ORCv1/)
+defines that stream as unsigned nanos within a second. Our actual
+PyArrow 27.0.0 / PyORC 0.12.0 replay generates 24 uncompressed single-row
+files from 12 synthetic microsecond values. Five Arrow files have
+out-of-range raw fractions even though both native readers return the
+original timestamp. All PyORC fractions are in range, but two PyORC
+files just before the epoch read back with the wrong timestamp in both
+readers. **Range validity is not proof of timestamp fidelity.**
+
+```sh
+python -m pip install pyarrow==27.0.0 pyorc==0.12.0
+python -m examples.orc_fraction_replay
+python -S orc_fraction_receipt.py file.orc
+```
+
+The dependency-free audit is intentionally narrow: uncompressed ORC
+0.12, a single flat timestamp column, non-null rows with no PRESENT
+stream, direct-v2 short-repeat or direct bit-packed SECONDARY runs,
+16 MiB file and one million row limits. It reports exact out-of-range fractional values'
+count and first row ordinal without printing timestamps. Exit 1 means
+out-of-range fractions; 2 means unsupported/invalid input, not a clean
+result. Exit 0 covers this range invariant only, not timestamp seconds,
+timezones, reader agreement or general ORC validity. No input is changed.
+The native evidence is in [the replay report](examples/orc-fraction-observed.json).
