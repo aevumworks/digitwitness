@@ -1514,3 +1514,46 @@ python -B -m examples.pandas_rolling_receipt_replay
 
 The repository stores the observed results, not the upstream fix or
 real user data. No new upstream PR is necessary.
+
+## Grouped rolling covariance: verify the owner, not only the number
+
+[pandas issue #73279](https://github.com/pandas-dev/pandas/issues/73279)
+reports interleaved groups producing wrong rolling covariance/correlation;
+[PR #73315](https://github.com/pandas-dev/pandas/pull/73315) is already
+an upstream candidate. Our independent pandas 3.1.2 / NumPy 2.5.5
+test keeps the two within-group sequences unchanged and varies only the
+six interleavings and group-sort flag. **7 of 12** results fail exact
+group/row covariance acceptance; all 12 independently computed
+per-group controls pass. Some finite values appear under the wrong
+group label. Merely comparing an unordered list of finite values
+would not detect that association error.
+
+```sh
+python -S -B grouped_covariance_receipt.py source.csv observed.csv --window 2 --require-source-sha256 HEX
+```
+
+Source CSV: `id,group,x,y` with unique IDs, literal nonempty group
+names and integer paired values. Observed CSV:
+`id,group,cov_num,cov_den`, exact rational sample covariance (ddof=1),
+or both covariance fields `\N` until the last-N within-group window
+is full. The oracle uses bounded per-group deques and integer sums,
+then exact rational arithmetic. Observed order can differ; both source
+identity and group owner must agree. `--allow-null-cross-group` is an
+explicit policy accepting only null placeholders associated with an
+existing ID and a different existing group; nonnull cross-group
+values still fail. Default rejects all unexpected rows.
+
+This is an exact-rational, full-window covariance check: not a tolerant
+float comparison, correlation check, missing-value policy or
+arbitrary windowing library. For the native fixture values are exactly
+representable binary fractions; the converter retains their exact
+observed values, not rounded guesses. Two standard-library tests
+compare 768 small cases against an independent centered-deviation
+oracle and exercise 10,000 interleaved large-integer rows.
+
+```sh
+python -B -m examples.pandas_group_covariance_replay
+```
+
+Run the native replay with the pinned pandas/NumPy versions above.
+No real user data or upstream library patch is bundled.

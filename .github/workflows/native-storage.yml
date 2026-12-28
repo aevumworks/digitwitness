@@ -92,3 +92,8 @@ jobs:
           python -S -B -m unittest test_rolling_integer_receipt -v
           python -B -m examples.pandas_rolling_receipt_replay > observed-rolling-run.json
           python -c "import json; assert json.load(open('observed-rolling-run.json', encoding='utf-8-sig')) == json.load(open('examples/pandas-rolling-receipt-observed.json'))"
+      - name: Require native grouped rolling covariance ownership
+        run: |
+          python -S -B -m unittest test_grouped_covariance_receipt -v
+          python -B -m examples.pandas_group_covariance_replay > observed-covariance-run.json
+          python -c "import json; assert json.load(open('observed-covariance-run.json', encoding='utf-8-sig')) == json.load(open('examples/pandas-group-covariance-observed.json'))"
