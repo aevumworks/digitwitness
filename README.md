@@ -1428,3 +1428,28 @@ independent Python-int totals from native tuple grouping both pass.
 The original source and generated file remain unchanged after a
 refused replacement. [Recorded native trial](examples/pandas-group-table-observed.json)
 and independent 10,000-row/200-tuple closed form test.
+
+### Verify the members, not just the sums
+
+A native pandas 2.2.3 example sorts a lookup and resets its index before
+assigning the group column. All four member assignments become wrong,
+yet both group counts and integer sums are exactly right. Joining on
+the explicit unique row ID instead restores every assignment.
+
+```sh
+python -S -B grouped_membership_receipt.py approved.csv observed-members.csv --identity id --group-key team --group-key period --amount cents --require-source-sha256 HEX
+```
+
+The observed CSV must be independently obtained at the actual grouping
+boundary with header `id,team,period,cents` in this example. Exact
+nonempty unique text IDs (no null IDs), key tuples and canonical integer
+values are verified, regardless of row order. The receipt reports
+changed fields and zero-based source row ordinals, missing and unexpected
+members; malformed or duplicate identity evidence is refused. Optionally
+pin the membership policy using `--require-policy-sha256`. A summary
+alone cannot establish membership, and fabricating the observed file
+from the approved source is not evidence of the producer's behavior.
+
+[Actual pandas replay](examples/pandas-group-membership-observed.json).
+A separate 10,000-row synthetic regression swaps equal-value members
+between both groups without changing totals.

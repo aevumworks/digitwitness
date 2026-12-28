@@ -79,3 +79,8 @@ jobs:
           python -S -B -m unittest test_grouped_integer_table -v
           python -B -m examples.pandas_group_table_replay > observed-pandas-group-table-run.json
           python -c "import json; assert json.load(open('observed-pandas-group-table-run.json', encoding='utf-8-sig')) == json.load(open('examples/pandas-group-table-observed.json'))"
+      - name: Require exact grouped membership evidence
+        run: |
+          python -S -B -m unittest test_grouped_membership_receipt -v
+          python -B -m examples.pandas_group_membership_replay > observed-membership-run.json
+          python -c "import json; assert json.load(open('observed-membership-run.json', encoding='utf-8-sig')) == json.load(open('examples/pandas-group-membership-observed.json'))"

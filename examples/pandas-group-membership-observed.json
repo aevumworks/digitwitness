@@ -1,0 +1,7 @@
+{
+  "aggregate_matches_wrong_members": true,
+  "identity_join_matches": true,
+  "pandas": "2.2.3",
+  "rows": 4,
+  "wrong_member_count": 4
+}
