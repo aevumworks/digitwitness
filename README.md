@@ -1344,3 +1344,48 @@ output. The original and approval bytes are preserved. This is a
 workflow test, not proof of the historical truth of an input timestamp.
 Use `--events 4` for a tiny trial or `--json` for the machine-readable
 result. [Recorded outcomes](observed-event-delivery-trial.json).
+
+## Grouped integer summaries can preserve row count but lose the total
+
+[pandas grouping](https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.DataFrame.groupby.html)
+and [grouped sum](https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.core.groupby.DataFrameGroupBy.sum.html)
+offer independent null-key and minimum-count policies. Exact integer
+range is another boundary. In a real pandas 2.2.3 experiment with eight
+original rows, nullable string keys, and nullable Int64 values:
+
+- Default grouping reports six rows, loses the missing-key group,
+  assigns zero to an all-null group and wraps a positive integer sum.
+- Including missing keys restores all eight rows, but two group totals
+  remain wrong for the selected policy.
+- Setting `min_count=1` preserves the all-null total as null, but
+  the 64-bit total still wraps from 9223372036854775808 to
+  -9223372036854775808. Every row and group count now matches.
+- Explicitly summing Python integers by group preserves the full total.
+
+For a narrow exact aggregation acceptance policy:
+
+```sh
+python -S -B grouped_integer_receipt.py approved.csv summary.csv --require-source-sha256 HEX
+python -B -m examples.pandas_group_receipt_replay
+```
+
+The approved UTF-8 CSV header is `group,amount`; the summary header
+is `group,row_count,value_count,amount_sum`. Exact string group IDs
+remain distinct, including the empty string. The reserved literal
+`\N` denotes a null key or amount; an all-null group has a null sum.
+Other amounts are canonical signed decimal integers (at most 40 digits).
+The receipt independently recomputes arbitrary-precision non-null sums
+and counts every row by its exact group. It rejects missing or extra
+groups, duplicate keys, count or value drift, wrong source pins and
+noncanonical integer syntax. Output gives missing first-seen group
+ordinals, changed fields and counts, without group labels or member
+values. Row reorder of the summary does not matter. Equal-row-and-sum
+aggregate summaries are not proof of per-row membership or correct
+grouping business rules. No input modification, installation or network
+is required by the receipt itself.
+
+[Native pandas outcomes](examples/pandas-group-receipt-observed.json).
+Independent 10,000-row closed-form control verifies 100 totals larger
+than int64. This is a specific pandas 2.2.3 experiment and caller-declared
+null/sum semantics, not a claim about every pandas version or a report
+of a new upstream defect.
