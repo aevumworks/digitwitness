@@ -1,4 +1,4 @@
-"""Compare selected UTF-8 SQLite text/blob/NULL values by integer key."""
+"""Compare selected SQLite scalar values by integer key and storage class."""
 import argparse
 from contextlib import closing
 import hashlib
@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+import struct
 import sys
 
 MAX_ROWS = 100_000
@@ -41,24 +42,34 @@ def capture(path, table, key, column):
         rows = {}
         size = 0
         for uid, kind, length, value in db.execute(
-            f"SELECT {k}, typeof({c}), length(CAST({c} AS BLOB)), "
-            f"CASE WHEN length(CAST({c} AS BLOB)) <= ? THEN CAST({c} AS BLOB) END "
+            f"SELECT {k}, typeof({c}), CASE WHEN typeof({c}) IN ('text','blob') "
+            f"THEN length(CAST({c} AS BLOB)) END, "
+            f"CASE WHEN typeof({c}) IN ('integer','real') THEN {c} "
+            f"WHEN typeof({c}) IN ('text','blob') AND length(CAST({c} AS BLOB)) <= ? "
+            f"THEN CAST({c} AS BLOB) END "
             f"FROM main.{t} ORDER BY {k} LIMIT ?",
             (MAX_VALUE, MAX_ROWS + 1),
         ):
             if type(uid) is not int or uid in rows or len(rows) >= MAX_ROWS:
                 raise ValueError("bounded unique integer keys required")
-            if kind not in ("text", "blob", "null"):
-                raise ValueError("only text, blob and NULL supported")
-            if kind != "null":
-                if value is None or length > MAX_VALUE:
+            if kind == "integer" and type(value) is int:
+                payload = struct.pack(">q", value)
+            elif kind == "real" and type(value) is float:
+                payload = struct.pack(">d", value)
+            elif kind == "null" and value is None:
+                payload = b""
+            elif kind in ("text", "blob"):
+                if type(value) is not bytes or length != len(value) or length > MAX_VALUE:
                     raise ValueError("value exceeds byte budget")
-                size += length
-                if size > MAX_BYTES:
-                    raise ValueError("total byte budget exceeded")
                 if kind == "text":
                     value.decode("utf-8", errors="strict")
-            rows[uid] = (kind, hashlib.sha256(value or b"").hexdigest())
+                payload = value
+            else:
+                raise ValueError("unexpected SQLite scalar projection")
+            size += len(payload)
+            if size > MAX_BYTES:
+                raise ValueError("total byte budget exceeded")
+            rows[uid] = (kind, hashlib.sha256(payload).hexdigest())
         return rows
 
 

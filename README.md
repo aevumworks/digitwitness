@@ -1788,7 +1788,7 @@ python -B review_probe.py raw.json
 
 [Recorded native projection outcomes](examples/java-structured-time/observed.json).
 
-### Check SQLite restoration of text containing NUL
+### Check SQLite restoration of exact scalar values
 
 Successful SQL restoration and `PRAGMA integrity_check` do not establish
 that the original values survived. On Python 3.12.16 / SQLite 3.55.0,
@@ -1807,10 +1807,27 @@ python -S -B sqlite_text_restore_receipt.py original.db restored.db --table reco
 python -S -B -m unittest test_sqlite_text_restore_receipt -v
 ```
 
-Only an explicitly selected ordinary UTF-8 main table, single integer
-primary key, and TEXT/BLOB/NULL column are supported. Raw stored byte
-digests and storage class distinguish empty text, empty blob, NULL,
-embedded NUL, and missing or extra keys; the report contains counts only.
+Only an explicitly selected ordinary UTF-8 main table and single INTEGER
+primary key are supported. TEXT and BLOB use stored UTF-8/blob bytes;
+INTEGER uses exact signed 64-bit bytes and REAL uses the binary64 value
+read through SQLite (not the physical page encoding). NULL is distinct
+from empty text/blob. Storage class makes INTEGER 1 distinct from REAL
+1.0, TEXT "1", and BLOB with byte 0x31. Signed zero is distinguished
+when it survives SQLite's storage and read path. The report contains
+counts only, including missing/extra keys.
+
+Run an installation-free fictional trial with the actual native dump,
+file backup, and a deliberately changed large integer:
+
+```sh
+python -S -B try_sqlite_restore.py
+```
+
+On the tested runtime all three databases pass integrity checking;
+SQL dump loses embedded NUL text and negative-zero sign, backup
+matches all nine rows, and the deliberate one-unit integer change
+is rejected. Dump quoting and numeric behavior may vary by SQLite
+version; the trial reports the actual installed behavior.
 Exit 0 matches the selected observations, 1 means a mismatch, and 2 means
 unavailable or unsupported. The read-only snapshots are separate, so
 provide quiescent independently approved files, including relevant
