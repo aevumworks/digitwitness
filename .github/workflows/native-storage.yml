@@ -157,3 +157,24 @@ jobs:
           python -B -m examples.arrow_nullable_int64_replay > observed-arrow-int64-run.json
           python -c "import json; assert json.load(open('observed-arrow-int64-run.json')) == json.load(open('examples/arrow-nullable-int64-${{ matrix.report }}.json'))"
           python -B -m examples.arrow_int64_exact_checks
+  arrow-js-validity:
+    name: Native Arrow JS validity / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+      - name: Install exact locked native Arrow JS package
+        run: npm ci --ignore-scripts --prefix studies/arrow-js-validity
+      - name: Reproduce all validity and chunk-offset controls
+        run: |
+          node --test arrow_int64_exact.test.mjs
+          node -e "const c=require('node:child_process'),a=require('node:assert/strict'),f=require('node:fs');a.deepEqual(JSON.parse(c.execFileSync(process.execPath,['studies/arrow-js-validity/replay.mjs'],{encoding:'utf8'})),JSON.parse(f.readFileSync('studies/arrow-js-validity/observed.json','utf8')))"

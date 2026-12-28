@@ -1731,3 +1731,11 @@ layouts per version, copy isolation and refusal controls.
 python -m examples.arrow_nullable_int64_replay
 python -m examples.arrow_int64_exact_checks
 ```
+
+### Nullable Int64 handoff in JavaScript
+
+[Arrow JS validity replay and copying adapter](studies/arrow-js-validity/README.md):
+raw typed output can preserve every 64-bit slot while dropping null semantics
+and sometimes sharing its source buffer. Native Apache Arrow 21.2.0 tests
+4,800 slice/chunk layouts. The bounded adapter keeps owned integer values,
+an explicit validity bitmap and exact decimal-string/null JSON handoff.

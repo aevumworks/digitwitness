@@ -1,0 +1,26 @@
+{
+  "apache_arrow": "21.2.0",
+  "layouts": 4800,
+  "nullable_layouts": 2400,
+  "raw_not_exact": 2380,
+  "all_valid_raw_mismatches": 0,
+  "safe_mismatches": 0,
+  "logical": [
+    "9007199254740993",
+    null,
+    "0"
+  ],
+  "single_raw": [
+    "9007199254740993",
+    "7",
+    "0"
+  ],
+  "two_raw": [
+    "9007199254740993",
+    "7",
+    "0"
+  ],
+  "single_aliases": true,
+  "multi_aliases": false,
+  "copy_isolation_all_layouts": true
+}
