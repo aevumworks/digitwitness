@@ -1688,3 +1688,46 @@ out-of-range fractions; 2 means unsupported/invalid input, not a clean
 result. Exit 0 covers this range invariant only, not timestamp seconds,
 timezones, reader agreement or general ORC validity. No input is changed.
 The native evidence is in [the replay report](examples/orc-fraction-observed.json).
+
+### Arrow nullable signed integer conversion without a float intermediary
+
+[pandas #73322](https://github.com/pandas-dev/pandas/issues/73322)
+reports large Arrow integers changing during conversion to pandas
+nullable Int64. Our independent native replay uses synthetic integer
+boundaries and actual pandas 2.2.3 / Arrow 25.0.1 and pandas 3.1.2 /
+Arrow 27.0.0 (NumPy 2.3.5 and 2.5.5 respectively).
+
+On both version combinations, one logical 4,096-row column containing
+nulls loses exactness in 1,890 non-null values, whether it is one Arrow
+array or eight chunks. Removing nulls makes the baseline exact in the
+observed control. The small positive-only fixture changes one value;
+other controls, including a negative-only fixture and mixed signed
+extremes, remain exact. The behavior is not unconditional.
+
+For small inputs the observed `pd.array(array.to_pylist(), dtype="Int64")`
+control is exact. For a bounded plain Arrow int64 input, use the
+copying buffer adapter, which reads little-endian integer slots and
+the validity bitmap with slice offsets, without materializing a
+Python list or floating-point values:
+
+```python
+from arrow_int64_exact import exact_integer_array
+# arrow_column is a pyarrow Array or ChunkedArray of signed int64.
+# Preserve the original index explicitly when constructing a Series.
+safe = exact_integer_array(arrow_column)
+```
+
+It returns a pandas IntegerArray, not a Series. The input is not
+modified; output owns independent values and mask. Null slots are
+initialized to zero and masked; no inference from their raw bytes.
+Other Arrow types and more than one million rows are refused. This
+is not a general pandas cast, performance claim or upstream patch.
+[2.2.3 evidence](examples/arrow-nullable-int64-223.json) and
+[3.1.2 evidence](examples/arrow-nullable-int64-312.json) report 24
+cases each. The separate native checker verifies 2,736 chunk/offset
+layouts per version, copy isolation and refusal controls.
+
+```sh
+python -m examples.arrow_nullable_int64_replay
+python -m examples.arrow_int64_exact_checks
+```

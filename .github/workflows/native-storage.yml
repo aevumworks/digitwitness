@@ -128,3 +128,32 @@ jobs:
           python -B -m examples.orc_fraction_replay > observed-orc-fraction-run.json
           python -c "import json; assert json.load(open('observed-orc-fraction-run.json')) == json.load(open('examples/orc-fraction-observed.json'))"
           python -S -B -m unittest test_orc_fraction_receipt -v
+  nullable-arrow-conversion:
+    name: Native nullable Arrow conversion / ${{ matrix.pandas }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pandas: '2.2.3'
+            numpy: '2.3.5'
+            arrow: '25.0.1'
+            report: '223'
+          - pandas: '3.1.2'
+            numpy: '2.5.5'
+            arrow: '27.0.0'
+            report: '312'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - name: Require native Arrow conversion and offset/chunk checks
+        run: |
+          python -m pip install pandas==${{ matrix.pandas }} numpy==${{ matrix.numpy }} pyarrow==${{ matrix.arrow }} python-dateutil==4.0.0 tzdata==2026.6
+          python -B -m examples.arrow_nullable_int64_replay > observed-arrow-int64-run.json
+          python -c "import json; assert json.load(open('observed-arrow-int64-run.json')) == json.load(open('examples/arrow-nullable-int64-${{ matrix.report }}.json'))"
+          python -B -m examples.arrow_int64_exact_checks

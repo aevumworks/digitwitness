@@ -1,0 +1,391 @@
+{
+  "cases": [
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "offset0",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "chunks0",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "offset1",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "chunks1",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "offset2",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "chunks2",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "offset3",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "chunks3",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "offset4",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "chunks4",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "offset5",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "chunks5",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "offset6",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "chunks6",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "offset7",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "chunks7",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 13
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "no_null",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 12
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "empty",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 0
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "all_null",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 11
+    },
+    {
+      "baseline": {
+        "changed": 1890,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "stress",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 4096
+    },
+    {
+      "baseline": {
+        "changed": 1890,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "stress_single",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 4096
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "stress_without_nulls",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 3780
+    },
+    {
+      "baseline": {
+        "changed": 1,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "positive_only",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 3
+    },
+    {
+      "baseline": {
+        "changed": 0,
+        "lost": 0
+      },
+      "exact_buffer_adapter": {
+        "changed": 0,
+        "lost": 0
+      },
+      "name": "negative_only",
+      "python_list_control": {
+        "changed": 0,
+        "lost": 0
+      },
+      "rows": 3
+    }
+  ],
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "pyarrow": "25.0.1"
+}
