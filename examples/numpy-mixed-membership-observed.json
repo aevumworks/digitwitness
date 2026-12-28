@@ -1,0 +1,300 @@
+{
+  "cases": [
+    {
+      "actual": [
+        true,
+        false
+      ],
+      "case": "reported_no_match",
+      "expected": [
+        false,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [
+        0
+      ],
+      "kind": "auto"
+    },
+    {
+      "actual": [
+        true,
+        false
+      ],
+      "case": "reported_no_match",
+      "expected": [
+        false,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [
+        0
+      ],
+      "kind": "sort"
+    },
+    {
+      "actual": [
+        true,
+        true
+      ],
+      "case": "one_exact_match",
+      "expected": [
+        true,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [
+        1
+      ],
+      "kind": "auto"
+    },
+    {
+      "actual": [
+        true,
+        true
+      ],
+      "case": "one_exact_match",
+      "expected": [
+        true,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [
+        1
+      ],
+      "kind": "sort"
+    },
+    {
+      "actual": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "case": "small_exact",
+      "expected": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [],
+      "kind": "auto"
+    },
+    {
+      "actual": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "case": "small_exact",
+      "expected": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [],
+      "kind": "sort"
+    },
+    {
+      "actual": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "case": "boundary_53",
+      "expected": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [
+        2,
+        4
+      ],
+      "kind": "auto"
+    },
+    {
+      "actual": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "case": "boundary_53",
+      "expected": [
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [
+        2,
+        4
+      ],
+      "kind": "sort"
+    },
+    {
+      "actual": [
+        true,
+        true,
+        true
+      ],
+      "case": "signed_endpoints",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [
+        1,
+        2
+      ],
+      "kind": "auto"
+    },
+    {
+      "actual": [
+        true,
+        true,
+        true
+      ],
+      "case": "signed_endpoints",
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [
+        1,
+        2
+      ],
+      "kind": "sort"
+    },
+    {
+      "actual": [
+        false,
+        true,
+        false
+      ],
+      "case": "nonfinite_fraction",
+      "expected": [
+        false,
+        true,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [],
+      "kind": "auto"
+    },
+    {
+      "actual": [
+        false,
+        true,
+        false
+      ],
+      "case": "nonfinite_fraction",
+      "expected": [
+        false,
+        true,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [],
+      "kind": "sort"
+    },
+    {
+      "actual": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "case": "duplicates_and_order",
+      "expected": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [
+        0,
+        2
+      ],
+      "kind": "auto"
+    },
+    {
+      "actual": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "case": "duplicates_and_order",
+      "expected": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [
+        0,
+        2
+      ],
+      "kind": "sort"
+    },
+    {
+      "actual": [
+        false,
+        false
+      ],
+      "case": "empty_lookup",
+      "expected": [
+        false,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [],
+      "kind": "auto"
+    },
+    {
+      "actual": [
+        false,
+        false
+      ],
+      "case": "empty_lookup",
+      "expected": [
+        false,
+        false
+      ],
+      "false_negative_ordinals": [],
+      "false_positive_ordinals": [],
+      "kind": "sort"
+    }
+  ],
+  "disagreements": 10,
+  "numpy": "2.5.5"
+}

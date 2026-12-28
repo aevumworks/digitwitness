@@ -1557,3 +1557,53 @@ python -B -m examples.pandas_group_covariance_replay
 
 Run the native replay with the pinned pandas/NumPy versions above.
 No real user data or upstream library patch is bundled.
+
+### Exact mixed int64 / binary64 membership receipt
+
+Filtering identifiers or nanosecond timestamps with mixed integer and float
+arrays can silently admit the wrong rows. In actual NumPy 2.5.5,
+[#33843](https://github.com/numpy/numpy/issues/33843)'s no-match example
+returns one false positive with both the default and explicit sorting paths.
+A second control with the exact float value of an epoch-scale integer also
+matches its neighboring integer, which is not equal to that float.
+
+The [native replay](examples/numpy_mixed_membership_replay.py) runs eight
+input pairs through both paths: ten of sixteen masks differ from Python's
+exact cross-type numeric equality. Signed endpoints, duplicate/order
+controls, fractions, infinities, NaN, signed zero and empty lookup are covered.
+The receipt reports the actual false-positive and false-negative **positions**,
+including equal-count masks selecting different rows.
+
+The [standalone receipt](mixed_membership_receipt.py) uses only the Python
+standard library. An independent, preapproved source contains canonical
+decimal int64 strings and binary64 `float.hex()` strings (not rounded JSON
+numbers). An observed mask is tied to that source's SHA-256. Example:
+
+```python
+import json, hashlib
+from pathlib import Path
+schema = "digitwitness.int64-binary64-membership.v1"
+base = 1700000000000000000
+source = json.dumps({"schema": schema, "integers": [str(base), str(base+1)],
+                     "binary64": [float(base).hex()]}).encode()
+pin = hashlib.sha256(source).hexdigest()
+Path("approved.json").write_bytes(source)
+# Replace this example mask with the actual producer's positional mask.
+Path("observed.json").write_text(json.dumps(
+    {"schema": schema, "source_sha256": pin, "mask": [True, True]}))
+print(pin)
+```
+
+```sh
+python -S -B -m mixed_membership_receipt approved.json observed.json --require-source-sha256 <printed-pin>
+```
+
+Exit 0 = exact positional agreement; 1 = mismatch; 2 = invalid evidence.
+The example returns 1 with false-positive ordinal 1. This is numeric equality
+between an original int64 and the exact supplied binary64 value, not recovery
+of a decimal identifier lost **before** binary64 conversion. The caller must
+preserve the original approved rows and observe the real producer mask; the
+receipt does not prove that independently by itself.
+
+Reproduce the pinned [actual results](examples/numpy-mixed-membership-observed.json)
+with NumPy 2.5.5 and `python -B -m examples.numpy_mixed_membership_replay`.

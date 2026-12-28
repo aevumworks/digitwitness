@@ -97,3 +97,8 @@ jobs:
           python -S -B -m unittest test_grouped_covariance_receipt -v
           python -B -m examples.pandas_group_covariance_replay > observed-covariance-run.json
           python -c "import json; assert json.load(open('observed-covariance-run.json', encoding='utf-8-sig')) == json.load(open('examples/pandas-group-covariance-observed.json'))"
+      - name: Require real NumPy mixed numeric membership and exact receipt
+        run: |
+          python -S -B -m unittest test_mixed_membership_receipt -v
+          python -B -m examples.numpy_mixed_membership_replay > observed-mixed-membership-run.json
+          python -c "import json; assert json.load(open('observed-mixed-membership-run.json', encoding='utf-8-sig')) == json.load(open('examples/numpy-mixed-membership-observed.json'))"
