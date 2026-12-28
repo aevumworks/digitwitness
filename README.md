@@ -1472,3 +1472,45 @@ from the approved source is not evidence of the producer's behavior.
 [Actual pandas replay](examples/pandas-group-membership-observed.json).
 A separate 10,000-row synthetic regression swaps equal-value members
 between both groups without changing totals.
+
+## Fractional time windows can preserve inputs and change rolling aggregates
+
+A [native pandas report](https://github.com/pandas-dev/pandas/issues/73323)
+describes truncation of fractional window lengths on coarse datetime
+units; upstream already has [a candidate correction](https://github.com/pandas-dev/pandas/pull/73324).
+Our independent pinned pandas 3.1.2 / NumPy 2.5.5 trial includes duplicate
+timestamps, integer cancellation, three coarse units and exact ns
+conversion. Across 18 actual rolling operations, each coarse fractional
+case changes three window counts and two sums, while exact-width cases
+and all ns controls match the integer oracle. A sum alone misses one
+wrong window per coarse case.
+
+An independent read-only acceptance check for one approved, nondecreasing
+time-series CSV:
+
+```sh
+python -S -B rolling_integer_receipt.py source.csv observed.csv --window-ns 1500000000 --require-source-sha256 HEX
+```
+
+Source header: `id,timestamp_ns,value`; observed header:
+`id,window_count,window_sum`. Each row has a unique literal ID and
+canonical decimal integers. The explicit trailing window is
+`(t-window,t]`, ending on the current approved row; earlier rows with
+the same timestamp are included, later duplicate-timestamp rows are
+not. The oracle uses exact Python integers and a linear deque. It
+verifies count and sum by identity, refusing missing/extra/duplicate
+rows or invalid input. No raw IDs or amounts in the report. It is not an
+EWMA, float, missing-value, centered, grouped, or other closure checker;
+do not convert unrepresentable dates to nanoseconds just to use it.
+
+Two standard-library tests exhaust 11,340 small window configurations
+against a separate quadratic oracle and exercise 10,000 large-integer
+rows, reordered receiver output and mismatches. Reproduce the actual
+native comparison after installing the two pinned packages:
+
+```sh
+python -B -m examples.pandas_rolling_receipt_replay
+```
+
+The repository stores the observed results, not the upstream fix or
+real user data. No new upstream PR is necessary.

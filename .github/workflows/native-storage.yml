@@ -86,3 +86,9 @@ jobs:
           python -c "import json; assert json.load(open('observed-membership-run.json', encoding='utf-8-sig')) == json.load(open('examples/pandas-group-membership-observed.json'))"
       - name: Require install-free grouped delivery trial
         run: python -S -B try_group_delivery.py
+      - name: Require native fractional time-window receipt
+        run: |
+          python -m pip install pandas==3.1.2 numpy==2.5.5 python-dateutil==4.0.0 tzdata==2026.6
+          python -S -B -m unittest test_rolling_integer_receipt -v
+          python -B -m examples.pandas_rolling_receipt_replay > observed-rolling-run.json
+          python -c "import json; assert json.load(open('observed-rolling-run.json', encoding='utf-8-sig')) == json.load(open('examples/pandas-rolling-receipt-observed.json'))"
