@@ -32,21 +32,25 @@ def actual(a):
         values.append(x)
     return {'shape':list(a.shape),'values':values}
 
+def fixtures(op,explicit,shape):
+    for (x,new),kind in itertools.product(((('a','b'),'longword'),(('é','中'),'中文甲'),(('😀','z'),'😀🧪😀'),(('',''),'abc')),('unicode','bytes','object')):
+        feed={'x':arr(x,kind)}
+        if op=='Where':feed.update(c=np.array([True,False],dtype=bool),y=arr(('keep',new),kind));want=[x[0],new]
+        elif op in ('ScatterElements','ScatterND'):
+            feed.update(i=np.array([1] if op=='ScatterElements' else [[1]],dtype=np.int64),u=arr((new,),kind));want=[x[0],new]
+        else:
+            feed['p']=np.array([1,1],dtype=np.int64);want=['',*x,'']
+            if explicit:feed['v']=arr(('',),kind).reshape(())
+        wanted={'shape':shape,'values':want};mode=op+('/explicit' if explicit else '/default' if op=='Pad' else '')+'/'+kind
+        yield mode,feed,wanted
+
 def run():
     counts=Counter();examples={};models={}
     for op in ('Where','ScatterElements','ScatterND','Pad'):
         for explicit in ((False,True) if op=='Pad' else (False,)):
             models[op,explicit]=build(op,explicit)
     for (op,explicit),(ref,shape) in models.items():
-        for (x,new),kind in itertools.product(((('a','b'),'longword'),(('é','中'),'中文甲'),(('😀','z'),'😀🧪😀'),(('',''),'abc')),('unicode','bytes','object')):
-            feed={'x':arr(x,kind)}
-            if op=='Where':feed.update(c=np.array([True,False],dtype=bool),y=arr(('keep',new),kind));want=[x[0],new]
-            elif op in ('ScatterElements','ScatterND'):
-                feed.update(i=np.array([1] if op=='ScatterElements' else [[1]],dtype=np.int64),u=arr((new,),kind));want=[x[0],new]
-            else:
-                feed['p']=np.array([1,1],dtype=np.int64);want=['',*x,'']
-                if explicit:feed['v']=arr(('',),kind).reshape(())
-            wanted={'shape':shape,'values':want};mode=op+('/explicit' if explicit else '/default' if op=='Pad' else '')+'/'+kind
+        for mode,feed,wanted in fixtures(op,explicit,shape):
             try:
                 got=actual(ref.run(None,feed)[0]);rep=review(wanted,got);state='match' if rep['matched'] else 'different'
                 if state!='match':examples.setdefault(mode,{'expected':wanted,'observed':got})

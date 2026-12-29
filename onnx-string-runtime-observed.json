@@ -1,0 +1,142 @@
+{
+  "cli_decisions": 60,
+  "counts": {
+    "ort_cpu/kernel_unavailable": 16,
+    "ort_cpu/match": 24,
+    "reference/capture_rejected": 4,
+    "reference/different": 16,
+    "reference/match": 20
+  },
+  "examples": {
+    "reference/Pad/default/object/capture_rejected": {
+      "exception_type": "ValueError"
+    },
+    "reference/Pad/default/unicode/different": {
+      "expected": {
+        "shape": [
+          4
+        ],
+        "values": [
+          "",
+          "a",
+          "b",
+          ""
+        ]
+      },
+      "observed": {
+        "shape": [
+          4
+        ],
+        "values": [
+          "0",
+          "a",
+          "b",
+          "0"
+        ]
+      }
+    },
+    "reference/ScatterElements/unicode/different": {
+      "expected": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "longword"
+        ]
+      },
+      "observed": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "l"
+        ]
+      }
+    },
+    "reference/ScatterND/unicode/different": {
+      "expected": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "longword"
+        ]
+      },
+      "observed": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "l"
+        ]
+      }
+    },
+    "reference/Where/unicode/different": {
+      "expected": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "longword"
+        ]
+      },
+      "observed": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "l"
+        ]
+      }
+    }
+  },
+  "graphs": {
+    "Pad/default": {
+      "ort_cpu": "kernel_unavailable",
+      "reference": "admitted",
+      "sha256": "2bfea9232172ed48362c35d2e309bf7bebee5bee5ed4b43bc41173a6926ddcd3"
+    },
+    "Pad/explicit": {
+      "ort_cpu": "kernel_unavailable",
+      "reference": "admitted",
+      "sha256": "186d175d386c4b2c62b147c8a8e87965a12892742d8724bb5e6e86ec1f9cc4a8"
+    },
+    "ScatterElements": {
+      "ort_cpu": "admitted",
+      "reference": "admitted",
+      "sha256": "eb8b1a35dfabc3d47714781dcd4b1cdb27162422fa5304af89ba8f46b13d7da6"
+    },
+    "ScatterND": {
+      "ort_cpu": "admitted",
+      "reference": "admitted",
+      "sha256": "60858623cbe09647bacb1fe25229003b4561027a9924669a7f556d36451067a1"
+    },
+    "Where": {
+      "ort_cpu": "admitted",
+      "reference": "admitted",
+      "sha256": "db9ed1578e656c31441d96ee45ff50b83dd50c4f04b86653c58eade9f4c04764"
+    }
+  },
+  "host_array_kinds": [
+    "unicode",
+    "object"
+  ],
+  "numpy": "2.6.0",
+  "onnx": "1.24.0",
+  "onnxruntime": "1.32.0",
+  "paired_cases": 40,
+  "paired_outcomes": {
+    "capture_rejected/kernel_unavailable": 4,
+    "different/kernel_unavailable": 4,
+    "different/match": 12,
+    "match/kernel_unavailable": 8,
+    "match/match": 12
+  },
+  "provider": "CPUExecutionProvider"
+}
