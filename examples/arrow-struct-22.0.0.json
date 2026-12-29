@@ -1,0 +1,322 @@
+{
+  "arrow": "22.0.0",
+  "cases": {
+    "colliding_nul/asarray": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "colliding_nul/numpy": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "colliding_nul/pandas": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "colliding_nul/positional": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "colliding_nul/pylist": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "leading_nul/asarray": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "leading_nul/numpy": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "leading_nul/pandas": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "leading_nul/positional": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "leading_nul/pylist": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "ordinary/asarray": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 6,
+      "row_or_value": 5,
+      "rows": 36,
+      "type_only": 2
+    },
+    "ordinary/numpy": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 6,
+      "row_or_value": 5,
+      "rows": 36,
+      "type_only": 2
+    },
+    "ordinary/pandas": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 6,
+      "row_or_value": 5,
+      "rows": 36,
+      "type_only": 2
+    },
+    "ordinary/positional": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "ordinary/pylist": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "prefix_collision/asarray": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "prefix_collision/numpy": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "prefix_collision/pandas": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "prefix_collision/positional": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "prefix_collision/pylist": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "single_nul/asarray": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "single_nul/numpy": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "single_nul/pandas": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "single_nul/positional": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "single_nul/pylist": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "unicode/asarray": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 6,
+      "row_or_value": 5,
+      "rows": 36,
+      "type_only": 2
+    },
+    "unicode/numpy": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 6,
+      "row_or_value": 5,
+      "rows": 36,
+      "type_only": 2
+    },
+    "unicode/pandas": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 6,
+      "row_or_value": 5,
+      "rows": 36,
+      "type_only": 2
+    },
+    "unicode/positional": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "unicode/pylist": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "unicode_nul/asarray": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "unicode_nul/numpy": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "unicode_nul/pandas": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 18,
+      "match": 3,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "unicode_nul/positional": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    },
+    "unicode_nul/pylist": {
+      "cases": 9,
+      "errors": 0,
+      "field_identity": 0,
+      "match": 9,
+      "row_or_value": 0,
+      "rows": 36,
+      "type_only": 0
+    }
+  },
+  "numpy": "2.3.5",
+  "pandas": "2.2.3"
+}
