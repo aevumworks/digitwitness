@@ -1,0 +1,37 @@
+name: Native Arrow temporal validity
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'arrow_temporal_validity*.py'
+      - 'test_arrow_temporal_validity.py'
+      - 'arrow-temporal-validity-*-observed.json'
+      - '.github/workflows/arrow-temporal-validity.yml'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        include:
+          - arrow: '22.0.0'
+            report: '22'
+          - arrow: '25.0.1'
+            report: '25'
+          - arrow: '27.0.0'
+            report: '27'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_arrow_temporal_validity
+      - run: |
+          python -m pip install "pyarrow==${{ matrix.arrow }}" numpy==2.3.5
+          python -B arrow_temporal_validity_replay.py > /tmp/observed.json
+          cmp /tmp/observed.json "arrow-temporal-validity-${{ matrix.report }}-observed.json"

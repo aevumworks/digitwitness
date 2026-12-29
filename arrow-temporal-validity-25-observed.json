@@ -1,0 +1,11 @@
+{
+  "arrow": "25.0.1",
+  "cases": 96,
+  "collisions": 24,
+  "mutation_isolation": true,
+  "native_validity_loss": 72,
+  "numpy": "2.3.5",
+  "owned_validity_loss": 72,
+  "sidecar_mismatch": 0,
+  "strict_reject": 72
+}

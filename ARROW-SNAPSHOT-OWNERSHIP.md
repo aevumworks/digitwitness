@@ -111,3 +111,8 @@ to the source, a missing effective result write, truncated evidence,
 stale/unapproved plans and duplicate keys. Recreate captures with
 `python -B examples/arrow-snapshot-ownership-capture.py` on any pinned
 release; no real source files are modified.
+
+For physical temporal missingness, see the separate
+[explicit validity sidecar experiment](ARROW-TEMPORAL-VALIDITY.md).
+Ownership of a projected NumPy array cannot recover Arrow's independent
+validity bitmap.
