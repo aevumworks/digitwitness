@@ -39,3 +39,36 @@ Reproduce with `python -B -m examples.onnx_string_tensor_replay`
 using pinned ONNX, ONNX Runtime and NumPy. The [native observations](onnx-string-tensor-observed.json)
 record all 30 outcome statuses. This is an independent QA receipt,
 not an upstream patch.
+
+## Localize text identity loss at the input and initializer boundary
+
+A second real ONNX Identity test uses nine fictional strings including
+empty, leading/interior/trailing NUL, Chinese/emoji, decomposed/composed
+Unicode and whitespace. The ten observed stages distinguish storage
+from execution. Object-array feeds preserve every element in both
+reference and CPU execution. With fixed-width NumPy Unicode, the
+Python array projection already loses a trailing NUL; reference
+execution preserves that altered projection, while CPU output differs
+at three NUL-bearing elements. An inline TensorProto initializer has
+all original UTF-8 bytes, but numpy_helper.to_array and reference
+execution both lose a trailing NUL in this fixture; CPU runtime retains
+all nine. These are exact observed boundaries, not a universal
+Unicode-dtype or model-compatibility claim.
+
+```python
+from onnx_inline_string_tensor import object_feed, decode_inline_strings
+feed = object_feed({"shape":[2],"values":["trail\x00","中文😀"]})
+# For a trusted inline TensorProto only:
+receipt_input = decode_inline_strings(tensor)
+```
+
+The optional bridge constructs object-string arrays from literal approved
+values and checks the round trip, or decodes inline TensorProto
+string_data as strict UTF-8 without converting through a fixed-width
+array. It refuses external storage, other tensor types, malformed data,
+and over-budget shapes. It cannot recover text already lost in a
+preexisting array. Compare the real observed tensor with the original
+approved values at every relevant stage.
+
+[Native boundary observations](onnx-string-boundary-observed.json) and
+`python -m examples.onnx_inline_string_checks` provide the exact replay.

@@ -1,9 +1,9 @@
 name: Native ONNX string tensor identity
 on:
   push:
-    paths: ['.github/workflows/onnx-string-tensor.yml','string_tensor_receipt.py','test_string_tensor_receipt.py','examples/onnx_string_tensor_replay.py','examples/onnx-string-tensor-observed.json','examples/ONNX-STRING-TENSOR-RECEIPT.md']
+    paths: ['.github/workflows/onnx-string-tensor.yml','string_tensor_receipt.py','test_string_tensor_receipt.py','onnx_inline_string_tensor.py','examples/onnx_inline_string_checks.py','examples/onnx_string_boundary_replay.py','examples/onnx-string-boundary-observed.json','examples/onnx_string_tensor_replay.py','examples/onnx-string-tensor-observed.json','examples/ONNX-STRING-TENSOR-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/onnx-string-tensor.yml','string_tensor_receipt.py','test_string_tensor_receipt.py','examples/onnx_string_tensor_replay.py','examples/onnx-string-tensor-observed.json','examples/ONNX-STRING-TENSOR-RECEIPT.md']
+    paths: ['.github/workflows/onnx-string-tensor.yml','string_tensor_receipt.py','test_string_tensor_receipt.py','onnx_inline_string_tensor.py','examples/onnx_inline_string_checks.py','examples/onnx_string_boundary_replay.py','examples/onnx-string-boundary-observed.json','examples/onnx_string_tensor_replay.py','examples/onnx-string-tensor-observed.json','examples/ONNX-STRING-TENSOR-RECEIPT.md']
 permissions:
   contents: read
 jobs:
@@ -25,3 +25,6 @@ jobs:
       - run: python -m pip install onnx==1.24.0 onnxruntime==1.31.1 numpy==2.3.5
       - run: python -B -m examples.onnx_string_tensor_replay > observed.json
       - run: python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('examples/onnx-string-tensor-observed.json',encoding='utf-8'))"
+      - run: python -B -m examples.onnx_inline_string_checks
+      - run: python -B -m examples.onnx_string_boundary_replay > boundary.json
+      - run: python -c "import json; assert json.load(open('boundary.json',encoding='utf-8-sig')) == json.load(open('examples/onnx-string-boundary-observed.json',encoding='utf-8'))"

@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 9,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 9,
+        "shape_matches": true
+      },
+      "stage": "object_input"
+    },
+    {
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 9,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 9,
+        "shape_matches": true
+      },
+      "stage": "object_reference"
+    },
+    {
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 9,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 9,
+        "shape_matches": true
+      },
+      "stage": "object_cpu"
+    },
+    {
+      "receipt": {
+        "different_elements": 1,
+        "expected_elements": 9,
+        "first_different_flat_positions": [
+          3
+        ],
+        "matched": false,
+        "non_string_elements": 0,
+        "observed_elements": 9,
+        "shape_matches": true
+      },
+      "stage": "fixed-unicode_input"
+    },
+    {
+      "receipt": {
+        "different_elements": 1,
+        "expected_elements": 9,
+        "first_different_flat_positions": [
+          3
+        ],
+        "matched": false,
+        "non_string_elements": 0,
+        "observed_elements": 9,
+        "shape_matches": true
+      },
+      "stage": "fixed-unicode_reference"
+    },
+    {
+      "receipt": {
+        "different_elements": 3,
+        "expected_elements": 9,
+        "first_different_flat_positions": [
+          2,
+          3,
+          4
+        ],
+        "matched": false,
+        "non_string_elements": 0,
+        "observed_elements": 9,
+        "shape_matches": true
+      },
+      "stage": "fixed-unicode_cpu"
+    },
+    {
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 9,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 9,
+        "shape_matches": true
+      },
+      "stage": "inline_raw_utf8"
+    },
+    {
+      "receipt": {
+        "different_elements": 1,
+        "expected_elements": 9,
+        "first_different_flat_positions": [
+          3
+        ],
+        "matched": false,
+        "non_string_elements": 0,
+        "observed_elements": 9,
+        "shape_matches": true
+      },
+      "stage": "inline_numpy_helper"
+    },
+    {
+      "receipt": {
+        "different_elements": 1,
+        "expected_elements": 9,
+        "first_different_flat_positions": [
+          3
+        ],
+        "matched": false,
+        "non_string_elements": 0,
+        "observed_elements": 9,
+        "shape_matches": true
+      },
+      "stage": "inline_reference"
+    },
+    {
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 9,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 9,
+        "shape_matches": true
+      },
+      "stage": "inline_cpu"
+    }
+  ],
+  "onnx": "1.24.0",
+  "onnxruntime": "1.31.1"
+}
