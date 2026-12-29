@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "bool/native/error": 48,
+    "bool/native/match": 64,
+    "bool/native/mismatch": 128,
+    "bool/xor_shift/match": 240,
+    "boolean/native/error": 1215,
+    "boolean/xor_shift/match": 1215
+  },
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "total": 2910
+}
