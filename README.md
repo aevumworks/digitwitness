@@ -30,6 +30,8 @@ with your independently observed membership CSV when ready.
 
 For group-wise state changes, [verify boolean/null transitions](GROUPED-BOOLEAN-DIFF.md) from independently approved source order, without pandas.
 
+**Timestamp QA:** [Try the captured invalid-offset normalization](OFFSET-ADMISSION-RECEIPT.md#try-the-captured-normalization-without-installing-the-sdk) using Python only.
+
 ## Try it in under a minute
 
 Use a supported Node.js runtime with full ICU. Tested on Node 22.24.0

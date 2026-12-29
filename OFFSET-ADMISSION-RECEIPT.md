@@ -42,3 +42,34 @@ python -B openai_datetime_offset_replay.py
 ```
 
 See `openai-datetime-offset-observed.json` for the exact native report.
+
+## Try the captured normalization without installing the SDK
+
+```sh
+python -S -B try_offset_admission.py
+```
+
+This trial binds the original SDK report by byte SHA-256 and uses its
+actual normalized output to construct an independent control. Ten real
+subprocess checks distinguish the valid literal and compact counterpart,
+raw invalid source despite the same normalized output, swapped raw
+source hashes despite identical UTC instants, wrong offset, wrong UTC,
+missing/duplicate IDs and stale plan bindings. The SDK is not executed in
+this trial.
+
+For your own data, retain an independently approved JSON plan of source
+literals and stable IDs, e.g. `{"events":[{"id":"a","literal":"2026-01-01T00:00:00+01:00"}]}`,
+and its SHA-256 **before** normalization. Supply an observed JSON object
+with `plan_sha256` and `events` (each with `id`, `source_sha256`,
+`offset_minutes`, `utc`, the explicit UTC ISO string with `+00:00`).
+
+```sh
+python -S -B offset_admission_receipt.py plan.json observed.json --require-plan-sha256 APPROVED_SHA256
+```
+
+Exit 0 exact, 1 valid evidence differs, 2 invalid/unavailable (including
+out-of-profile original timestamp). The CLI accepts neither loss of
+raw-source identity nor a correct UTC instant combined with a wrong
+original offset. Report only counts/digests; no input files are modified.
+This checks supplied evidence, not a cryptographic signature of the
+upstream service.

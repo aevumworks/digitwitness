@@ -1,0 +1,75 @@
+{
+  "capture_sha256": "5157be3307aeea7d18f239b61f1cba5d2a58fdf91cb2b8ecbbc211220be58b88",
+  "outcomes": {
+    "duplicate": {
+      "exit": 2,
+      "matched": null,
+      "wrong_instant": null,
+      "wrong_offset": null,
+      "wrong_source": null
+    },
+    "missing": {
+      "exit": 1,
+      "matched": false,
+      "wrong_instant": 0,
+      "wrong_offset": 0,
+      "wrong_source": 0
+    },
+    "normalized_invalid": {
+      "exit": 2,
+      "matched": null,
+      "wrong_instant": null,
+      "wrong_offset": null,
+      "wrong_source": null
+    },
+    "reordered": {
+      "exit": 0,
+      "matched": true,
+      "wrong_instant": 0,
+      "wrong_offset": 0,
+      "wrong_source": 0
+    },
+    "same_instant_wrong_source": {
+      "exit": 1,
+      "matched": false,
+      "wrong_instant": 0,
+      "wrong_offset": 0,
+      "wrong_source": 2
+    },
+    "stale_observation": {
+      "exit": 2,
+      "matched": null,
+      "wrong_instant": null,
+      "wrong_offset": null,
+      "wrong_source": null
+    },
+    "stale_plan": {
+      "exit": 2,
+      "matched": null,
+      "wrong_instant": null,
+      "wrong_offset": null,
+      "wrong_source": null
+    },
+    "valid": {
+      "exit": 0,
+      "matched": true,
+      "wrong_instant": 0,
+      "wrong_offset": 0,
+      "wrong_source": 0
+    },
+    "wrong_instant": {
+      "exit": 1,
+      "matched": false,
+      "wrong_instant": 1,
+      "wrong_offset": 0,
+      "wrong_source": 0
+    },
+    "wrong_offset_only": {
+      "exit": 1,
+      "matched": false,
+      "wrong_instant": 0,
+      "wrong_offset": 1,
+      "wrong_source": 0
+    }
+  }
+}
