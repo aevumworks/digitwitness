@@ -1,0 +1,180 @@
+{
+  "checker_approved_graphs": 5,
+  "counts": {
+    "Pad/default/bytes/different": 4,
+    "Pad/default/object/rejected": 4,
+    "Pad/default/unicode/different": 4,
+    "Pad/explicit/bytes/match": 4,
+    "Pad/explicit/object/match": 4,
+    "Pad/explicit/unicode/match": 4,
+    "ScatterElements/bytes/different": 4,
+    "ScatterElements/object/match": 4,
+    "ScatterElements/unicode/different": 4,
+    "ScatterND/bytes/different": 4,
+    "ScatterND/object/match": 4,
+    "ScatterND/unicode/different": 4,
+    "Where/bytes/rejected": 4,
+    "Where/object/match": 4,
+    "Where/unicode/different": 4
+  },
+  "examples": {
+    "Pad/default/bytes": {
+      "expected": {
+        "shape": [
+          4
+        ],
+        "values": [
+          "",
+          "a",
+          "b",
+          ""
+        ]
+      },
+      "observed": {
+        "shape": [
+          4
+        ],
+        "values": [
+          "0",
+          "a",
+          "b",
+          "0"
+        ]
+      }
+    },
+    "Pad/default/object": {
+      "exception_type": "ValueError"
+    },
+    "Pad/default/unicode": {
+      "expected": {
+        "shape": [
+          4
+        ],
+        "values": [
+          "",
+          "a",
+          "b",
+          ""
+        ]
+      },
+      "observed": {
+        "shape": [
+          4
+        ],
+        "values": [
+          "0",
+          "a",
+          "b",
+          "0"
+        ]
+      }
+    },
+    "ScatterElements/bytes": {
+      "expected": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "longword"
+        ]
+      },
+      "observed": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "l"
+        ]
+      }
+    },
+    "ScatterElements/unicode": {
+      "expected": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "longword"
+        ]
+      },
+      "observed": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "l"
+        ]
+      }
+    },
+    "ScatterND/bytes": {
+      "expected": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "longword"
+        ]
+      },
+      "observed": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "l"
+        ]
+      }
+    },
+    "ScatterND/unicode": {
+      "expected": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "longword"
+        ]
+      },
+      "observed": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "l"
+        ]
+      }
+    },
+    "Where/bytes": {
+      "exception_type": "RuntimeError"
+    },
+    "Where/unicode": {
+      "expected": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "longword"
+        ]
+      },
+      "observed": {
+        "shape": [
+          2
+        ],
+        "values": [
+          "a",
+          "l"
+        ]
+      }
+    }
+  },
+  "numpy": "2.6.0",
+  "onnx": "1.24.0",
+  "opset": 21,
+  "trials": 60
+}
