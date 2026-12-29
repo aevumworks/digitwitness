@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "default": {
+      "checked": 24,
+      "different": 0,
+      "extra_occurrences": 0,
+      "missing_occurrences": 0
+    },
+    "exists": {
+      "checked": 24,
+      "different": 0,
+      "extra_occurrences": 0,
+      "missing_occurrences": 0
+    },
+    "no_join_order": {
+      "checked": 24,
+      "different": 0,
+      "extra_occurrences": 0,
+      "missing_occurrences": 0
+    },
+    "no_stats": {
+      "checked": 24,
+      "different": 0,
+      "extra_occurrences": 0,
+      "missing_occurrences": 0
+    }
+  },
+  "duckdb": "1.5.6",
+  "examples": []
+}

@@ -1,0 +1,210 @@
+{
+  "counts": {
+    "default": {
+      "checked": 24,
+      "different": 6,
+      "extra_occurrences": 42,
+      "missing_occurrences": 5
+    },
+    "exists": {
+      "checked": 24,
+      "different": 0,
+      "extra_occurrences": 0,
+      "missing_occurrences": 0
+    },
+    "no_join_order": {
+      "checked": 24,
+      "different": 0,
+      "extra_occurrences": 0,
+      "missing_occurrences": 0
+    },
+    "no_stats": {
+      "checked": 24,
+      "different": 0,
+      "extra_occurrences": 0,
+      "missing_occurrences": 0
+    }
+  },
+  "duckdb": "2.0.1",
+  "examples": [
+    {
+      "actual": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "case": "cross",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "mode": "default",
+      "table": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "actual": [],
+      "case": "greater",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "mode": "default",
+      "table": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "actual": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "case": "cross",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "mode": "default",
+      "table": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "actual": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "case": "cross",
+      "expected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "mode": "default",
+      "table": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "actual": [],
+      "case": "greater",
+      "expected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "mode": "default",
+      "table": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "actual": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "case": "cross",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "mode": "default",
+      "table": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          null
+        ]
+      ]
+    }
+  ]
+}
