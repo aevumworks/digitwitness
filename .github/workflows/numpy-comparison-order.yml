@@ -1,0 +1,32 @@
+name: Native NumPy comparison order
+on:
+  push:
+    branches: [main]
+    paths:
+      - numpy_comparison_order_receipt.py
+      - test_numpy_comparison_order_receipt.py
+      - examples/numpy-comparison-order-*
+      - .github/workflows/numpy-comparison-order.yml
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        numpy: ['2.3.5', '2.6.0']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_numpy_comparison_order_receipt
+      - run: python -S -OB -m unittest test_numpy_comparison_order_receipt
+      - run: |
+          python -m pip install "numpy==${{ matrix.numpy }}"
+          python -B examples/numpy-comparison-order-replay.py > /tmp/order.json
+          diff -u "examples/numpy-comparison-order-${{ matrix.numpy }}.json" /tmp/order.json
