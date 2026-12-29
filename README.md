@@ -36,6 +36,8 @@ For group-wise state changes, [verify boolean/null transitions](GROUPED-BOOLEAN-
 
 **Array comparison QA:** [Check history-dependent mixed-dtype comparisons](NUMPY-COMPARISON-ORDER.md) with explicit numeric and Boolean contracts. Try the captured cases with `python -S -B try_numpy_comparison_order.py` (no NumPy installation needed).
 
+**Arrow struct QA:** [Verify exact field names and nullable int64 values](ARROW-STRUCT-IDENTITY.md). Run `python -S -B try_arrow_struct_identity.py` without Arrow installed.
+
 ## Try it in under a minute
 
 Use a supported Node.js runtime with full ICU. Tested on Node 22.24.0

@@ -64,3 +64,44 @@ Captured reports: [22.0.0](examples/arrow-struct-22.0.0.json),
 [25.0.1](examples/arrow-struct-25.0.1.json),
 [27.0.0](examples/arrow-struct-27.0.0.json). These are synthetic
 data transformations, not a universal Arrow or pandas guarantee.
+
+## Review saved rows without installing Arrow
+
+```sh
+python -S -B try_arrow_struct_identity.py
+```
+
+This actual command-line demo uses four named struct cases captured through
+five real conversion paths on each of the three releases. The captured
+bundles are byte-identical. Per release, all 20 conversions return data;
+six (three NUL-name and three nullable-int64 paths) fail the exact
+identity contract. Fourteen match. The demo also applies seven
+negative controls, for 27 actual CLI decisions: 14 matches, eight
+mismatches, five unavailable. It rejects a value change, a float
+masquerading as an int, wrong row order, truncation, stale/unapproved
+plan and duplicated JSON keys.
+
+For your own captured data, independently approve the source row IDs,
+exact field names, signed int64 columns and parent validity before
+conversion. The candidate includes the exact plan SHA-256 and named rows.
+See schema examples in the [native capture bundle](examples/arrow-struct-captured.json).
+
+```sh
+python -S -B arrow_struct_review.py plan.json candidate.json --require-plan-sha256 APPROVED_PLAN_SHA256
+```
+
+The CLI compares named row identity and order, exact field names,
+integer values and null/type distinctions. Decimal tokens in captured
+JSON are compared as their literal mathematical decimal values, not
+converted to binary64 again. Thus a float-origin token can never be
+silently accepted as an exact integer simply because both round to the
+same float. The command reports affected row IDs and discrepancy kinds,
+not row contents, and never writes the input files. Exit 0 match, 1
+difference, 2 invalid/unavailable. This narrow JSON profile does not
+verify arbitrary Arrow nested structs, authenticate captures or sanitize
+downstream formats. Inputs are limited to 2 MiB and the source-vector
+bounds described above. Avoid JavaScript JSON number conversion for
+plans containing large integers unless exact preservation is guaranteed.
+
+Recreate the native bundle using
+`python -B examples/arrow-struct-capture.py` in any pinned environment.

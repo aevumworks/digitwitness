@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths:
       - arrow_struct_identity.py
+      - arrow_struct_review.py
+      - test_arrow_struct_review.py
+      - try_arrow_struct_identity.py
+      - .gitattributes
       - test_arrow_struct_identity.py
       - examples/arrow-struct-*
       - .github/workflows/arrow-struct-identity.yml
@@ -24,8 +28,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_arrow_struct_identity
+      - run: python -S -B -m unittest test_arrow_struct_identity test_arrow_struct_review
       - run: |
           python -m pip install "pyarrow==${{ matrix.arrow }}" numpy==2.3.5 pandas==2.2.3
           python -B examples/arrow-struct-identity-replay.py > /tmp/struct.json
           diff -u "examples/arrow-struct-${{ matrix.arrow }}.json" /tmp/struct.json
+          python -B examples/arrow-struct-capture.py > /tmp/struct-captured.json
+          diff -u examples/arrow-struct-captured.json /tmp/struct-captured.json
