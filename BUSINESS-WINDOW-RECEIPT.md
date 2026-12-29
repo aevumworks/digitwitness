@@ -56,3 +56,32 @@ in this controlled experiment. Other selected cases match. Full reports:
 These are synthetic date-level cases, not market data or a claim of
 universal pandas rolling behavior. Candidate slices are computed by
 business-day stepping and binary search; no speedup is claimed.
+
+## No-install named-roster review
+
+An approved JSON plan records ordered rows (stable IDs and canonical ISO
+dates), business-day offset and explicit closure. A producer supplies the
+exact ordered member IDs for every target row and the approved plan's
+SHA-256. Review with:
+
+```sh
+python -S -B business_window_review.py plan.json candidate.json --require-plan-sha256 APPROVED_PLAN_SHA256
+python -S -B -m unittest test_business_window_review
+```
+
+The test runs the real CLI against eight actual native captured calendars
+(ascending/decreasing, all closure modes) and corresponding corrected
+membership, with 23 subprocess decisions: 14 matches, four mismatches,
+five unavailable. The native records are obtained from actual rolling
+sums that encode the distinct row identities; both pandas releases
+produced byte-identical [captures](examples/pandas-business-window-captured.json).
+The corrected records apply our tested slice algorithm. A same-count
+member substitution and a member-order change are separately rejected.
+Missing targets, duplicate member IDs, stale/unapproved plans, and
+duplicate JSON keys are unavailable (exit 2), not successful reviews.
+Mismatch exits 1; exact membership exits 0. The command is read-only,
+bounds inputs to 2 MiB and 10,000 rows and does not infer source identity,
+authenticate a producer, or verify numeric aggregation.
+
+Reproduce the captured input using
+`python -B examples/pandas-business-window-capture.py` on either release.
