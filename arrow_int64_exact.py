@@ -1,17 +1,28 @@
-"""Convert plain Arrow int64 arrays to pandas Int64 without floating intermediates."""
+"""Convert plain Arrow 64-bit integers without floating intermediates."""
 MAX_ROWS = 1_000_000
 
 
 def exact_integer_array(array):
+    """Preserve the signed-only contract."""
+    return _exact_integer_array(array, unsigned=False)
+
+
+def exact_unsigned_integer_array(array):
+    """Convert plain Arrow uint64 to pandas UInt64, preserving the validity mask."""
+    return _exact_integer_array(array, unsigned=True)
+
+
+def _exact_integer_array(array, *, unsigned):
     import numpy as np
     import pandas as pd
     import pyarrow as pa
-    if not isinstance(array, (pa.Array, pa.ChunkedArray)) or array.type != pa.int64():
-        raise TypeError("a plain Arrow signed int64 Array or ChunkedArray is required")
+    expected = pa.uint64() if unsigned else pa.int64()
+    if not isinstance(array, (pa.Array, pa.ChunkedArray)) or array.type != expected:
+        raise TypeError(f"a plain Arrow {expected} Array or ChunkedArray is required")
     if len(array) > MAX_ROWS:
         raise ValueError("row budget exceeded")
     chunks = array.chunks if isinstance(array, pa.ChunkedArray) else [array]
-    values = np.empty(len(array), dtype=np.int64)
+    values = np.empty(len(array), dtype=np.uint64 if unsigned else np.int64)
     missing = np.empty(len(array), dtype=np.bool_)
     pos = 0
     for chunk in chunks:
@@ -22,7 +33,7 @@ def exact_integer_array(array):
         offset = chunk.offset
         # Arrow primitive int64 stores little-endian slots. The bitmap
         # uses least significant bit first; sliced arrays retain offsets.
-        view = np.frombuffer(data, dtype="<i8", count=n, offset=offset * 8)
+        view = np.frombuffer(data, dtype="<u8" if unsigned else "<i8", count=n, offset=offset * 8)
         values[pos:pos+n] = view
         if valid is None:
             mask = np.zeros(n, dtype=np.bool_)

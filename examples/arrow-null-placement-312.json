@@ -1,0 +1,621 @@
+{
+  "cases": [
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "changed",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "changed",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "changed",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "changed",
+      "dtype": "int64",
+      "numpy_bridge": "changed",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int64",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "changed",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "changed",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "changed",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "changed",
+      "dtype": "uint64",
+      "numpy_bridge": "changed",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "exact",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "uint64",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 1
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "none",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "start",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "middle",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "end",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": false,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 3
+    },
+    {
+      "buffer_adapter": "not_applicable",
+      "chunked": true,
+      "direct": "exact",
+      "dtype": "int32",
+      "numpy_bridge": "exact",
+      "pattern": "all",
+      "scalar_bridge": "exact",
+      "stride": 3
+    }
+  ],
+  "direct": {
+    "changed": 8,
+    "exact": 52
+  },
+  "numpy_bridge": {
+    "changed": 24,
+    "exact": 36
+  },
+  "scalar_bridge": {
+    "exact": 60
+  },
+  "total": 60,
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.1.2",
+    "pyarrow": "27.0.0"
+  }
+}
