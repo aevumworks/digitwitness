@@ -10,3 +10,18 @@ class TestBooleanDiff(unittest.TestCase):
         self.assertTrue(review(rows,0,x)["matched"])
         with self.assertRaises(ValueError):review(rows,0,{"0":False})
         with self.assertRaises(ValueError):reference(rows+rows,1)
+
+    def test_pinned_capture_numeric_is_not_boolean(self):
+        import hashlib,json
+        from grouped_boolean_diff_receipt import verify_bytes
+        rows=[{"id":"a","group":"g","value":True},{"id":"b","group":"g","value":False}]
+        plan=json.dumps({"rows":rows,"periods":1}).encode()
+        pin=hashlib.sha256(plan).hexdigest()
+        def capture(values):return json.dumps({"plan_sha256":pin,"values":values}).encode()
+        self.assertTrue(verify_bytes(plan,capture({"a":None,"b":True}),pin)["matched"])
+        self.assertFalse(verify_bytes(plan,capture({"a":None,"b":-1}),pin)["matched"])
+        self.assertFalse(verify_bytes(plan,capture({"a":None,"b":1}),pin)["matched"])
+        for v in ({"a":None},{"a":None,"b":"true"},{"a":None,"b":float("nan")}):
+            with self.assertRaises(ValueError):verify_bytes(plan,capture(v),pin)
+        with self.assertRaises(ValueError):verify_bytes(plan,capture(None),pin)
+        with self.assertRaises(ValueError):verify_bytes(plan,capture({"a":None,"b":True}),"0"*64)

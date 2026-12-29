@@ -29,3 +29,24 @@ python -B grouped_boolean_diff_replay.py
 For the explicit producer control: cast to nullable Boolean, shift within
 the same groups and XOR with the original. A changed source row order
 changes this contract; select and retain the intended order independently.
+
+## Accept a stored group-change export without pandas
+
+Approve `{"periods":1,"rows":[{"id":"r1","group":"a","value":true},...]}`
+using unique string IDs, source order and literal boolean/null values.
+The observed JSON contains `plan_sha256` and `values`: an object mapping
+each exact row ID to its captured boolean/null. Finite numerical values
+may be recorded for diagnosis but never count as boolean matches.
+
+```sh
+python -S -B grouped_boolean_diff_receipt.py approved.json observed.json --require-plan-sha256 APPROVED_SHA256
+python -B grouped_boolean_diff_cli_replay.py
+```
+
+Exit 0 matches; 1 typed value mismatch; 2 unavailable or malformed
+evidence (including a producer failure, stale approval, missing rows or
+duplicate member). Files are read-only. The actual two-version CLI replay
+checks 24 captured results: 12 explicit XOR controls match, 4 native
+numeric results differ, and 8 native calls fail before delivering values.
+All 24 stale pins are refused. This is a source-order group comparison,
+not a timezone or chronological sorting policy.

@@ -28,3 +28,48 @@ def review(rows,periods,observed):
         # bool is a subclass of int; numeric 1/0 is not a boolean result.
         if type(got) is not type(want) or got!=want:different.append(ident)
     return {"matched":not different,"different_ids":different,"rows":len(rows)}
+
+
+def verify_bytes(approved,observed,pin):
+    import hashlib,json,math
+    def unique(items):
+        out={}
+        for k,v in items:
+            if k in out:raise ValueError("duplicate JSON key")
+            out[k]=v
+        return out
+    def invalid(_):raise ValueError("nonfinite JSON")
+    def parse(raw):
+        if type(raw) is not bytes or not 1<=len(raw)<=32*1024*1024:raise ValueError("JSON bounds")
+        return json.loads(raw.decode("utf8"),object_pairs_hook=unique,parse_constant=invalid)
+    if type(approved) is not bytes or hashlib.sha256(approved).hexdigest()!=pin:
+        raise ValueError("approved plan digest")
+    plan=parse(approved);got=parse(observed)
+    if type(plan) is not dict or set(plan)!={"periods","rows"}:raise ValueError("explicit lag/roster")
+    if type(got) is not dict or set(got)!={"plan_sha256","values"} or got["plan_sha256"]!=pin:
+        raise ValueError("observed identity")
+    values=got["values"]
+    if type(values) is not dict:raise ValueError("observed values unavailable")
+    for v in values.values():
+        if v is None or type(v) is bool:continue
+        if type(v) not in (int,float) or not math.isfinite(v):raise ValueError("invalid captured scalar")
+    report=review(plan["rows"],plan["periods"],values)
+    return report|{"plan_sha256":pin,"observed_sha256":hashlib.sha256(observed).hexdigest()}
+
+
+def main():
+    import argparse,json
+    from pathlib import Path
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("approved",type=Path);p.add_argument("observed",type=Path)
+    p.add_argument("--require-plan-sha256",required=True);a=p.parse_args()
+    try:
+        with a.approved.open("rb") as f:approved=f.read(32*1024*1024+1)
+        with a.observed.open("rb") as f:observed=f.read(32*1024*1024+1)
+        result=verify_bytes(approved,observed,a.require_plan_sha256)
+    except (OSError,ValueError,OverflowError,RecursionError):
+        p.exit(2,"grouped boolean evidence unavailable\n")
+    print(json.dumps(result,sort_keys=True));return int(not result["matched"])
+
+if __name__=="__main__":
+    raise SystemExit(main())

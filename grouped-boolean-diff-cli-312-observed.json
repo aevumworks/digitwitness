@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "dtype": "bool",
+      "exit": 1,
+      "mode": "native",
+      "periods": -1,
+      "source_state": "captured"
+    },
+    {
+      "dtype": "bool",
+      "exit": 0,
+      "mode": "xor_shift",
+      "periods": -1,
+      "source_state": "captured"
+    },
+    {
+      "dtype": "bool",
+      "exit": 2,
+      "mode": "native",
+      "periods": 0,
+      "source_state": "producer_error"
+    },
+    {
+      "dtype": "bool",
+      "exit": 0,
+      "mode": "xor_shift",
+      "periods": 0,
+      "source_state": "captured"
+    },
+    {
+      "dtype": "bool",
+      "exit": 1,
+      "mode": "native",
+      "periods": 1,
+      "source_state": "captured"
+    },
+    {
+      "dtype": "bool",
+      "exit": 0,
+      "mode": "xor_shift",
+      "periods": 1,
+      "source_state": "captured"
+    },
+    {
+      "dtype": "boolean",
+      "exit": 2,
+      "mode": "native",
+      "periods": -1,
+      "source_state": "producer_error"
+    },
+    {
+      "dtype": "boolean",
+      "exit": 0,
+      "mode": "xor_shift",
+      "periods": -1,
+      "source_state": "captured"
+    },
+    {
+      "dtype": "boolean",
+      "exit": 2,
+      "mode": "native",
+      "periods": 0,
+      "source_state": "producer_error"
+    },
+    {
+      "dtype": "boolean",
+      "exit": 0,
+      "mode": "xor_shift",
+      "periods": 0,
+      "source_state": "captured"
+    },
+    {
+      "dtype": "boolean",
+      "exit": 2,
+      "mode": "native",
+      "periods": 1,
+      "source_state": "producer_error"
+    },
+    {
+      "dtype": "boolean",
+      "exit": 0,
+      "mode": "xor_shift",
+      "periods": 1,
+      "source_state": "captured"
+    }
+  ],
+  "pandas": "3.1.2",
+  "stale_pin_refused": 12
+}

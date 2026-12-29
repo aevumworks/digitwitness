@@ -27,3 +27,6 @@ jobs:
       - run: |
           python -B grouped_boolean_diff_replay.py > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('grouped-boolean-diff-${{ matrix.report }}-observed.json'))"
+      - run: |
+          python -B grouped_boolean_diff_cli_replay.py > actual-cli.json
+          python -c "import json;assert json.load(open('actual-cli.json'))==json.load(open('grouped-boolean-diff-cli-${{ matrix.report }}-observed.json'))"
