@@ -1,0 +1,49 @@
+{
+  "cli_decisions": 36,
+  "counts": {
+    "coalesced/exit0": 4,
+    "coalesced/exit1": 4,
+    "duplicate_or_unknown": 1,
+    "duplicate_plan_key": 1,
+    "naive_not/exit1": 8,
+    "native/exit0": 8,
+    "reduced/exit0": 8,
+    "stale_observed": 1,
+    "stale_plan": 1,
+    "wrong_but_complete": 4
+  },
+  "duckdb": "1.4.4",
+  "examples": {
+    "coalesced": {
+      "native": {
+        "anti": [
+          "r0",
+          "r4"
+        ],
+        "semi": [
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      "observed": {
+        "anti": [
+          "r4"
+        ],
+        "semi": [
+          "r0",
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      "op": "<",
+      "right": [
+        null,
+        -1,
+        1
+      ]
+    }
+  },
+  "native_partition_pairs": 32
+}

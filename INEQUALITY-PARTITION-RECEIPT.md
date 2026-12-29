@@ -39,3 +39,36 @@ calls per method after warm-up, alternating order. Both return 990,002
 anti rows. See `inequality-benchmark-201-local.json` for raw timings and
 actual physical operator names. That timing is workload- and
 machine-specific, not a universal speed-up claim.
+
+## Verify a real pair of output rosters offline
+
+Use independently approved source values and IDs, not only the combined
+partition roster. The JSON plan is e.g.
+
+```json
+{"op":"<","left":[{"id":"r0","value":null},{"id":"r1","value":0}],"right":[1]}
+```
+
+Retain its SHA-256 before running the SQL producer. The observed JSON
+contains `plan_sha256`, `semi` and `anti` (lists of actual IDs). Then run:
+
+```sh
+python -S -B inequality_partition_receipt.py plan.json observed.json --require-plan-sha256 APPROVED_SHA256
+```
+
+Exit 0 = exact pair (order irrelevant), 1 = wrong membership or
+multiplicity, 2 = invalid/unavailable. Duplicate plan fields, stale plan
+bindings, nonfinite and non-integer keys are rejected. The tool never
+executes SQL or recalls private inputs; its receipt exposes counts/digests,
+not source IDs or values. The caller supplies the trustworthy approved
+roster, not an authenticated execution proof.
+
+`python -B duckdb_inequality_cli_replay.py` captures 32 actual SQL pairs per
+version and exercises 36 CLI decisions, including four invalid/mismatch
+controls. All eight native and eight reduced pairs per version pass.
+In four additional cases, replacing the left NULL with zero produces a
+complete disjoint partition that passes the coverage-only receipt but
+fails the predicate-aware receipt. Native `<` with right `[-1,1,NULL]`
+keeps the null row in anti, whereas the coalesced alternative incorrectly
+moves it to semi. No row is lost from the union, so a count/coverage
+check alone cannot establish correctness.

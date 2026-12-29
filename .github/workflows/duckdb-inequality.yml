@@ -29,3 +29,6 @@ jobs:
       - run: |
           python -B duckdb_inequality_replay.py > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('inequality-${{ matrix.report }}-observed.json'))"
+      - run: |
+          python -B duckdb_inequality_cli_replay.py > cli.json
+          python -c "import json;assert json.load(open('cli.json'))==json.load(open('inequality-cli-${{ matrix.report }}-observed.json'))"

@@ -35,3 +35,33 @@ def review(plan,observed):
         a,b=Counter(want[k]),Counter(got)
         out[k]={'matched':a==b,'expected_rows':len(want[k]),'observed_rows':len(got),'missing':sum((a-b).values()),'extra':sum((b-a).values()),'duplicates':len(got)-len(b)}
     return {'matched':all(x['matched'] for x in out.values()),'partitions':out}
+
+
+def verify_bytes(approved,observed,pin):
+    import hashlib,json
+    if type(approved) is not bytes or hashlib.sha256(approved).hexdigest()!=pin:raise ValueError('approved plan digest')
+    def unique(pairs):
+        out={}
+        for k,v in pairs:
+            if k in out:raise ValueError('duplicate JSON key')
+            out[k]=v
+        return out
+    def invalid(_):raise ValueError('nonfinite JSON')
+    def parse(raw):
+        if type(raw) is not bytes or not 1<=len(raw)<=8*1024*1024:raise ValueError('bounded JSON')
+        return json.loads(raw.decode('utf8'),object_pairs_hook=unique,parse_constant=invalid)
+    plan,got=parse(approved),parse(observed)
+    if type(got) is not dict or set(got)!={'plan_sha256','semi','anti'} or got['plan_sha256']!=pin:raise ValueError('explicit bound partition outputs')
+    return review(plan,{k:got[k] for k in ('semi','anti')})|{'plan_sha256':pin,'observed_sha256':hashlib.sha256(observed).hexdigest()}
+
+
+def main():
+    import argparse,json
+    from pathlib import Path
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('approved',type=Path);p.add_argument('observed',type=Path);p.add_argument('--require-plan-sha256',required=True);a=p.parse_args()
+    def read(path):
+        with path.open('rb') as f:return f.read(8*1024*1024+1)
+    try:result=verify_bytes(read(a.approved),read(a.observed),a.require_plan_sha256)
+    except (OSError,ValueError,RecursionError,OverflowError):p.exit(2,'inequality partition evidence unavailable\n')
+    print(json.dumps(result,sort_keys=True));return int(not result['matched'])
+if __name__=='__main__':raise SystemExit(main())
