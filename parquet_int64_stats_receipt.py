@@ -1,4 +1,4 @@
-"""Check stored Parquet INT64 pruning bounds against independently decoded rows."""
+"""Check stored Parquet INT64/UINT64 pruning bounds against independently decoded rows."""
 import argparse
 import hashlib
 import json
@@ -18,12 +18,13 @@ def review(raw, column, pin):
         raise ValueError("unpinned or unbounded snapshot")
     parquet=pq.ParquetFile(pa.BufferReader(raw))
     schema=parquet.schema_arrow
-    # Only a direct unique, physical ordinary signed INT64 column;
+    # Only a direct unique, physical ordinary INT64/UINT64 column;
     # nested, dictionary and logical conversions are outside scope.
     if len(set(schema.names))!=len(schema.names) or column not in schema.names:
         raise ValueError("ambiguous or missing column")
     index=schema.get_field_index(column)
-    if not pa.types.is_int64(schema.field(index).type) or len(parquet.schema)!=len(schema) or parquet.schema.column(index).physical_type!="INT64" or parquet.schema.column(index).path!=column:
+    dtype=schema.field(index).type
+    if not (pa.types.is_int64(dtype) or pa.types.is_uint64(dtype)) or len(parquet.schema)!=len(schema) or parquet.schema.column(index).physical_type!="INT64" or parquet.schema.column(index).path!=column:
         raise ValueError("unsupported selected column")
     if not 1<=parquet.num_row_groups<=MAX_GROUPS or parquet.metadata.num_rows>MAX_ROWS:
         raise ValueError("row/group budget")
@@ -36,7 +37,7 @@ def review(raw, column, pin):
         if meta.num_rows<0 or meta.num_rows>MAX_ROWS:
             raise ValueError("row budget")
         values=parquet.read_row_group(i,columns=[column],use_threads=False)[column]
-        if len(values)!=meta.num_rows or not pa.types.is_int64(values.type):
+        if len(values)!=meta.num_rows or values.type!=dtype:
             raise ValueError("decoded row shape mismatch")
         nonnull=len(values)-values.null_count
         stats=meta.column(index).statistics
@@ -60,7 +61,7 @@ def review(raw, column, pin):
     unavailable=any(r["bounds"]=="unavailable" or r["null_count_matched"] is None for r in reports)
     return {"matched":not mismatch and not unavailable,"has_mismatch":mismatch,
             "unavailable":unavailable,"sha256":pin,"column":column,
-            "scope":"signed_int64_rowgroup_pruning_bounds_and_declared_null_count","row_groups":reports}
+            "scope":("unsigned_int64" if pa.types.is_uint64(dtype) else "signed_int64")+"_rowgroup_pruning_bounds_and_declared_null_count","row_groups":reports}
 
 
 def main():

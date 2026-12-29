@@ -1897,7 +1897,7 @@ declared null count, and reports row-group locations without emitting
 values or bounds. Missing required evidence is unavailable, not a
 clean pass. Exit 0 all checked evidence covers actual rows, 1
 contradiction, 2 missing or unsupported evidence. Direct ordinary
-signed INT64 only (no nested/logical/date or arbitrary floating-point
+signed INT64 or unsigned UINT64 only (no nested/date or arbitrary floating-point
 statistics); bounded to 32 MiB stored bytes, one million rows and 256
 row groups. For trusted settled files only, not a sandbox for hostile
 compressed input. No page-index, bloom-filter, general Parquet validity
@@ -1910,3 +1910,30 @@ python -B -m unittest examples.test_parquet_int64_stats_native -v
 
 Requires PyArrow. The footer-only negative control, wider bounds, no
 statistics, all-null group and wrong pin are independently exercised.
+
+#### Unsigned IDs and null-count pruning are separate failure modes
+
+The same receipt now preserves exact unsigned 64-bit bounds beyond
+2^63, without treating them as signed integers or binary floats. A
+separate native synthetic UINT64 fixture spans 7 through 2^64−41:
+changing only the middle row-group's declared bounds from above 2^63 to
+31–43 retains all six data values but loses two of four expected
+filtered rows. Another fixture retains correct min/max and payload;
+changing just the declared null count from 1 to 0 makes the actual
+`IS NULL` query lose its one row. Both PyArrow 25.0.1 and 27.0.0
+reproduce the cases, with independent checks identifying the specific
+bounds or null-count contradiction. No claim that PyArrow produces these
+deliberately inconsistent metadata fields in ordinary writing.
+
+```sh
+python -B -m examples.parquet_pruning_extended_replay
+python -B -m unittest examples.test_parquet_pruning_extended_native -v
+```
+
+A public positive control for *unavailable* evidence is Apache's
+[pinned alltypes_plain.parquet fixture](https://github.com/apache/parquet-testing/blob/dd09f3582a7aa86ad6cc6d8445972c845b7b9698/data/alltypes_plain.parquet).
+The `bigint_col` decoder returned all eight rows in both PyArrow
+versions, but its row group did not declare min/max or null count.
+The receipt returns exit 2 (unavailable), not a claim that the file
+is invalid. The exact fixture SHA-256 is
+`12a618d20a59ee0967fef45e7ec1ff6d451e724838edc1bbeac780ca15e8fcc4`.

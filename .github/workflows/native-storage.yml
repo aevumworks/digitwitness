@@ -130,6 +130,8 @@ jobs:
           python -S -B -m unittest test_orc_fraction_receipt -v
           python -B -m examples.parquet_int64_stats_replay
           python -B -m unittest examples.test_parquet_int64_stats_native -v
+          python -B -m examples.parquet_pruning_extended_replay
+          python -B -m unittest examples.test_parquet_pruning_extended_native -v
   nullable-arrow-conversion:
     name: Native nullable Arrow conversion / ${{ matrix.pandas }}
     runs-on: ubuntu-latest
