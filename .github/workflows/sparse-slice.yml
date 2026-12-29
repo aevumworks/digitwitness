@@ -1,0 +1,35 @@
+name: Sparse position projection
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sparse_slice_*.py'
+      - 'test_sparse_slice_receipt.py'
+      - 'sparse-slice-*-observed.json'
+      - '.github/workflows/sparse-slice.yml'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        include:
+          - pandas: '2.2.3'
+            report: '223'
+          - pandas: '3.1.2'
+            report: '312'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_sparse_slice_receipt
+      - run: |
+          python -m pip install "pandas==${{ matrix.pandas }}" numpy==2.3.5
+          python -B sparse_slice_replay.py > /tmp/replay.json
+          cmp /tmp/replay.json "sparse-slice-${{ matrix.report }}-observed.json"
