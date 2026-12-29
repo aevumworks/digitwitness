@@ -1,0 +1,30 @@
+name: Native nested interval comparison membership
+on:
+  push:
+    paths: ['.github/workflows/duckdb-interval-membership.yml','interval_membership_receipt.py','scalar_table_search.py','test_interval_membership_receipt.py','examples/duckdb_interval_membership_replay.py','examples/duckdb-interval-membership-*-observed.json','examples/DUCKDB-INTERVAL-MEMBERSHIP-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/duckdb-interval-membership.yml','interval_membership_receipt.py','scalar_table_search.py','test_interval_membership_receipt.py','examples/duckdb_interval_membership_replay.py','examples/duckdb-interval-membership-*-observed.json','examples/DUCKDB-INTERVAL-MEMBERSHIP-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '1.5.6', report: '156'}
+          - {version: '2.0.1', report: '201'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_interval_membership_receipt
+      - run: python -S -OB -m unittest test_interval_membership_receipt
+      - run: python -m pip install duckdb==${{ matrix.version }}
+      - run: |
+          python -B -m examples.duckdb_interval_membership_replay > actual.json
+          python -c "import json; assert json.load(open('actual.json')) == json.load(open('examples/duckdb-interval-membership-${{ matrix.report }}-observed.json'))"

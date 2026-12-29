@@ -1,0 +1,369 @@
+{
+  "duckdb": "2.0.1",
+  "examples": [
+    {
+      "actual": {
+        "has_all": false,
+        "has_any": false
+      },
+      "expected": {
+        "has_all": true,
+        "has_any": true
+      },
+      "mode": "native",
+      "plan": {
+        "kind": "union",
+        "left": [
+          {
+            "interval": [
+              0,
+              0,
+              172800000000
+            ],
+            "key": "k"
+          }
+        ],
+        "right": [
+          {
+            "interval": [
+              0,
+              2,
+              0
+            ],
+            "key": "k"
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "has_all": false,
+        "has_any": false
+      },
+      "expected": {
+        "has_all": true,
+        "has_any": true
+      },
+      "mode": "native",
+      "plan": {
+        "kind": "union",
+        "left": [
+          {
+            "interval": [
+              1,
+              0,
+              0
+            ],
+            "key": "k"
+          }
+        ],
+        "right": [
+          {
+            "interval": [
+              0,
+              30,
+              0
+            ],
+            "key": "k"
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "has_all": false,
+        "has_any": false
+      },
+      "expected": {
+        "has_all": true,
+        "has_any": true
+      },
+      "mode": "native",
+      "plan": {
+        "kind": "union",
+        "left": [
+          {
+            "interval": [
+              0,
+              0,
+              -172800000000
+            ],
+            "key": "k"
+          }
+        ],
+        "right": [
+          {
+            "interval": [
+              0,
+              -2,
+              0
+            ],
+            "key": "k"
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "has_all": false,
+        "has_any": false
+      },
+      "expected": {
+        "has_all": true,
+        "has_any": true
+      },
+      "mode": "native",
+      "plan": {
+        "kind": "union",
+        "left": [
+          {
+            "interval": [
+              0,
+              0,
+              172800000000
+            ],
+            "key": "k"
+          },
+          {
+            "interval": [
+              1,
+              0,
+              0
+            ],
+            "key": "k"
+          }
+        ],
+        "right": [
+          {
+            "interval": [
+              0,
+              2,
+              0
+            ],
+            "key": "k"
+          },
+          {
+            "interval": [
+              0,
+              30,
+              0
+            ],
+            "key": "k"
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "has_all": false,
+        "has_any": false
+      },
+      "expected": {
+        "has_all": false,
+        "has_any": true
+      },
+      "mode": "native",
+      "plan": {
+        "kind": "union",
+        "left": [
+          {
+            "interval": [
+              0,
+              0,
+              172800000000
+            ],
+            "key": "k"
+          },
+          {
+            "interval": [
+              1,
+              0,
+              0
+            ],
+            "key": "k"
+          }
+        ],
+        "right": [
+          {
+            "interval": [
+              0,
+              2,
+              0
+            ],
+            "key": "k"
+          },
+          {
+            "interval": [
+              0,
+              3,
+              0
+            ],
+            "key": "k"
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "has_all": false,
+        "has_any": false
+      },
+      "expected": {
+        "has_all": true,
+        "has_any": true
+      },
+      "mode": "native",
+      "plan": {
+        "kind": "union",
+        "left": [
+          {
+            "interval": [
+              0,
+              0,
+              172800000000
+            ],
+            "key": "k"
+          }
+        ],
+        "right": [
+          {
+            "interval": [
+              0,
+              2,
+              0
+            ],
+            "key": "k"
+          },
+          {
+            "interval": [
+              0,
+              2,
+              0
+            ],
+            "key": "k"
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "has_all": false,
+        "has_any": false
+      },
+      "expected": {
+        "has_all": true,
+        "has_any": true
+      },
+      "mode": "native",
+      "plan": {
+        "kind": "map",
+        "left": [
+          {
+            "interval": [
+              0,
+              0,
+              172800000000
+            ],
+            "key": "k"
+          }
+        ],
+        "right": [
+          {
+            "interval": [
+              0,
+              2,
+              0
+            ],
+            "key": "k"
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "has_all": false,
+        "has_any": false
+      },
+      "expected": {
+        "has_all": true,
+        "has_any": true
+      },
+      "mode": "native",
+      "plan": {
+        "kind": "map",
+        "left": [
+          {
+            "interval": [
+              1,
+              0,
+              0
+            ],
+            "key": "k"
+          }
+        ],
+        "right": [
+          {
+            "interval": [
+              0,
+              30,
+              0
+            ],
+            "key": "k"
+          }
+        ]
+      }
+    }
+  ],
+  "groups": {
+    "interval/direct_equality": {
+      "checked": 8,
+      "different": 0,
+      "wrong_fields": 0
+    },
+    "interval/native": {
+      "checked": 8,
+      "different": 0,
+      "wrong_fields": 0
+    },
+    "list/direct_equality": {
+      "checked": 8,
+      "different": 0,
+      "wrong_fields": 0
+    },
+    "list/native": {
+      "checked": 8,
+      "different": 0,
+      "wrong_fields": 0
+    },
+    "map/direct_equality": {
+      "checked": 8,
+      "different": 0,
+      "wrong_fields": 0
+    },
+    "map/native": {
+      "checked": 8,
+      "different": 6,
+      "wrong_fields": 11
+    },
+    "struct/direct_equality": {
+      "checked": 8,
+      "different": 0,
+      "wrong_fields": 0
+    },
+    "struct/native": {
+      "checked": 8,
+      "different": 0,
+      "wrong_fields": 0
+    },
+    "union/direct_equality": {
+      "checked": 8,
+      "different": 0,
+      "wrong_fields": 0
+    },
+    "union/native": {
+      "checked": 8,
+      "different": 6,
+      "wrong_fields": 11
+    }
+  }
+}
