@@ -32,6 +32,8 @@ For group-wise state changes, [verify boolean/null transitions](GROUPED-BOOLEAN-
 
 **Timestamp QA:** [Try the captured invalid-offset normalization](OFFSET-ADMISSION-RECEIPT.md#try-the-captured-normalization-without-installing-the-sdk) using Python only.
 
+**Calendar rolling QA:** [Check the exact membership of decreasing business-day windows](BUSINESS-WINDOW-RECEIPT.md), tested on two real pandas releases.
+
 ## Try it in under a minute
 
 Use a supported Node.js runtime with full ICU. Tested on Node 22.24.0
