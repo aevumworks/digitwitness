@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "explicit/positive_count/match": 96,
+    "explicit/zero_count/match": 48,
+    "native/positive_count/match": 64,
+    "native/positive_count/rejected": 32,
+    "native/zero_count/different": 24,
+    "native/zero_count/match": 8,
+    "native/zero_count/rejected": 16
+  },
+  "python": "3.12.16",
+  "total": 288
+}

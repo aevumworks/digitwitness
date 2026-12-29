@@ -1,0 +1,23 @@
+name: Native XML text edit receipt
+on:
+  push:
+    paths: ['.github/workflows/xml-text-edit-native.yml','xml_text_edit*.py','test_xml_text_edit_receipt.py','xml-text-edit-observed.json','XML-TEXT-EDIT-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/xml-text-edit-native.yml','xml_text_edit*.py','test_xml_text_edit_receipt.py','xml-text-edit-observed.json','XML-TEXT-EDIT-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -S -B -m unittest test_xml_text_edit_receipt
+      - run: |
+          python -S -B xml_text_edit_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('xml-text-edit-observed.json'))"
