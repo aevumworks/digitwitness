@@ -1872,3 +1872,41 @@ than semantic schema equivalence. It does not validate all rows,
 triggers, foreign keys, concurrent changes, or future behavior outside
 the tested fixture, and does not edit or repair the database. Exit 0
 matches, 1 differs, 2 unavailable.
+
+### Parquet pruning bounds can disagree with the actual rows
+
+A correct-looking Parquet footer can cause a filtered query to omit rows
+even when every data-page byte and the full decode are unchanged.
+Native PyArrow 25.0.1 and 27.0.0 replay: six fictional signed INT64
+values in three row groups; changing only the two stored min/max copies
+of the middle group's footer to a deliberately wrong interval yields
+two filtered rows instead of four. A full decode still has six exact
+values. A deliberately wider conservative interval returns all four
+and passes the containment receipt; it is not treated as corruption.
+This is a deliberately inconsistent synthetic footer, **not** a claim
+that PyArrow normally emits faulty statistics.
+
+```sh
+python -B parquet_int64_stats_receipt.py delivered.parquet --column value --require-sha256 HEX
+```
+
+The pin must identify the independently selected input bytes. The
+receipt decodes the selected column row-group by row-group without
+predicate pruning, compares the stored min/max containment and any
+declared null count, and reports row-group locations without emitting
+values or bounds. Missing required evidence is unavailable, not a
+clean pass. Exit 0 all checked evidence covers actual rows, 1
+contradiction, 2 missing or unsupported evidence. Direct ordinary
+signed INT64 only (no nested/logical/date or arbitrary floating-point
+statistics); bounded to 32 MiB stored bytes, one million rows and 256
+row groups. For trusted settled files only, not a sandbox for hostile
+compressed input. No page-index, bloom-filter, general Parquet validity
+or all-engine query correctness claim.
+
+```sh
+python -B -m examples.parquet_int64_stats_replay
+python -B -m unittest examples.test_parquet_int64_stats_native -v
+```
+
+Requires PyArrow. The footer-only negative control, wider bounds, no
+statistics, all-null group and wrong pin are independently exercised.

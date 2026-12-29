@@ -128,6 +128,8 @@ jobs:
           python -B -m examples.orc_fraction_replay > observed-orc-fraction-run.json
           python -c "import json; assert json.load(open('observed-orc-fraction-run.json')) == json.load(open('examples/orc-fraction-observed.json'))"
           python -S -B -m unittest test_orc_fraction_receipt -v
+          python -B -m examples.parquet_int64_stats_replay
+          python -B -m unittest examples.test_parquet_int64_stats_native -v
   nullable-arrow-conversion:
     name: Native nullable Arrow conversion / ${{ matrix.pandas }}
     runs-on: ubuntu-latest
