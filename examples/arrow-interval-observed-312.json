@@ -1,0 +1,276 @@
+{
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "results": [
+    {
+      "bridge": "numpy",
+      "layout": "full",
+      "status": "unsupported",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "pandas",
+      "layout": "full",
+      "status": "unsupported",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "arrow_dtype",
+      "layout": "full",
+      "status": "exact",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "pylist",
+      "layout": "full",
+      "status": "exact",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "buffer",
+      "layout": "full",
+      "status": "exact",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "numpy",
+      "layout": "slice",
+      "status": "unsupported",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "pandas",
+      "layout": "slice",
+      "status": "unsupported",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "arrow_dtype",
+      "layout": "slice",
+      "status": "exact",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "pylist",
+      "layout": "slice",
+      "status": "exact",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "buffer",
+      "layout": "slice",
+      "status": "exact",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "numpy",
+      "layout": "chunks",
+      "status": "unsupported",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "pandas",
+      "layout": "chunks",
+      "status": "unsupported",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "arrow_dtype",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "pylist",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "buffer",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "month_interval"
+    },
+    {
+      "bridge": "numpy",
+      "layout": "full",
+      "status": "unsupported",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "pandas",
+      "layout": "full",
+      "status": "unsupported",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "arrow_dtype",
+      "layout": "full",
+      "status": "exact",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "pylist",
+      "layout": "full",
+      "status": "exact",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "buffer",
+      "layout": "full",
+      "status": "exact",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "numpy",
+      "layout": "slice",
+      "status": "unsupported",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "pandas",
+      "layout": "slice",
+      "status": "unsupported",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "arrow_dtype",
+      "layout": "slice",
+      "status": "exact",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "pylist",
+      "layout": "slice",
+      "status": "exact",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "buffer",
+      "layout": "slice",
+      "status": "exact",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "numpy",
+      "layout": "chunks",
+      "status": "unsupported",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "pandas",
+      "layout": "chunks",
+      "status": "unsupported",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "arrow_dtype",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "pylist",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "buffer",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "day_time_interval"
+    },
+    {
+      "bridge": "numpy",
+      "layout": "full",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "pandas",
+      "layout": "full",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "arrow_dtype",
+      "layout": "full",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "pylist",
+      "layout": "full",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "buffer",
+      "layout": "full",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "numpy",
+      "layout": "slice",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "pandas",
+      "layout": "slice",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "arrow_dtype",
+      "layout": "slice",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "pylist",
+      "layout": "slice",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "buffer",
+      "layout": "slice",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "numpy",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "pandas",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "arrow_dtype",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "pylist",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    },
+    {
+      "bridge": "buffer",
+      "layout": "chunks",
+      "status": "exact",
+      "type": "month_day_nano_interval"
+    }
+  ]
+}

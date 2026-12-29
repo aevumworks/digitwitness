@@ -162,6 +162,8 @@ jobs:
           python -B -m examples.arrow_nullable_int64_replay > observed-arrow-int64-run.json
           python -c "import json; assert json.load(open('observed-arrow-int64-run.json')) == json.load(open('examples/arrow-nullable-int64-${{ matrix.report }}.json'))"
           python -B -m examples.arrow_int64_exact_checks
+          python -B -m examples.arrow_interval_replay > observed-arrow-interval.json
+          python -c "import json; assert json.load(open('observed-arrow-interval.json')) == json.load(open('examples/arrow-interval-observed-${{ matrix.report }}.json'))"
           python -B -m examples.arrow_null_placement_replay > observed-null-placement.json
           python -c "import json; assert json.load(open('observed-null-placement.json'))['cases'] == json.load(open('examples/arrow-null-placement-223.json'))['cases']"
   arrow-js-validity:
