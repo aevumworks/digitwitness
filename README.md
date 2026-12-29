@@ -40,6 +40,8 @@ For group-wise state changes, [verify boolean/null transitions](GROUPED-BOOLEAN-
 
 **Arrow snapshot QA:** [Check actual source-buffer independence](ARROW-SNAPSHOT-OWNERSHIP.md). Run `python -S -B try_arrow_snapshot_ownership.py` without Arrow installed.
 
+**Sparse array QA:** [Verify stored positions, explicit fill values and slice shape](SPARSE-SLICE-RECEIPT.md#review-captured-sparse-output-without-pandas) without installing pandas.
+
 ## Try it in under a minute
 
 Use a supported Node.js runtime with full ICU. Tested on Node 22.24.0

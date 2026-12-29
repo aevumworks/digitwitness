@@ -1,0 +1,325 @@
+{
+  "cases": [
+    {
+      "id": "integer.reverse",
+      "slice": [
+        null,
+        null,
+        -1
+      ],
+      "source": {
+        "dtype": "int64",
+        "fill": 0,
+        "kind": "integer",
+        "length": 14,
+        "positions": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          9,
+          13
+        ],
+        "values": [
+          0,
+          9007199254740993,
+          -5,
+          0,
+          2,
+          -9007199254740993,
+          8
+        ]
+      }
+    },
+    {
+      "id": "integer.stride",
+      "slice": [
+        1,
+        14,
+        2
+      ],
+      "source": {
+        "dtype": "int64",
+        "fill": 0,
+        "kind": "integer",
+        "length": 14,
+        "positions": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          9,
+          13
+        ],
+        "values": [
+          0,
+          9007199254740993,
+          -5,
+          0,
+          2,
+          -9007199254740993,
+          8
+        ]
+      }
+    },
+    {
+      "id": "integer.clip",
+      "slice": [
+        -20,
+        7,
+        1
+      ],
+      "source": {
+        "dtype": "int64",
+        "fill": 0,
+        "kind": "integer",
+        "length": 14,
+        "positions": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          9,
+          13
+        ],
+        "values": [
+          0,
+          9007199254740993,
+          -5,
+          0,
+          2,
+          -9007199254740993,
+          8
+        ]
+      }
+    },
+    {
+      "id": "integer.empty",
+      "slice": [
+        6,
+        3,
+        1
+      ],
+      "source": {
+        "dtype": "int64",
+        "fill": 0,
+        "kind": "integer",
+        "length": 14,
+        "positions": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          9,
+          13
+        ],
+        "values": [
+          0,
+          9007199254740993,
+          -5,
+          0,
+          2,
+          -9007199254740993,
+          8
+        ]
+      }
+    },
+    {
+      "id": "integer.partial",
+      "slice": [
+        13,
+        0,
+        -3
+      ],
+      "source": {
+        "dtype": "int64",
+        "fill": 0,
+        "kind": "integer",
+        "length": 14,
+        "positions": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          9,
+          13
+        ],
+        "values": [
+          0,
+          9007199254740993,
+          -5,
+          0,
+          2,
+          -9007199254740993,
+          8
+        ]
+      }
+    },
+    {
+      "id": "block.reverse",
+      "slice": [
+        null,
+        null,
+        -1
+      ],
+      "source": {
+        "dtype": "int64",
+        "fill": 0,
+        "kind": "block",
+        "length": 14,
+        "positions": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          9,
+          13
+        ],
+        "values": [
+          0,
+          9007199254740993,
+          -5,
+          0,
+          2,
+          -9007199254740993,
+          8
+        ]
+      }
+    },
+    {
+      "id": "block.stride",
+      "slice": [
+        1,
+        14,
+        2
+      ],
+      "source": {
+        "dtype": "int64",
+        "fill": 0,
+        "kind": "block",
+        "length": 14,
+        "positions": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          9,
+          13
+        ],
+        "values": [
+          0,
+          9007199254740993,
+          -5,
+          0,
+          2,
+          -9007199254740993,
+          8
+        ]
+      }
+    },
+    {
+      "id": "block.clip",
+      "slice": [
+        -20,
+        7,
+        1
+      ],
+      "source": {
+        "dtype": "int64",
+        "fill": 0,
+        "kind": "block",
+        "length": 14,
+        "positions": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          9,
+          13
+        ],
+        "values": [
+          0,
+          9007199254740993,
+          -5,
+          0,
+          2,
+          -9007199254740993,
+          8
+        ]
+      }
+    },
+    {
+      "id": "block.empty",
+      "slice": [
+        6,
+        3,
+        1
+      ],
+      "source": {
+        "dtype": "int64",
+        "fill": 0,
+        "kind": "block",
+        "length": 14,
+        "positions": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          9,
+          13
+        ],
+        "values": [
+          0,
+          9007199254740993,
+          -5,
+          0,
+          2,
+          -9007199254740993,
+          8
+        ]
+      }
+    },
+    {
+      "id": "block.partial",
+      "slice": [
+        13,
+        0,
+        -3
+      ],
+      "source": {
+        "dtype": "int64",
+        "fill": 0,
+        "kind": "block",
+        "length": 14,
+        "positions": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          9,
+          13
+        ],
+        "values": [
+          0,
+          9007199254740993,
+          -5,
+          0,
+          2,
+          -9007199254740993,
+          8
+        ]
+      }
+    }
+  ],
+  "schema": "sparse-slice-plan-v1"
+}

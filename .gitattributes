@@ -11,3 +11,6 @@ examples/arrow-struct-captured.json -text
 
 # Fixed native ownership evidence used by the standalone CLI trial.
 examples/arrow-snapshot-captured.json -text
+
+# Pinned sparse evidence.
+/examples/sparse-slice-*.json -text

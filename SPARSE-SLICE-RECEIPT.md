@@ -40,3 +40,27 @@ pandas/NumPy versions. The pure helper also tests a near-int32-limit logical
 length without materializing a dense index. The issue author expressed
 interest in implementing the upstream fix; this work remains independent
 evidence and no duplicate upstream patch is submitted.
+
+## Review captured sparse output without pandas
+
+The fixed plan contains ten named cases: positive and negative stride,
+clipped and empty ranges for both integer and block index kinds. The two
+actual pandas versions wrote byte-identical captures. Each input has an
+explicit fill value and signed int64 values beyond the binary64 exact range.
+Dropping an explicitly stored fill leaves the dense value unchanged but
+fails the stored-identity contract.
+
+```sh
+python -S -B sparse_slice_review.py examples/sparse-slice-plan.json examples/sparse-slice-captured.json --require-plan-sha256 550b77690f661153929d078506ca796114a033462dc986b48be136ec55078d77
+```
+
+Exit 0 means all named cases match, 1 means a valid but differing output,
+and 2 means invalid or unapproved input. The report checks exact length,
+positions, values, fill, index kind, and dtype against the independent
+plan. The caller must approve the plan digest out-of-band. The schema is
+limited to sorted, unique, signed-int64 sparse rosters, with at most 128
+cases and 10,000 stored elements per case, and does not prove the origin
+of the capture or support arbitrary pandas dtypes.
+
+For the synthetic native replay only (maximum 100,000 logical elements
+per case), run `python -B capture_sparse_slice_review.py examples/sparse-slice-plan.json > candidate.json`.
