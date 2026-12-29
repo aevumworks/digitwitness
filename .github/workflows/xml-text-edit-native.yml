@@ -1,9 +1,9 @@
 name: Native XML text edit receipt
 on:
   push:
-    paths: ['.github/workflows/xml-text-edit-native.yml','xml_text_edit*.py','test_xml_text_edit_receipt.py','xml-text-edit-observed.json','XML-TEXT-EDIT-RECEIPT.md']
+    paths: ['.github/workflows/xml-text-edit-native.yml','xml_text_edit*.py','test_xml_text_edit_receipt.py','xml-text-edit-observed.json','xml-text-edit-cli-observed.json','XML-TEXT-EDIT-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/xml-text-edit-native.yml','xml_text_edit*.py','test_xml_text_edit_receipt.py','xml-text-edit-observed.json','XML-TEXT-EDIT-RECEIPT.md']
+    paths: ['.github/workflows/xml-text-edit-native.yml','xml_text_edit*.py','test_xml_text_edit_receipt.py','xml-text-edit-observed.json','xml-text-edit-cli-observed.json','XML-TEXT-EDIT-RECEIPT.md']
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,6 @@ jobs:
       - run: |
           python -S -B xml_text_edit_replay.py > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('xml-text-edit-observed.json'))"
+      - run: |
+          python -S -B xml_text_edit_cli_replay.py > cli.json
+          python -c "import json;assert json.load(open('cli.json'))==json.load(open('xml-text-edit-cli-observed.json'))"

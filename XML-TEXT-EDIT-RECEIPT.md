@@ -34,3 +34,23 @@ python -S -B xml_text_edit_replay.py
 ```
 
 The experiment changes synthetic fixtures only.
+
+## Using the read-only CLI
+
+Supply the approved source and a separately approved UTF-8 JSON plan. For example:
+
+```json
+{"source_sha256":"<sha256 of approved.xml>","path":[0],"qname":"{urn:test}v","offset":2,"count":0,"insertion":"<&中"}
+```
+
+Compute and retain the plan's SHA-256 when approving it, before running the editor.
+
+```sh
+python -S -B xml_text_edit_receipt.py approved.xml delivered.xml plan.json --require-plan-sha256 <approved-plan-sha256>
+```
+
+Exit 0 = expected tree, 1 = different tree, 2 = invalid/unavailable evidence.
+The receipt exposes digests and changed node positions, not text contents.
+Duplicate plan keys and unsupported XML are rejected. This does not establish
+who approved the digest or guarantee source-byte-preserving edits.
+`python -S -B xml_text_edit_cli_replay.py` replays 13 native CLI decisions.

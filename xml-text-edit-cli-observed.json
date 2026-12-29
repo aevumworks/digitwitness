@@ -1,0 +1,19 @@
+{
+  "decisions": {
+    "attribute": 1,
+    "bad-character": 2,
+    "bool-offset": 2,
+    "duplicate-field": 2,
+    "explicit": 0,
+    "invalid-xml": 2,
+    "native": 1,
+    "neighbor": 1,
+    "stale-plan": 2,
+    "stale-source": 2,
+    "tail": 1,
+    "wrong-leaf": 2,
+    "wrong-qname": 2
+  },
+  "python": "3.12.16",
+  "total": 13
+}
