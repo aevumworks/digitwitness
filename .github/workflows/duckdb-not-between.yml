@@ -1,0 +1,29 @@
+name: Native DuckDB NOT BETWEEN truth partition
+on:
+  push:
+    paths: ['.github/workflows/duckdb-not-between.yml','sql_not_between_receipt.py','duckdb_not_between_replay.py','test_sql_not_between_receipt.py','duckdb-not-between-*-observed.json','SQL-NOT-BETWEEN-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/duckdb-not-between.yml','sql_not_between_receipt.py','duckdb_not_between_replay.py','test_sql_not_between_receipt.py','duckdb-not-between-*-observed.json','SQL-NOT-BETWEEN-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        include:
+          - {version: '1.4.3', report: '143'}
+          - {version: '1.4.4', report: '144'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_sql_not_between_receipt
+      - run: python -m pip install duckdb==${{ matrix.version }}
+      - run: |
+          python -B duckdb_not_between_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('duckdb-not-between-${{ matrix.report }}-observed.json'))"
