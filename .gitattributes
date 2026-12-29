@@ -14,3 +14,6 @@ examples/arrow-snapshot-captured.json -text
 
 # Pinned sparse evidence.
 /examples/sparse-slice-*.json -text
+
+# Pinned temporal validity plan and captures.
+/examples/arrow-temporal-*.json -text

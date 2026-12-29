@@ -1,0 +1,461 @@
+{
+  "cases": [
+    {
+      "id": "timestamp.ns.whole.A",
+      "layout": "whole",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.whole.B",
+      "layout": "whole",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.whole.C",
+      "layout": "whole",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.whole.control",
+      "layout": "whole",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.slice.A",
+      "layout": "slice",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.slice.B",
+      "layout": "slice",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.slice.C",
+      "layout": "slice",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.slice.control",
+      "layout": "slice",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.chunked.A",
+      "layout": "chunked",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.chunked.B",
+      "layout": "chunked",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.chunked.C",
+      "layout": "chunked",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.chunked.control",
+      "layout": "chunked",
+      "source": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.whole.A",
+      "layout": "whole",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.whole.B",
+      "layout": "whole",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.whole.C",
+      "layout": "whole",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.whole.control",
+      "layout": "whole",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.slice.A",
+      "layout": "slice",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.slice.B",
+      "layout": "slice",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.slice.C",
+      "layout": "slice",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.slice.control",
+      "layout": "slice",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.chunked.A",
+      "layout": "chunked",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.chunked.B",
+      "layout": "chunked",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.chunked.C",
+      "layout": "chunked",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.chunked.control",
+      "layout": "chunked",
+      "source": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    }
+  ],
+  "schema": "arrow-temporal-plan-v1"
+}

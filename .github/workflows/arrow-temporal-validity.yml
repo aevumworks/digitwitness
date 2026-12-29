@@ -5,6 +5,10 @@ on:
     paths:
       - 'arrow_temporal_validity*.py'
       - 'test_arrow_temporal_validity.py'
+      - 'arrow_temporal_review.py'
+      - 'capture_arrow_temporal_review.py'
+      - 'test_arrow_temporal_review.py'
+      - 'examples/arrow-temporal-*.json'
       - 'arrow-temporal-validity-*-observed.json'
       - '.github/workflows/arrow-temporal-validity.yml'
   pull_request:
@@ -30,8 +34,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_arrow_temporal_validity
+      - run: python -S -B -m unittest test_arrow_temporal_validity test_arrow_temporal_review
       - run: |
           python -m pip install "pyarrow==${{ matrix.arrow }}" numpy==2.3.5
           python -B arrow_temporal_validity_replay.py > /tmp/observed.json
           cmp /tmp/observed.json "arrow-temporal-validity-${{ matrix.report }}-observed.json"
+          for route in owned sidecar; do
+            python -B capture_arrow_temporal_review.py examples/arrow-temporal-plan.json "$route" > /tmp/temporal-capture.json
+            cmp /tmp/temporal-capture.json "examples/arrow-temporal-$route.json"
+          done

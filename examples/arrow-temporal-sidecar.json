@@ -1,0 +1,438 @@
+{
+  "cases": [
+    {
+      "id": "timestamp.ns.whole.A",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.whole.B",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "0",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.whole.C",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.whole.control",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.slice.A",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.slice.B",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "0",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.slice.C",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.slice.control",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.chunked.A",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.chunked.B",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "0",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.chunked.C",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "timestamp.ns.chunked.control",
+      "result": {
+        "type": "timestamp[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.whole.A",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.whole.B",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "0",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.whole.C",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.whole.control",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.slice.A",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.slice.B",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "0",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.slice.C",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.slice.control",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.chunked.A",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.chunked.B",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "0",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.chunked.C",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "words": [
+          "-9223372036854775808",
+          "-9223372036854775808",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "duration.ns.chunked.control",
+      "result": {
+        "type": "duration[ns]",
+        "valid": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "words": [
+          "10",
+          "0",
+          "-9223372036854775807",
+          "7"
+        ]
+      }
+    }
+  ],
+  "plan_sha256": "7d5a8229bb122abe8b5fb478098c05bcbbac791027bd36b3a24dbc3df5f681f3",
+  "schema": "arrow-temporal-capture-v1"
+}
