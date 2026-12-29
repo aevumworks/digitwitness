@@ -45,3 +45,25 @@ expose identities or modify a database.
 Replay with `python -B -m examples.duckdb_semi_join_replay` in an isolated
 Python environment containing duckdb==1.5.6 or duckdb==2.0.1.
 Only fictional temporary in-memory tables are used.
+
+## Check conservation without knowing each predicate answer
+
+For independently approved distinct eligible left IDs, the combined
+SEMI and ANTI outputs should retain each identity exactly once. This
+counts duplicates and overlap rather than deduplicating the result.
+
+```sh
+python -S -B semi_partition_receipt.py left-roster.json observed.json --plan-sha256 APPROVED_SHA256
+```
+
+Plan: `{"left_ids":["r1","r2"]}`. Observed:
+`{"semi":["r1"],"anti":["r2"]}`. Both outputs must refer to the same
+snapshot and eligible left scope. The invariant does not prove correct
+routing: swapped groups can still conserve the roster. Use the separate
+predicate-aware receipt when truth evidence exists.
+
+24 native query pairs per mode and version (192 total SQL executions)
+reproduced all six default 2.0.1 errors, with 42 extra and five missing
+occurrences. All older-version and EXISTS/NOT EXISTS controls conserve
+the source roster. No data is updated. Replay:
+`python -B -m examples.duckdb_semi_partition_replay`.

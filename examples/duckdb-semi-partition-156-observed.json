@@ -1,0 +1,20 @@
+{
+  "duckdb": "1.5.6",
+  "examples": [],
+  "groups": {
+    "default": {
+      "extra_occurrences": 0,
+      "missing_occurrences": 0,
+      "pairs": 24,
+      "partition_different": 0,
+      "semantic_different": 0
+    },
+    "exists": {
+      "extra_occurrences": 0,
+      "missing_occurrences": 0,
+      "pairs": 24,
+      "partition_different": 0,
+      "semantic_different": 0
+    }
+  }
+}

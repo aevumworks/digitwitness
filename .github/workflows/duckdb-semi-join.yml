@@ -1,9 +1,9 @@
 name: Native right-only semijoin row identity
 on:
   push:
-    paths: ['.github/workflows/duckdb-semi-join.yml','semi_join_receipt.py','scalar_table_search.py','test_semi_join_receipt.py','examples/duckdb_semi_join_replay.py','examples/duckdb-semi-join-*-observed.json','examples/DUCKDB-SEMI-JOIN-RECEIPT.md']
+    paths: ['.github/workflows/duckdb-semi-join.yml','semi_join_receipt.py','scalar_table_search.py','test_semi_join_receipt.py','examples/duckdb_semi_join_replay.py','examples/duckdb-semi-join-*-observed.json','examples/DUCKDB-SEMI-JOIN-RECEIPT.md','semi_partition_receipt.py','test_semi_partition_receipt.py','examples/duckdb_semi_partition_replay.py','examples/duckdb-semi-partition-*-observed.json']
   pull_request:
-    paths: ['.github/workflows/duckdb-semi-join.yml','semi_join_receipt.py','scalar_table_search.py','test_semi_join_receipt.py','examples/duckdb_semi_join_replay.py','examples/duckdb-semi-join-*-observed.json','examples/DUCKDB-SEMI-JOIN-RECEIPT.md']
+    paths: ['.github/workflows/duckdb-semi-join.yml','semi_join_receipt.py','scalar_table_search.py','test_semi_join_receipt.py','examples/duckdb_semi_join_replay.py','examples/duckdb-semi-join-*-observed.json','examples/DUCKDB-SEMI-JOIN-RECEIPT.md','semi_partition_receipt.py','test_semi_partition_receipt.py','examples/duckdb_semi_partition_replay.py','examples/duckdb-semi-partition-*-observed.json']
 permissions:
   contents: read
 jobs:
@@ -22,9 +22,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_semi_join_receipt
-      - run: python -S -OB -m unittest test_semi_join_receipt
+      - run: python -S -B -m unittest test_semi_join_receipt test_semi_partition_receipt
+      - run: python -S -OB -m unittest test_semi_join_receipt test_semi_partition_receipt
       - run: python -m pip install duckdb==${{ matrix.version }}
       - run: |
           python -B -m examples.duckdb_semi_join_replay > actual.json
           python -c "import json; assert json.load(open('actual.json')) == json.load(open('examples/duckdb-semi-join-${{ matrix.report }}-observed.json'))"
+
+      - run: |
+          python -B -m examples.duckdb_semi_partition_replay > partition.json
+          python -c "import json; assert json.load(open('partition.json')) == json.load(open('examples/duckdb-semi-partition-${{ matrix.report }}-observed.json'))"

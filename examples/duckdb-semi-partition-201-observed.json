@@ -1,0 +1,191 @@
+{
+  "duckdb": "2.0.1",
+  "examples": [
+    {
+      "case": "cross",
+      "mode": "default",
+      "receipt": {
+        "anti_rows": 0,
+        "duplicate_anti": 0,
+        "duplicate_semi": 6,
+        "extra_occurrences": 6,
+        "matched": false,
+        "missing_occurrences": 0,
+        "overlap_ids": 0,
+        "predicate_semantics_verified": false,
+        "semi_rows": 8,
+        "source_rows": 2,
+        "unknown_ids": 0
+      },
+      "table": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "greater",
+      "mode": "default",
+      "receipt": {
+        "anti_rows": 0,
+        "duplicate_anti": 0,
+        "duplicate_semi": 0,
+        "extra_occurrences": 0,
+        "matched": false,
+        "missing_occurrences": 2,
+        "overlap_ids": 0,
+        "predicate_semantics_verified": false,
+        "semi_rows": 0,
+        "source_rows": 2,
+        "unknown_ids": 0
+      },
+      "table": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "cross",
+      "mode": "default",
+      "receipt": {
+        "anti_rows": 0,
+        "duplicate_anti": 0,
+        "duplicate_semi": 6,
+        "extra_occurrences": 6,
+        "matched": false,
+        "missing_occurrences": 0,
+        "overlap_ids": 0,
+        "predicate_semantics_verified": false,
+        "semi_rows": 8,
+        "source_rows": 2,
+        "unknown_ids": 0
+      },
+      "table": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "case": "cross",
+      "mode": "default",
+      "receipt": {
+        "anti_rows": 0,
+        "duplicate_anti": 0,
+        "duplicate_semi": 24,
+        "extra_occurrences": 24,
+        "matched": false,
+        "missing_occurrences": 0,
+        "overlap_ids": 0,
+        "predicate_semantics_verified": false,
+        "semi_rows": 27,
+        "source_rows": 3,
+        "unknown_ids": 0
+      },
+      "table": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "greater",
+      "mode": "default",
+      "receipt": {
+        "anti_rows": 0,
+        "duplicate_anti": 0,
+        "duplicate_semi": 0,
+        "extra_occurrences": 0,
+        "matched": false,
+        "missing_occurrences": 3,
+        "overlap_ids": 0,
+        "predicate_semantics_verified": false,
+        "semi_rows": 0,
+        "source_rows": 3,
+        "unknown_ids": 0
+      },
+      "table": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "cross",
+      "mode": "default",
+      "receipt": {
+        "anti_rows": 0,
+        "duplicate_anti": 0,
+        "duplicate_semi": 6,
+        "extra_occurrences": 6,
+        "matched": false,
+        "missing_occurrences": 0,
+        "overlap_ids": 0,
+        "predicate_semantics_verified": false,
+        "semi_rows": 8,
+        "source_rows": 2,
+        "unknown_ids": 0
+      },
+      "table": [
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          null
+        ]
+      ]
+    }
+  ],
+  "groups": {
+    "default": {
+      "extra_occurrences": 42,
+      "missing_occurrences": 5,
+      "pairs": 24,
+      "partition_different": 6,
+      "semantic_different": 6
+    },
+    "exists": {
+      "extra_occurrences": 0,
+      "missing_occurrences": 0,
+      "pairs": 24,
+      "partition_different": 0,
+      "semantic_different": 0
+    }
+  }
+}
