@@ -69,3 +69,45 @@ python -S -B -m unittest test_numpy_comparison_order_receipt
 Captured detailed results: [2.3.5](examples/numpy-comparison-order-2.3.5.json),
 [2.6.0](examples/numpy-comparison-order-2.6.0.json). No upstream issue
 or change is submitted.
+
+## Try the actual captured traces without installing NumPy
+
+```sh
+python -S -B try_numpy_comparison_order.py
+```
+
+The demo reads the committed native and explicit traces and runs the
+same actual CLI used for your own capture. Three operation/dtype pairs
+and both orders are captured in six fresh processes on each NumPy release.
+The explicit operations follow the very same approved order, after the
+native calls warmed that process. Each version's six native traces
+contain 24 calls, 12 of which return a TypeError; all 24 explicit calls
+succeed with the expected Boolean dtype and values. The captured bundles
+from the two versions are byte-identical.
+
+The demo executes 19 CLI decisions: six matches, seven mismatches, six
+unavailable. Its additional synthetic controls catch a changed Boolean
+value, reordered or truncated steps, a numeric 1 masquerading as Boolean,
+stale capture, unapproved plan and duplicate JSON keys. Source and
+capture bytes are never modified.
+
+For your own captured trace, independently approve the exact source plan
+(including operation, integer dtype, Boolean flags, integer values and
+operation schedule). Every recorded step must retain its ordinal,
+operation, return/error status, output dtype and exact Boolean values
+(or null for a TypeError). Use the schema examples in the
+[actual captured bundle](examples/numpy-comparison-traces.json).
+A captured TypeError is a mismatch of this explicit success contract,
+not something to silently retry.
+
+```sh
+python -S -B numpy_comparison_order_review.py plan.json trace.json --require-plan-sha256 APPROVED_PLAN_SHA256
+```
+
+Exit 0 matches, 1 differs, 2 is unavailable or unsupported. Inputs are
+bounded to 2 MiB per file and 128 scheduled steps. The reviewer uses
+ordinary Python exact integer and Boolean semantics and does not run
+NumPy; it binds recorded identities and checks values. It cannot prove a
+trace originated in a particular process or that the producer preserved
+call history. Recreate the native evidence using
+`python -B examples/numpy-comparison-trace-capture.py` on either release.

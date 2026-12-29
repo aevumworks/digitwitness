@@ -34,7 +34,7 @@ For group-wise state changes, [verify boolean/null transitions](GROUPED-BOOLEAN-
 
 **Calendar rolling QA:** [Check the exact membership of decreasing business-day windows](BUSINESS-WINDOW-RECEIPT.md), tested on two real pandas releases.
 
-**Array comparison QA:** [Check history-dependent mixed-dtype comparisons](NUMPY-COMPARISON-ORDER.md) with explicit numeric and Boolean contracts.
+**Array comparison QA:** [Check history-dependent mixed-dtype comparisons](NUMPY-COMPARISON-ORDER.md) with explicit numeric and Boolean contracts. Try the captured cases with `python -S -B try_numpy_comparison_order.py` (no NumPy installation needed).
 
 ## Try it in under a minute
 

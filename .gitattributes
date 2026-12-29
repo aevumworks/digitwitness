@@ -2,3 +2,6 @@
 
 # Preserve captured roster bytes for the offline CLI test.
 examples/pandas-business-window-captured.json -text
+
+# Exact captured trace bytes used in no-install review.
+examples/numpy-comparison-traces.json -text
