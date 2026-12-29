@@ -1,0 +1,45 @@
+{
+  "actual_parser_calls": 31200,
+  "counts": {
+    "sdk_coerce/invalid/normalized_out_of_profile": 3682,
+    "sdk_coerce/invalid/unparsed": 960,
+    "sdk_coerce/valid/match": 5758,
+    "sdk_parser/invalid/normalized_out_of_profile": 3682,
+    "sdk_parser/invalid/rejected": 960,
+    "sdk_parser/valid/match": 5758,
+    "stdlib/invalid/normalized_out_of_profile": 3682,
+    "stdlib/invalid/rejected": 960,
+    "stdlib/valid/match": 5758
+  },
+  "examples": {
+    "sdk_coerce": {
+      "input": "2026-01-01T00:00:00+00:60",
+      "output": "2026-01-01T00:00:00+01:00"
+    },
+    "sdk_parser": {
+      "input": "2026-01-01T00:00:00+00:60",
+      "output": "2026-01-01T00:00:00+01:00"
+    },
+    "stdlib": {
+      "input": "2026-01-01T00:00:00+00:60",
+      "output": "2026-01-01T00:00:00+01:00"
+    }
+  },
+  "lexemes": 10400,
+  "openai": "3.76.1",
+  "profile_edges": {
+    "0": "refused",
+    "2026-01-01T00:00:00+05": "refused",
+    "2026-01-01T00:00:00+0575": "refused",
+    "2026-01-01T00:00:00+05:30": "admitted",
+    "2026-01-01T00:00:00+05:75": "refused",
+    "2026-01-01T00:00:00-00:00": "refused",
+    "2026-01-01T00:00:00-05:99": "refused",
+    "2026-01-01T00:00:00.1234567Z": "refused",
+    "2026-01-01T00:00:00Z": "admitted",
+    "2026-01-01T00:00:00Z\n": "refused",
+    "2026-01-01T00:00:60Z": "refused",
+    "2026-02-30T00:00:00Z": "refused"
+  },
+  "python": "3.12.16"
+}

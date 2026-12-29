@@ -1,0 +1,24 @@
+name: Native SDK datetime offset admission
+on:
+  push:
+    paths: ['.github/workflows/openai-datetime-offset.yml','offset_admission_receipt.py','test_offset_admission_receipt.py','openai_datetime_offset_replay.py','openai-datetime-offset-observed.json','OFFSET-ADMISSION-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/openai-datetime-offset.yml','offset_admission_receipt.py','test_offset_admission_receipt.py','openai_datetime_offset_replay.py','openai-datetime-offset-observed.json','OFFSET-ADMISSION-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -S -B -m unittest test_offset_admission_receipt
+      - run: python -m pip install openai==3.76.1
+      - run: |
+          python -B openai_datetime_offset_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('openai-datetime-offset-observed.json'))"
