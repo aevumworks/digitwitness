@@ -8,3 +8,6 @@ examples/numpy-comparison-traces.json -text
 
 # Fixed native struct capture used in no-install trial.
 examples/arrow-struct-captured.json -text
+
+# Fixed native ownership evidence used by the standalone CLI trial.
+examples/arrow-snapshot-captured.json -text

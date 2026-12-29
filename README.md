@@ -38,6 +38,8 @@ For group-wise state changes, [verify boolean/null transitions](GROUPED-BOOLEAN-
 
 **Arrow struct QA:** [Verify exact field names and nullable int64 values](ARROW-STRUCT-IDENTITY.md). Run `python -S -B try_arrow_struct_identity.py` without Arrow installed.
 
+**Arrow snapshot QA:** [Check actual source-buffer independence](ARROW-SNAPSHOT-OWNERSHIP.md). Run `python -S -B try_arrow_snapshot_ownership.py` without Arrow installed.
+
 ## Try it in under a minute
 
 Use a supported Node.js runtime with full ICU. Tested on Node 22.24.0
