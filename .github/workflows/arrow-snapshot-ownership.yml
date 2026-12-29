@@ -1,0 +1,31 @@
+name: Native Arrow snapshot ownership
+on:
+  push:
+    branches: [main]
+    paths:
+      - arrow_snapshot_ownership.py
+      - test_arrow_snapshot_ownership.py
+      - examples/arrow-snapshot-*
+      - .github/workflows/arrow-snapshot-ownership.yml
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arrow: ['22.0.0','25.0.1','27.0.0']
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_arrow_snapshot_ownership
+      - run: |
+          python -m pip install "pyarrow==${{ matrix.arrow }}" numpy==2.3.5 pandas==2.2.3
+          python -B examples/arrow-snapshot-ownership-replay.py > /tmp/owned.json
+          diff -u "examples/arrow-snapshot-${{ matrix.arrow }}.json" /tmp/owned.json

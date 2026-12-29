@@ -1,0 +1,870 @@
+{
+  "arrow": "27.0.0",
+  "cases": {
+    "datetime64[ms]/chunked-one": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[ms]/chunked-two": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[ms]/full": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[ms]/null": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[ms]/slice": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[ns]/chunked-one": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[ns]/chunked-two": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[ns]/full": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[ns]/null": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[ns]/slice": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[s]/chunked-one": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[s]/chunked-two": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[s]/full": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[s]/null": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[s]/slice": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[us]/chunked-one": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[us]/chunked-two": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[us]/full": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[us]/null": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "datetime64[us]/slice": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "float64/chunked-one": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "float64/chunked-two": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "float64/full": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "float64/slice": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "int64/chunked-one": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "int64/chunked-two": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "int64/full": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "int64/slice": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[ms]/chunked-one": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[ms]/chunked-two": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[ms]/full": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[ms]/null": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[ms]/slice": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[ns]/chunked-one": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[ns]/chunked-two": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[ns]/full": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[ns]/null": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[ns]/slice": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[s]/chunked-one": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[s]/chunked-two": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[s]/full": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[s]/null": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[s]/slice": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[us]/chunked-one": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[us]/chunked-two": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[us]/full": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[us]/null": {
+      "native": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    },
+    "timedelta64[us]/slice": {
+      "native": {
+        "matches": false,
+        "shared_source": true,
+        "source_change_visible": true,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": false
+      },
+      "owned": {
+        "matches": true,
+        "shared_source": false,
+        "source_change_visible": false,
+        "values_match": true,
+        "write_visible_in_source": false,
+        "writeable": true
+      }
+    }
+  },
+  "numpy": "2.3.5"
+}
