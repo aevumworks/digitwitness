@@ -1,0 +1,31 @@
+name: Native DuckDB inequality partition
+on:
+  push:
+    paths: ['.github/workflows/duckdb-inequality.yml','inequality_partition_receipt.py','duckdb_inequality*.py','test_inequality_partition_receipt.py','inequality-*-observed.json','INEQUALITY-PARTITION-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/duckdb-inequality.yml','inequality_partition_receipt.py','duckdb_inequality*.py','test_inequality_partition_receipt.py','inequality-*-observed.json','INEQUALITY-PARTITION-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        include:
+          - version: '1.4.4'
+            report: '144'
+          - version: '2.0.1'
+            report: '201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_inequality_partition_receipt
+      - run: python -m pip install duckdb==${{ matrix.version }}
+      - run: |
+          python -B duckdb_inequality_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('inequality-${{ matrix.report }}-observed.json'))"

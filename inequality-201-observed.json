@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "naive_not/different": 352,
+    "native/match": 352,
+    "reduced/match": 352
+  },
+  "duckdb": "2.0.1",
+  "examples": {
+    "naive_not": {
+      "expected_anti": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ],
+      "observed_anti": [],
+      "op": "<",
+      "right": []
+    }
+  },
+  "left_rows": 7,
+  "right_cases": 88
+}

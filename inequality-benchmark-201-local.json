@@ -1,0 +1,44 @@
+{
+  "duckdb": "2.0.1",
+  "expected_count": 990002,
+  "median_seconds": {
+    "native": 0.147335,
+    "reduced": 0.007792
+  },
+  "physical_plan_markers": {
+    "native": [
+      "UNGROUPED_AGGREGATE",
+      "PIECEWISE_MERGE_JOIN",
+      "SEQ_SCAN",
+      "SEQ_SCAN"
+    ],
+    "reduced": [
+      "UNGROUPED_AGGREGATE",
+      "BLOCKWISE_NL_JOIN",
+      "UNGROUPED_AGGREGATE",
+      "PROJECTION",
+      "SEQ_SCAN",
+      "SEQ_SCAN"
+    ]
+  },
+  "platform": "Linux x86_64",
+  "rows_left": 1000001,
+  "rows_right": 100001,
+  "threads": 1,
+  "wall_seconds": {
+    "native": [
+      0.146478,
+      0.135952,
+      0.149465,
+      0.147335,
+      0.151791
+    ],
+    "reduced": [
+      0.007446,
+      0.008375,
+      0.007884,
+      0.007792,
+      0.006975
+    ]
+  }
+}
