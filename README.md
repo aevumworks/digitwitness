@@ -1937,3 +1937,36 @@ versions, but its row group did not declare min/max or null count.
 The receipt returns exit 2 (unavailable), not a claim that the file
 is invalid. The exact fixture SHA-256 is
 `12a618d20a59ee0967fef45e7ec1ff6d451e724838edc1bbeac780ca15e8fcc4`.
+
+### Nullable CSV delivery: quoted empty is not null
+
+When the producer explicitly uses a nullable CSV dialect, unquoted empty fields
+mean null and `""` means empty text. Simply counting rows or comparing ordinary
+CSV reader output misses policy changes. This is **not** a general inference of
+null semantics from arbitrary CSV: the sender must declare the dialect.
+
+Try the dependency-free verifier (Python 3.12+):
+
+```sh
+printf '[[null,""],["NA","a,b"]]' > expected.json
+printf ',""\r\n"NA","a,b"\r\n' > received.csv
+python nullable_csv_receipt.py expected.json received.csv --width 2
+```
+
+The receipt preserves literal CRLF and quotes inside fields, reports differing
+cell coordinates (1-based), and checks the row count. It accepts only UTF-8,
+fixed-width records with at least two columns, quoted strings, bare empty nulls,
+doubled quotes and CRLF record endings. Invalid input exits 2, a mismatch exits
+1, an exact match exits 0. Header treatment and null conventions are explicit:
+if a header is supplied it is an ordinary expected row. The input is read into
+memory; this is not a streaming CSV reader.
+
+Independent calibration: Python 3.12.16's `csv.QUOTE_NOTNULL` writer produced 100
+two-cell rows (all pairings of ten text/null values, including Chinese text,
+quotes and embedded line endings). PyArrow 25.0.1 read **81/100** exactly with
+`quoted_strings_can_be_null=True` and **100/100** with it set to `False`; both
+read 100 rows. The verifier matched all 100 without a dependency. Ordinary
+Python CSV reading returned identical empty strings for both null and empty.
+Run `python -m examples.nullable_csv_replay` with PyArrow installed to reproduce
+the independent reader comparison. These are dialect-specific results, not
+claims about arbitrary CSV or every parser version.
