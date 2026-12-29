@@ -1,0 +1,135 @@
+{
+  "cases": [
+    {
+      "expected": [
+        "r1",
+        "r3"
+      ],
+      "native": {
+        "pandas": [],
+        "polars": [
+          "r1",
+          "r3"
+        ],
+        "projected_pandas": [
+          "r1",
+          "r3"
+        ],
+        "records": [
+          "r1",
+          "r3"
+        ]
+      },
+      "query": "2024"
+    },
+    {
+      "expected": [
+        "r1"
+      ],
+      "native": {
+        "pandas": [],
+        "polars": [
+          "r1"
+        ],
+        "projected_pandas": [
+          "r1"
+        ],
+        "records": [
+          "r1"
+        ]
+      },
+      "query": "19.99"
+    },
+    {
+      "expected": [],
+      "native": {
+        "pandas": [],
+        "polars": [],
+        "projected_pandas": [],
+        "records": []
+      },
+      "query": "19x99"
+    },
+    {
+      "expected": [
+        "r2"
+      ],
+      "native": {
+        "pandas": [],
+        "polars": [
+          "r2"
+        ],
+        "projected_pandas": [
+          "r2"
+        ],
+        "records": [
+          "r2"
+        ]
+      },
+      "query": "000000000002"
+    },
+    {
+      "expected": [
+        "r3"
+      ],
+      "native": {
+        "pandas": [],
+        "polars": [
+          "r3"
+        ],
+        "projected_pandas": [
+          "r3"
+        ],
+        "records": [
+          "r3"
+        ]
+      },
+      "query": "42.50"
+    },
+    {
+      "expected": [],
+      "native": {
+        "pandas": [],
+        "polars": [],
+        "projected_pandas": [],
+        "records": [
+          "r3",
+          "r4"
+        ]
+      },
+      "query": "none"
+    },
+    {
+      "expected": [],
+      "native": {
+        "pandas": [],
+        "polars": [],
+        "projected_pandas": [],
+        "records": []
+      },
+      "query": "nan"
+    },
+    {
+      "expected": [
+        "r2"
+      ],
+      "native": {
+        "pandas": [],
+        "polars": [
+          "r2"
+        ],
+        "projected_pandas": [
+          "r2"
+        ],
+        "records": [
+          "r2"
+        ]
+      },
+      "query": "2023-07"
+    }
+  ],
+  "marimo": "0.26.1",
+  "narwhals": "2.31.0",
+  "pandas": "3.1.2",
+  "polars": "2.2.0"
+}

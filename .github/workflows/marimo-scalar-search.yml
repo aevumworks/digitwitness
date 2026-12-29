@@ -1,0 +1,25 @@
+name: Native scalar table search identity
+on:
+  push:
+    paths: ['.github/workflows/marimo-scalar-search.yml','scalar_table_search.py','test_scalar_table_search.py','examples/marimo_scalar_search_replay.py','examples/marimo-scalar-search-observed.json','examples/MARIMO-SCALAR-SEARCH-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/marimo-scalar-search.yml','scalar_table_search.py','test_scalar_table_search.py','examples/marimo_scalar_search_replay.py','examples/marimo-scalar-search-observed.json','examples/MARIMO-SCALAR-SEARCH-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_scalar_table_search
+      - run: python -S -OB -m unittest test_scalar_table_search
+      - run: python -m pip install marimo==0.26.1 narwhals==2.31.0 pandas==3.1.2 polars==2.2.0 numpy==2.6.0
+      - run: |
+          python -B -m examples.marimo_scalar_search_replay > actual.json
+          python -c "import json; assert json.load(open('actual.json')) == json.load(open('examples/marimo-scalar-search-observed.json'))"
