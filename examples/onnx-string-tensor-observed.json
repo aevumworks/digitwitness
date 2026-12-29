@@ -1,0 +1,417 @@
+{
+  "cases": [
+    {
+      "engine": "reference",
+      "op": "Where",
+      "receipt": {
+        "different_elements": 1,
+        "expected_elements": 2,
+        "first_different_flat_positions": [
+          0
+        ],
+        "matched": false,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "narrow",
+      "status": "different"
+    },
+    {
+      "engine": "cpu",
+      "op": "Where",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "narrow",
+      "status": "match"
+    },
+    {
+      "engine": "reference",
+      "op": "Where",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "object",
+      "status": "match"
+    },
+    {
+      "engine": "cpu",
+      "op": "Where",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "object",
+      "status": "match"
+    },
+    {
+      "engine": "reference",
+      "op": "Where",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "wide",
+      "status": "match"
+    },
+    {
+      "engine": "cpu",
+      "op": "Where",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "wide",
+      "status": "match"
+    },
+    {
+      "engine": "reference",
+      "op": "ScatterElements",
+      "receipt": {
+        "different_elements": 1,
+        "expected_elements": 2,
+        "first_different_flat_positions": [
+          1
+        ],
+        "matched": false,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "narrow",
+      "status": "different"
+    },
+    {
+      "engine": "cpu",
+      "op": "ScatterElements",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "narrow",
+      "status": "match"
+    },
+    {
+      "engine": "reference",
+      "op": "ScatterElements",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "object",
+      "status": "match"
+    },
+    {
+      "engine": "cpu",
+      "op": "ScatterElements",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "object",
+      "status": "match"
+    },
+    {
+      "engine": "reference",
+      "op": "ScatterElements",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "wide",
+      "status": "match"
+    },
+    {
+      "engine": "cpu",
+      "op": "ScatterElements",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "wide",
+      "status": "match"
+    },
+    {
+      "engine": "reference",
+      "op": "ScatterND",
+      "receipt": {
+        "different_elements": 1,
+        "expected_elements": 2,
+        "first_different_flat_positions": [
+          1
+        ],
+        "matched": false,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "narrow",
+      "status": "different"
+    },
+    {
+      "engine": "cpu",
+      "op": "ScatterND",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "narrow",
+      "status": "match"
+    },
+    {
+      "engine": "reference",
+      "op": "ScatterND",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "object",
+      "status": "match"
+    },
+    {
+      "engine": "cpu",
+      "op": "ScatterND",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "object",
+      "status": "match"
+    },
+    {
+      "engine": "reference",
+      "op": "ScatterND",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "wide",
+      "status": "match"
+    },
+    {
+      "engine": "cpu",
+      "op": "ScatterND",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 2,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 2,
+        "shape_matches": true
+      },
+      "representation": "wide",
+      "status": "match"
+    },
+    {
+      "engine": "reference",
+      "op": "Pad",
+      "receipt": {
+        "different_elements": 2,
+        "expected_elements": 4,
+        "first_different_flat_positions": [
+          0,
+          3
+        ],
+        "matched": false,
+        "non_string_elements": 0,
+        "observed_elements": 4,
+        "shape_matches": true
+      },
+      "representation": "narrow",
+      "status": "different"
+    },
+    {
+      "engine": "cpu",
+      "op": "Pad",
+      "representation": "narrow",
+      "status": "unavailable"
+    },
+    {
+      "engine": "reference",
+      "op": "Pad",
+      "receipt": {
+        "different_elements": 2,
+        "expected_elements": 4,
+        "first_different_flat_positions": [
+          0,
+          3
+        ],
+        "matched": false,
+        "non_string_elements": 2,
+        "observed_elements": 4,
+        "shape_matches": true
+      },
+      "representation": "object",
+      "status": "different"
+    },
+    {
+      "engine": "cpu",
+      "op": "Pad",
+      "representation": "object",
+      "status": "unavailable"
+    },
+    {
+      "engine": "reference",
+      "op": "Pad",
+      "receipt": {
+        "different_elements": 2,
+        "expected_elements": 4,
+        "first_different_flat_positions": [
+          0,
+          3
+        ],
+        "matched": false,
+        "non_string_elements": 0,
+        "observed_elements": 4,
+        "shape_matches": true
+      },
+      "representation": "wide",
+      "status": "different"
+    },
+    {
+      "engine": "cpu",
+      "op": "Pad",
+      "representation": "wide",
+      "status": "unavailable"
+    },
+    {
+      "engine": "reference",
+      "op": "PadExplicit",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 4,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 4,
+        "shape_matches": true
+      },
+      "representation": "narrow",
+      "status": "match"
+    },
+    {
+      "engine": "cpu",
+      "op": "PadExplicit",
+      "representation": "narrow",
+      "status": "unavailable"
+    },
+    {
+      "engine": "reference",
+      "op": "PadExplicit",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 4,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 4,
+        "shape_matches": true
+      },
+      "representation": "object",
+      "status": "match"
+    },
+    {
+      "engine": "cpu",
+      "op": "PadExplicit",
+      "representation": "object",
+      "status": "unavailable"
+    },
+    {
+      "engine": "reference",
+      "op": "PadExplicit",
+      "receipt": {
+        "different_elements": 0,
+        "expected_elements": 4,
+        "first_different_flat_positions": [],
+        "matched": true,
+        "non_string_elements": 0,
+        "observed_elements": 4,
+        "shape_matches": true
+      },
+      "representation": "wide",
+      "status": "match"
+    },
+    {
+      "engine": "cpu",
+      "op": "PadExplicit",
+      "representation": "wide",
+      "status": "unavailable"
+    }
+  ],
+  "onnx": "1.24.0",
+  "onnxruntime": "1.31.1"
+}

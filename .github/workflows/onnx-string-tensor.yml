@@ -1,0 +1,27 @@
+name: Native ONNX string tensor identity
+on:
+  push:
+    paths: ['.github/workflows/onnx-string-tensor.yml','string_tensor_receipt.py','test_string_tensor_receipt.py','examples/onnx_string_tensor_replay.py','examples/onnx-string-tensor-observed.json','examples/ONNX-STRING-TENSOR-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/onnx-string-tensor.yml','string_tensor_receipt.py','test_string_tensor_receipt.py','examples/onnx_string_tensor_replay.py','examples/onnx-string-tensor-observed.json','examples/ONNX-STRING-TENSOR-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_string_tensor_receipt
+      - run: python -m pip install onnx==1.24.0 onnxruntime==1.31.1 numpy==2.3.5
+      - run: python -B -m examples.onnx_string_tensor_replay > observed.json
+      - run: python -c "import json; assert json.load(open('observed.json',encoding='utf-8-sig')) == json.load(open('examples/onnx-string-tensor-observed.json',encoding='utf-8'))"
