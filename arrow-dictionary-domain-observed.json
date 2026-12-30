@@ -1,0 +1,208 @@
+{
+  "cases": [
+    {
+      "decoded_rows_match": true,
+      "matched": true,
+      "observed_domain": [
+        "medium",
+        "low",
+        "high",
+        "unused"
+      ],
+      "observed_ordered": false,
+      "observed_sort": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "ordered": false,
+      "source_sort": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "store_schema": true,
+      "use_dictionary": true
+    },
+    {
+      "decoded_rows_match": true,
+      "matched": false,
+      "observed_domain": [
+        "medium",
+        "high",
+        "low"
+      ],
+      "observed_ordered": false,
+      "observed_sort": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "ordered": false,
+      "source_sort": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "store_schema": true,
+      "use_dictionary": false
+    },
+    {
+      "decoded_rows_match": true,
+      "matched": false,
+      "observed_domain": null,
+      "observed_ordered": null,
+      "observed_sort": [
+        1,
+        4,
+        0,
+        3,
+        2
+      ],
+      "ordered": false,
+      "source_sort": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "store_schema": false,
+      "use_dictionary": true
+    },
+    {
+      "decoded_rows_match": true,
+      "matched": false,
+      "observed_domain": null,
+      "observed_ordered": null,
+      "observed_sort": [
+        1,
+        4,
+        0,
+        3,
+        2
+      ],
+      "ordered": false,
+      "source_sort": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "store_schema": false,
+      "use_dictionary": false
+    },
+    {
+      "decoded_rows_match": true,
+      "matched": true,
+      "observed_domain": [
+        "medium",
+        "low",
+        "high",
+        "unused"
+      ],
+      "observed_ordered": true,
+      "observed_sort": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "ordered": true,
+      "source_sort": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "store_schema": true,
+      "use_dictionary": true
+    },
+    {
+      "decoded_rows_match": true,
+      "matched": false,
+      "observed_domain": [
+        "medium",
+        "high",
+        "low"
+      ],
+      "observed_ordered": true,
+      "observed_sort": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "ordered": true,
+      "source_sort": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "store_schema": true,
+      "use_dictionary": false
+    },
+    {
+      "decoded_rows_match": true,
+      "matched": false,
+      "observed_domain": null,
+      "observed_ordered": null,
+      "observed_sort": [
+        1,
+        4,
+        0,
+        3,
+        2
+      ],
+      "ordered": true,
+      "source_sort": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "store_schema": false,
+      "use_dictionary": true
+    },
+    {
+      "decoded_rows_match": true,
+      "matched": false,
+      "observed_domain": null,
+      "observed_ordered": null,
+      "observed_sort": [
+        1,
+        4,
+        0,
+        3,
+        2
+      ],
+      "ordered": true,
+      "source_sort": [
+        0,
+        3,
+        4,
+        1,
+        2
+      ],
+      "store_schema": false,
+      "use_dictionary": false
+    }
+  ],
+  "pandas": "2.2.3",
+  "pyarrow": "25.0.1"
+}

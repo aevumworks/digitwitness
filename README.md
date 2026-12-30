@@ -2004,3 +2004,29 @@ Python CSV reading returned identical empty strings for both null and empty.
 Run `python -m examples.nullable_csv_replay` with PyArrow installed to reproduce
 the independent reader comparison. These are dialect-specific results, not
 claims about arbitrary CSV or every parser version.
+
+### Parquet category order is not decoded row identity
+
+[PyArrow's writer options](https://arrow.apache.org/docs/25.0/python/generated/pyarrow.parquet.write_table.html)
+separately control the stored Arrow schema and dictionary encoding.
+Eight native round-trips (PyArrow 25.0.1, pandas 2.2.3) of an original
+categorical column, including one unobserved category and a null,
+preserve every decoded row. Only the two cases retaining both schema
+and dictionary match the original category order and ordered flag.
+Disabling dictionary encoding while preserving the Arrow schema
+reconstructs a shorter, reordered dictionary; disabling schema
+retention returns plain strings. Six native stable sort orders differ.
+
+```sh
+python -B arrow_dictionary_domain_replay.py
+python -S -B -m unittest test_dictionary_domain_receipt
+python -B arrow_dictionary_domain_replay.py --capture received.parquet --column grade > observed.json
+python -S -B dictionary_domain_receipt.py approved.json observed.json --require-approved-sha256 SHA256
+```
+
+The approved capture uses the same `domain`, `ordered` and decoded
+`values` shape but must come from a separately retained source.
+The acceptance report contains counts and matches, not the row values.
+The optional native capture is limited to trusted small single-chunk
+Parquet columns; it emits values locally, does not mutate the file,
+and is not a general Parquet or category-reconstruction tool.
