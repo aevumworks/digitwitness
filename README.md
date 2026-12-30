@@ -1893,6 +1893,8 @@ matches, 1 differs, 2 unavailable.
 
 ### Parquet pruning bounds can disagree with the actual rows
 
+See also the [Parquet metadata sidecar receipt](PARQUET-SIDECAR-RECEIPT.md) for approved source order, original schema and row-group metadata delivery.
+
 A correct-looking Parquet footer can cause a filtered query to omit rows
 even when every data-page byte and the full decode are unchanged.
 Native PyArrow 25.0.1 and 27.0.0 replay: six fictional signed INT64
