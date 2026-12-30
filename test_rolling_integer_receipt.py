@@ -41,3 +41,24 @@ class RollingReceiptTests(unittest.TestCase):
             for bad in [b"id,timestamp_ns,value\na,2,1\nb,1,1\n",b"id,timestamp_ns,value\na,1,1\na,1,1\n"]:
                 p.write_bytes(bad);self.assertEqual(subprocess.run(cmd,capture_output=True,timeout=15).returncode,2)
                 with self.assertRaises(ValueError):expected(bad,2)
+
+    def test_repeated_timestamp_buckets_expire_with_exact_prefixes(self):
+        times=[0]*5000+[1]*3000+[2]*2000+[4]
+        values=[i%7-3 for i in range(len(times))]
+        s=source(times,values);pin=hashlib.sha256(s).hexdigest()
+        # Independent per-timestamp count and sum oracle on these four groups.
+        groups={};oracle={}
+        for i,(t,v) in enumerate(zip(times,values)):
+            count,total=groups.get(t,(0,0));groups[t]=(count+1,total+v)
+            active=[entry for time,entry in groups.items() if t-2<time<=t]
+            oracle[f"e{i}"]=(sum(x for x,y in active),sum(y for x,y in active))
+        self.assertEqual(expected(s,2),oracle)
+        items=list(oracle.items())
+        self.assertTrue(review(s,candidate(reversed(items)),pin,2)["matched"])
+        changed=[*items[:-1],("extra",(1,0))]
+        r=review(s,candidate(changed),pin,2)
+        self.assertEqual(r["missing_row_ordinals"],[len(items)-1])
+        self.assertEqual(r["unexpected_rows"],1)
+        # Late duplicate must remain invalid even after a known difference.
+        bad=s+b"e0,5,1\n"
+        with self.assertRaises(ValueError):review(bad,candidate(changed),hashlib.sha256(bad).hexdigest(),2)
