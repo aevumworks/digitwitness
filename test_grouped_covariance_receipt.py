@@ -43,3 +43,29 @@ class CovarianceReceiptTests(unittest.TestCase):
             r=review(data,b.read_bytes(),pin,2,True);self.assertEqual(r["cross_group_nonnull_rows"],1);self.assertFalse(r["matched"])
             b.write_bytes(candidate([*items,(("a","unknown"),None)]))
             self.assertFalse(review(data,b.read_bytes(),pin,2,True)["matched"])
+
+    def test_shuffled_report_and_cross_group_placeholders(self):
+        import random
+        rng=random.Random(1940)
+        data=source([(str(i),str(i%3),i,i*2) for i in range(36)])
+        pin=hashlib.sha256(data).hexdigest()
+        target=expected(data,3)
+        for _ in range(32):
+            items=[(p,v) for p,v in target.items() if rng.random()>.2]
+            items=[(p,Fraction(12345) if rng.random()<.2 else v) for p,v in items]
+            items += [(("1","0"),None),(("2","0"),Fraction(1)),(("unknown","0"),None)]
+            rng.shuffle(items)
+            delivered=dict(items)
+            missing=[i for i,p in enumerate(target) if p not in delivered]
+            different=[i for i,(p,v) in enumerate(target.items()) if p in delivered and delivered[p]!=v]
+            for allow in (False,True):
+                r=review(data,candidate(items),pin,3,allow)
+                self.assertEqual(r["missing_row_ordinals"],missing)
+                self.assertEqual(r["different_row_ordinals"],different)
+                self.assertEqual(r["cross_group_null_placeholders"],1)
+                self.assertEqual(r["cross_group_nonnull_rows"],1)
+                self.assertEqual(r["unexpected_rows"],2 if allow else 3)
+                self.assertFalse(r["matched"])
+            for repeated in (items[0],(("x","missing"),None)):
+                dup=items+[repeated,repeated]
+                with self.assertRaises(ValueError):review(data,candidate(dup),pin,3,True)

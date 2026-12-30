@@ -18,7 +18,9 @@ def expected(raw,window):
         if not key or key in seen or not group or len(group)>256 or group==NULL or "\x00" in group:
             raise ValueError("unique ID and literal group required")
         seen.add(key);x=integer(tx,INTEGER);y=integer(ty,INTEGER)
-        q=state.setdefault(group,[deque(),0,0,0]);queue=q[0]
+        q=state.get(group)
+        if q is None:q=state[group]=[deque(),0,0,0]
+        queue=q[0]
         queue.append((x,y));q[1]+=x;q[2]+=y;q[3]+=x*y
         if len(queue)>window:
             a,b=queue.popleft();q[1]-=a;q[2]-=b;q[3]-=a*b
@@ -26,38 +28,56 @@ def expected(raw,window):
     if not pairs:raise ValueError("nonempty approved source")
     return pairs
 
-def observed(raw):
-    result={}
+def _observed_rows(raw):
     for key,group,n,d in rows(raw,["id","group","cov_num","cov_den"]):
         pair=(group,key)
-        if not key or not group or len(group)>256 or group==NULL or "\x00" in group or pair in result:
+        if not key or not group or len(group)>256 or group==NULL or "\x00" in group:
             raise ValueError("unique observed group,row")
         if n==d==NULL:value=None
         else:
             num=integer(n,WIDE);den=integer(d,WIDE)
             if den<=0:raise ValueError("positive denominator")
             value=Fraction(num,den)
+        yield pair,value
+
+def observed(raw):
+    result={}
+    for pair,value in _observed_rows(raw):
+        if pair in result:raise ValueError("unique observed group,row")
         result[pair]=value
     return result
 
 def review(source,received,pin,window,allow_null_cross_group=False):
     digest=hashlib.sha256(source).hexdigest()
     if not re.fullmatch("[0-9a-f]{64}",pin) or digest!=pin:raise ValueError("source pin")
-    a=expected(source,window);b=observed(received)
-    roster=set(a);ids={i for _,i in a};groups={g for g,_ in a}
-    extras=b.keys()-roster
-    null_cross={pair for pair in extras if b[pair] is None and pair[0] in groups and pair[1] in ids}
-    misbound=sum(b[pair] is not None and pair[0] in groups and pair[1] in ids for pair in extras)
-    unexpected=len(extras)-(len(null_cross) if allow_null_cross_group else 0)
+    a=expected(source,window)
+    seen=set();different_pairs=set()
+    ids=groups=None
+    null_cross=misbound=unexpected=0
+    for pair,value in _observed_rows(received):
+        if pair in seen:raise ValueError("unique observed group,row")
+        seen.add(pair)
+        if pair in a:
+            if a[pair]!=value:different_pairs.add(pair)
+            continue
+        # Cross-group rosters are only needed when an extra row occurs.
+        if ids is None:
+            ids={i for _,i in a};groups={g for g,_ in a}
+        known=pair[0] in groups and pair[1] in ids
+        if known and value is None:
+            null_cross+=1
+            if allow_null_cross_group:continue
+        elif known:misbound+=1
+        unexpected+=1
     missing=[];different=[]
-    for i,(pair,want) in enumerate(a.items()):
-        if pair not in b:missing.append(i)
-        elif b[pair]!=want:different.append(i)
+    for i,pair in enumerate(a):
+        if pair not in seen:missing.append(i)
+        elif pair in different_pairs:different.append(i)
     return {"matched":not(missing or different or unexpected),"source_sha256":digest,
             "observed_sha256":hashlib.sha256(received).hexdigest(),"window":window,
-            "source_rows":len(a),"observed_rows":len(b),"missing_row_ordinals":missing,
+            "source_rows":len(a),"observed_rows":len(seen),"missing_row_ordinals":missing,
             "different_row_ordinals":different,"unexpected_rows":unexpected,
-            "cross_group_null_placeholders":len(null_cross),"cross_group_nonnull_rows":misbound,
+            "cross_group_null_placeholders":null_cross,"cross_group_nonnull_rows":misbound,
             "allow_null_cross_group":allow_null_cross_group,
             "scope":"exact rational sample covariance, ddof=1, full last-N group rows, unique source identity; no float tolerance"}
 
