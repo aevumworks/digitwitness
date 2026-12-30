@@ -5,13 +5,13 @@ import json
 from pathlib import Path
 import struct
 
-from mixed_membership_receipt import exact_membership,sha,read,MAX_ITEMS
+from mixed_membership_receipt import exact_membership_keys,sha,read,MAX_ITEMS
 
 MAGIC=b"\x93NUMPY"
 MAX_HEADER=4096
 
 
-def array(data,kind):
+def _array_view(data,kind):
     if kind not in ("integer","float","mask"):
         raise ValueError("unsupported array role")
     if data[:6]!=MAGIC or data[6:8] not in (b"\x01\x00",b"\x02\x00"):
@@ -42,29 +42,44 @@ def array(data,kind):
     size=1 if kind=="mask" else 8
     if len(data)-end!=shape[0]*size:
         raise ValueError("NPY payload extent")
-    payload=data[end:]
+    payload=memoryview(data)[end:]
     if kind=="mask":
         if any(i not in (0,1) for i in payload):
             raise ValueError("noncanonical boolean byte")
-        return [bool(i) for i in payload]
+        return shape[0],payload,None
     code=descr[0]+("q" if kind=="integer" else "d")
+    return shape[0],payload,code
+
+
+def array(data,kind):
+    _,payload,code=_array_view(data,kind)
+    if code is None:
+        return [bool(i) for i in payload]
     return [v[0] for v in struct.iter_unpack(code,payload)]
 
 
 def review(integers,floats,mask,integer_pin,float_pin):
     if sha(integers)!=integer_pin or sha(floats)!=float_pin:
         raise ValueError("approved NPY source digest mismatch")
-    a=array(integers,"integer")
-    b=array(floats,"float")
-    expected=exact_membership(a,b)
-    result=array(mask,"mask")
-    if len(result)!=len(expected):
+    n,a,acode=_array_view(integers,"integer")
+    k,b,bcode=_array_view(floats,"float")
+    m,actual,_=_array_view(mask,"mask")
+    if m!=n:
         raise ValueError("mask length")
-    return {"matched":result==expected,"integer_sha256":integer_pin,"float_sha256":float_pin,
-            "mask_sha256":sha(mask),"rows":len(a),"lookup_rows":len(b),
-            "expected_matches":sum(expected),"observed_matches":sum(result),
-            "false_positive_ordinals":[i for i,(x,y) in enumerate(zip(expected,result)) if not x and y],
-            "false_negative_ordinals":[i for i,(x,y) in enumerate(zip(expected,result)) if x and not y]}
+    keys=exact_membership_keys(v[0] for v in struct.iter_unpack(bcode,b))
+    expected_count=observed_count=0
+    false_positive=[];false_negative=[]
+    for i,((value,),flag) in enumerate(zip(struct.iter_unpack(acode,a),actual)):
+        expected=value in keys
+        observed=bool(flag)
+        expected_count+=expected
+        observed_count+=observed
+        if observed and not expected:false_positive.append(i)
+        elif expected and not observed:false_negative.append(i)
+    return {"matched":not(false_positive or false_negative),"integer_sha256":integer_pin,"float_sha256":float_pin,
+            "mask_sha256":sha(mask),"rows":n,"lookup_rows":k,
+            "expected_matches":expected_count,"observed_matches":observed_count,
+            "false_positive_ordinals":false_positive,"false_negative_ordinals":false_negative}
 
 
 def main():

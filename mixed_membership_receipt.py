@@ -53,7 +53,7 @@ def parse_float(value):
     return f
 
 
-def exact_membership(integers, floats):
+def exact_membership_keys(floats):
     """Numeric equality: NaN/inf/fractions cannot match int64; -0 equals 0."""
     keys = set()
     for f in floats:
@@ -61,6 +61,11 @@ def exact_membership(integers, floats):
             n, d = f.as_integer_ratio()
             if d == 1 and -(1 << 63) <= n < (1 << 63):
                 keys.add(n)
+    return keys
+
+
+def exact_membership(integers, floats):
+    keys = exact_membership_keys(floats)
     return [n in keys for n in integers]
 
 

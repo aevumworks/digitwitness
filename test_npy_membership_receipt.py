@@ -47,6 +47,27 @@ class NPYTests(unittest.TestCase):
                 self.assertEqual(run.returncode,code,run.stderr)
                 if code<2:self.assertEqual(json.loads(run.stdout)["matched"],code==0)
 
+    def test_full_row_budget_stream_preserves_exact_ordinals(self):
+        n=200000
+        base=2**53
+        keys=[float(base+i*10000) for i in range(20)]
+        a=npy(">i8",range(base,base+n),2)
+        b=npy("<f8",keys,1)
+        expected=[i%10000==0 for i in range(n)]
+        good=npy("|b1",expected,2)
+        self.assertEqual(review(a,b,good,sha(a),sha(b))["expected_matches"],20)
+        changed=expected[:]
+        changed[0],changed[1]=False,True
+        changed[-1]=True
+        wrong=review(a,b,npy("|b1",changed),sha(a),sha(b))
+        self.assertEqual(wrong["false_positive_ordinals"],[1,n-1])
+        self.assertEqual(wrong["false_negative_ordinals"],[0])
+        self.assertEqual(wrong["observed_matches"],21)
+        empty=npy("<i8",[])
+        zero=review(empty,b,npy("|b1",[]),sha(empty),sha(b))
+        self.assertTrue(zero["matched"])
+        self.assertEqual(zero["rows"],0)
+
     def test_reject_pickle_shapes_and_noncanonical_bytes(self):
         valid=npy("<i8",[1])
         for data in (valid[:-1],valid+b"x",valid.replace(b"'<i8'",b"'|O8'"),

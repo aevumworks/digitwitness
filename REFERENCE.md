@@ -2036,3 +2036,29 @@ and is not a general Parquet or category-reconstruction tool.
 [Native Arrow/pandas list replay](NESTED-INTEGER-RECEIPT.md): eight
 explicitly restored schemas still contain changed integers; 24/24
 Arrow-backed round trips preserve the tested declaration and rows.
+
+#### Stream exact NPY membership without materializing row lists
+
+The development receipt now validates the same NPY headers and payload
+extents, then reads the approved integer and floating-point payloads
+through memory views. It constructs the exact set of integer-equivalent
+lookup values, counts the actual and expected mask values while
+iterating the integer array, and retains only mismatch ordinals. The
+public `array()` helper still returns lists; all original admission
+checks, signed widths and canonical boolean bytes remain required.
+
+```sh
+python -S -B benchmark_npy_membership.py
+```
+
+One direct previous/current source replay on actual NumPy 2.3.5
+generated arrays (200,000 big-endian int64 values, 20 little-endian
+float64 lookup values, independently computed mask) produced identical
+full acceptance reports. Local traced allocations during the receipt
+fell from 11,485,875 to 37,315 bytes, excluding the already retained
+input bytes; the observed time was 1.339 to 0.580 seconds.
+The optional dependency-free benchmark independently writes ordinary
+synthetic NPY fixtures and compares a list-materialized reference to
+the streamed receipt. Mismatch lists still consume memory proportional
+to the actual discrepancies. These are local function measurements,
+not whole-process RSS or a general NumPy performance guarantee.
