@@ -43,3 +43,22 @@ python -B fft_shape_replay.py
 Profile: positive input dimensions, explicit unique axes, no sentinel
 lengths, only 14 named transforms, default or positive explicit
 transform sizes. No model inference, production output or user data.
+
+## Review a captured destination contract without NumPy
+
+The pinned plan includes all 14 transform names and two axis layouts
+(28 cases per version/route). Native actual captures: correct native
+buffer 22/28 matches on 2.3.5 and 28/28 on 2.6.0; wrong broadcastable
+buffer 0/28 on either; explicit exact-shape copy 28/28 on both.
+
+```sh
+python -S -B fft_shape_review.py examples/fft-destination-plan.json examples/fft-destination-235-correct.json --require-plan-sha256 73d27a5c84dd0ea8a72ef524079325b27a9e2d0d7c67b6a4dff02b34d5386c61
+python -S -B fft_shape_review.py examples/fft-destination-plan.json examples/fft-destination-235-copy.json --require-plan-sha256 73d27a5c84dd0ea8a72ef524079325b27a9e2d0d7c67b6a4dff02b34d5386c61
+```
+
+Exit 1 means contract difference, 0 means match, 2 means invalid or
+stale evidence. This verifies exact independently derived shapes,
+approved buffer dtype, returned object identity, and explicit measured
+reference-match flags. The latter are observations from the producer,
+not a proof of numerical correctness or capture provenance. The
+reviewer prints the named checks only; it never allocates an FFT array.
