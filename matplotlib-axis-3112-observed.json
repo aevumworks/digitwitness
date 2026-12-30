@@ -1,0 +1,646 @@
+{
+  "cases": {
+    "asinh:x:False:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 173.307147,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:x:False:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 86.653574,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:x:False:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 173.307147,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:x:False:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 86.653574,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:x:True:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 173.307147,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:x:True:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 86.653574,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:x:True:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 173.307147,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:x:True:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 86.653574,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:y:False:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 114.792691,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:y:False:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 57.396346,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:y:False:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 114.792691,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:y:False:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 57.396346,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:y:True:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 114.792691,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:y:True:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 57.396346,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:y:True:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 114.792691,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "asinh:y:True:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 57.396346,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "linear:x:False:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:x:False:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:x:False:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:x:False:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:x:True:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:x:True:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:x:True:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:x:True:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:y:False:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:y:False:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:y:False:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:y:False:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:y:True:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:y:True:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:y:True:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "linear:y:True:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:x:False:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:x:False:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:x:False:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:x:False:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:x:True:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:x:True:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:x:True:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:x:True:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:y:False:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:y:False:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:y:False:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:y:False:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:y:True:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:y:True:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:y:True:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "log:y:True:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": true,
+      "native_max_error_px": 0.0,
+      "native_ticks_over_half_pixel": 0,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:x:False:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 72.855768,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:x:False:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 36.427884,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:x:False:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 72.855768,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:x:False:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 36.427884,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:x:True:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 72.855768,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:x:True:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 36.427884,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:x:True:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 72.855768,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:x:True:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 36.427884,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:y:False:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 48.257154,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:y:False:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 24.128577,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:y:False:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 48.257154,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:y:False:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 24.128577,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:y:True:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 48.257154,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:y:True:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 24.128577,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:y:True:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 48.257154,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "logit:y:True:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 24.128577,
+      "native_ticks_over_half_pixel": 4,
+      "parent_matches": true,
+      "points": 5
+    },
+    "symlog:x:False:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 215.228571,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:x:False:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 107.614286,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:x:False:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 215.228571,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:x:False:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 107.614286,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:x:True:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 215.228571,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:x:True:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 107.614286,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:x:True:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 215.228571,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:x:True:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 107.614286,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:y:False:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 142.56,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:y:False:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 71.28,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:y:False:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 142.56,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:y:False:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 71.28,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:y:True:0.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 142.56,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:y:True:0.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 71.28,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:y:True:7.0:160": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 142.56,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    },
+    "symlog:y:True:7.0:80": {
+      "manual_display_matches": true,
+      "native_matches": false,
+      "native_max_error_px": 71.28,
+      "native_ticks_over_half_pixel": 5,
+      "parent_matches": true,
+      "points": 6
+    }
+  },
+  "matplotlib": "3.11.2",
+  "numpy": "2.3.5"
+}
