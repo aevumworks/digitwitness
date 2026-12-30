@@ -24,6 +24,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 | Missing categories look like zero totals | `python -S -B try_categorical_roster.py` | [Category roster](CATEGORICAL-ROSTER-RECEIPT.md) |
 | Integer IDs round in array comparisons | `python -S -B try_npy_membership.py` | [Actual NPY files](REFERENCE.md#verify-actual-npy-artifacts-without-numpy-or-json-conversion) |
 | Mixed numeric comparisons depend on dtype | `python -S -B try_numpy_comparison_order.py` | [Comparison order](NUMPY-COMPARISON-ORDER.md) |
+| Timestamp export loses sub-unit precision | `python -B try_parquet_timestamp_unit.py` (optional PyArrow) | [Direct Parquet receipt](TIMESTAMP-UNIT-RECEIPT.md#review-two-local-parquet-files-directly) |
 | Arrow struct fields change in transit | `python -S -B try_arrow_struct_identity.py` | [Struct identity](ARROW-STRUCT-IDENTITY.md) |
 | Arrow source buffers remain coupled to snapshots | `python -S -B try_arrow_snapshot_ownership.py` | [Snapshot ownership](ARROW-SNAPSHOT-OWNERSHIP.md) |
 | Display and accessible name agree on a rounded number | `node diagnose-cli.mjs examples/rounded-integer.json` | [Formatter observations](REFERENCE.md#try-it-in-under-a-minute) |

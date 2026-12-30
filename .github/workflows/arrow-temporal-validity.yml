@@ -13,6 +13,9 @@ on:
       - 'timestamp_unit*.py'
       - 'test_timestamp_unit_receipt.py'
       - 'timestamp-unit-observed.json'
+      - 'parquet_timestamp_unit_review.py'
+      - 'try_parquet_timestamp_unit.py'
+      - 'parquet-timestamp-unit-observed.json'
       - 'TIMESTAMP-UNIT-RECEIPT.md'
       - '.github/workflows/arrow-temporal-validity.yml'
   pull_request:
@@ -53,3 +56,5 @@ jobs:
           python -B timestamp_unit_replay.py > /tmp/timestamp-unit-run.json
           cmp /tmp/timestamp-unit-run.json timestamp-unit-observed.json
           python -O -S -B -m unittest test_timestamp_unit_receipt -v
+          python -B try_parquet_timestamp_unit.py > /tmp/parquet-timestamp-unit-run.json
+          cmp /tmp/parquet-timestamp-unit-run.json parquet-timestamp-unit-observed.json

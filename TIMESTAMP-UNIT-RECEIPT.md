@@ -34,3 +34,32 @@ invalid evidence. It checks declared fixed-width epoch tick projections,
 not arbitrary timestamp strings, timezone conversions, file provenance,
 or Parquet container validity. Use trusted captured data.
 [Native observations](timestamp-unit-observed.json).
+
+## Review two local Parquet files directly
+
+With PyArrow 25.0.1 installed, no hand-built timestamp projection is
+necessary. The native adapter reads bounded selected string ID and
+timestamp columns from each trusted local file, capturing actual signed
+integer ticks, zone and unit. Retain the approved source file digest and
+a separate contract pin before conversion.
+
+```json
+{"source_sha256":"APPROVED_FILE_SHA256","id_column":"key","timestamp_column":"time","source_unit":"ns","target_unit":"us","zone":"UTC","policy":"truncate"}
+```
+
+```sh
+python -B parquet_timestamp_unit_review.py approved.parquet received.parquet contract.json --require-contract-sha256 APPROVED_CONTRACT_SHA256
+python -B try_parquet_timestamp_unit.py
+```
+
+The native trial creates temporary synthetic Parquet files, including
+Chinese and space paths. Ten actual CLI controls distinguish matching
+native truncation and reordered rows, changed rounding, unrepresentable
+exact input, missing row, null change, zone change, wrong contract/source
+pins and duplicate received IDs. The comparison reads source bytes once,
+checks the digest before parsing, verifies the selected source type and
+does not rewrite either file. It reports differing IDs and file digests,
+not timestamp values. The profile is bounded to 32 MiB encoded and
+declared decoded size, 10,000 rows, direct top-level string IDs and
+timestamp columns, and trusted local artifacts. It is not a validator
+for arbitrary hostile Parquet files. [Recorded CLI results](parquet-timestamp-unit-observed.json).

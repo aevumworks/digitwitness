@@ -1,0 +1,95 @@
+{
+  "arrow": "25.0.1",
+  "cases": [
+    {
+      "case": "native_truncate",
+      "changed": [],
+      "declaration_matches": true,
+      "exit": 0,
+      "missing": [],
+      "null_changed": [],
+      "unrepresentable": []
+    },
+    {
+      "case": "reordered",
+      "changed": [],
+      "declaration_matches": true,
+      "exit": 0,
+      "missing": [],
+      "null_changed": [],
+      "unrepresentable": []
+    },
+    {
+      "case": "floor_not_truncate",
+      "changed": [
+        "r0",
+        "r2",
+        "r3"
+      ],
+      "declaration_matches": true,
+      "exit": 1,
+      "missing": [],
+      "null_changed": [],
+      "unrepresentable": []
+    },
+    {
+      "case": "exact_unrepresentable",
+      "changed": [],
+      "declaration_matches": true,
+      "exit": 1,
+      "missing": [],
+      "null_changed": [],
+      "unrepresentable": [
+        "r0",
+        "r2",
+        "r3",
+        "r5",
+        "r6",
+        "r8"
+      ]
+    },
+    {
+      "case": "missing",
+      "changed": [],
+      "declaration_matches": true,
+      "exit": 1,
+      "missing": [
+        "r9"
+      ],
+      "null_changed": [],
+      "unrepresentable": []
+    },
+    {
+      "case": "null_changed",
+      "changed": [],
+      "declaration_matches": true,
+      "exit": 1,
+      "missing": [],
+      "null_changed": [
+        "r9"
+      ],
+      "unrepresentable": []
+    },
+    {
+      "case": "zone_changed",
+      "changed": [],
+      "declaration_matches": false,
+      "exit": 1,
+      "missing": [],
+      "null_changed": [],
+      "unrepresentable": []
+    },
+    {
+      "case": "wrong_pin",
+      "exit": 2
+    },
+    {
+      "case": "wrong_source_pin",
+      "exit": 2
+    },
+    {
+      "case": "duplicate_received_id",
+      "exit": 2
+    }
+  ]
+}
