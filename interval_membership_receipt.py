@@ -30,8 +30,27 @@ def expected(plan):
         raise ValueError("independently approved non-null element rosters")
     kind=plan["kind"]
     if any(type(plan[x]) is not list or len(plan[x])>MAX_ROWS for x in ("left","right")):raise ValueError("roster bounds")
-    a={equivalence(x,kind) for x in plan["left"]};b={equivalence(x,kind) for x in plan["right"]}
-    return {"has_any":bool(a&b),"has_all":b<=a}
+    # Index the smaller roster. Consume and validate every item, even after
+    # both outcomes are known. In the right-indexed case, removal tracks
+    # exact distinct matches without building a second set.
+    left,right=plan["left"],plan["right"]
+    has_any=False
+    if len(left)<=len(right):
+        members={equivalence(x,kind) for x in left}
+        has_all=True
+        for item in right:
+            present=equivalence(item,kind) in members
+            has_any|=present
+            has_all&=present
+    else:
+        remaining={equivalence(x,kind) for x in right}
+        for item in left:
+            key=equivalence(item,kind)
+            if key in remaining:
+                has_any=True
+                remaining.remove(key)
+        has_all=not remaining
+    return {"has_any":has_any,"has_all":has_all}
 
 def review(plan,observed):
     target=expected(plan)
