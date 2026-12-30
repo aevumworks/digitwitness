@@ -1,5 +1,6 @@
 """Native Arrow -> pandas -> Arrow list and exact integer preservation."""
-import hashlib,json
+import argparse,hashlib,json,sys
+from pathlib import Path
 from nested_integer_receipt import decode,review
 
 def capture(a):
@@ -47,4 +48,41 @@ def replay():
                         cases.append(row)
     return {"pyarrow":pa.__version__,"pandas":pd.__version__,"numpy":np.__version__,"cases":cases,
             "schema_matched_but_value_changed":sum(x["schema_matches"] and not x["numeric_rows_match"] for x in cases)}
-if __name__=="__main__":print(json.dumps(replay(),indent=2,sort_keys=True))
+def capture_ipc(path,column):
+    """Trusted small local IPC file, one selected named column in batch order."""
+    import pyarrow as pa
+    if not path.is_file() or not 0<path.stat().st_size<=16*1024*1024:
+        raise ValueError("trusted small IPC file required")
+    with path.open("rb") as f:
+        reader=pa.ipc.open_file(f)
+        if reader.schema.names.count(column)!=1 or reader.num_record_batches>1000:
+            raise ValueError("unique selected column and bounded batches required")
+        index=reader.schema.get_field_index(column)
+        result=json.loads(capture(pa.array([],type=reader.schema.field(index).type)))
+        count=0
+        for i in range(reader.num_record_batches):
+            current=json.loads(capture(reader.get_batch(i).column(index)))
+            if any(result[k]!=current[k] for k in ("container","size","value_type")):
+                raise ValueError("inconsistent batch declaration")
+            result["rows"].extend(current["rows"])
+            count+=sum(len(row) for row in current["rows"] if row is not None)
+            if len(result["rows"])>100000 or count>100000:
+                raise ValueError("bounded combined roster required")
+    data=json.dumps(result,sort_keys=True,separators=(",",":")).encode()
+    decode(data)
+    return data
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--capture-ipc",type=Path)
+    p.add_argument("--column")
+    a=p.parse_args()
+    if a.capture_ipc is None:
+        if a.column is not None:p.error("--column requires --capture-ipc")
+        print(json.dumps(replay(),indent=2,sort_keys=True))
+    else:
+        if not a.column:p.error("--capture-ipc requires --column")
+        try:sys.stdout.buffer.write(capture_ipc(a.capture_ipc,a.column))
+        except (OSError,ValueError,TypeError,OverflowError):p.exit(2,"IPC capture unavailable\n")
+    return 0
+if __name__=="__main__":raise SystemExit(main())

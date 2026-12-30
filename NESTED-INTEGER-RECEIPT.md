@@ -63,3 +63,30 @@ general Arrow schema validator or file importer. No mutation or
 external service.
 
 [Observed results](arrow-nested-integer-observed.json)
+
+## Direct Arrow IPC file capture
+
+For a trusted local Arrow IPC **file** (not a streaming IPC source),
+select a unique column and capture rows in record-batch order:
+
+```sh
+python -B arrow_nested_integer_replay.py --capture-ipc source.arrow --column items > source.json
+python -B arrow_nested_integer_replay.py --capture-ipc received.arrow --column items > received.json
+python -S -B nested_integer_receipt.py source.json received.json --require-approved-sha256 APPROVED_SHA256
+```
+
+Use fresh output filenames and independently pin the original capture.
+The output contains the selected column's values; keep it local and
+only share the count-only review when appropriate. Captures are read-only.
+The profile limits the input file to 16 MiB, 1,000 record batches and
+100,000 rows/leaf positions combined, with a 2 MiB JSON capture limit.
+This is intended for small trusted files, not a general memory bound or
+a parser for arbitrary streaming inputs.
+
+`python -B arrow_nested_ipc_trial.py` writes only fictional temporary IPC
+files, with different batch boundaries. The independent actual file
+capture matches the original array projection. Rebatching and Arrow-backed
+roundtrip pass; an explicitly restored but rounded list and a reorder
+fail; missing/duplicate column names return 2. Three declared empty IPC
+files retain type and empty roster. All input file hashes remain unchanged.
+[Recorded native output](arrow-nested-ipc-observed.json).

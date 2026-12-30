@@ -1,9 +1,9 @@
 name: Native nullable nested integer roundtrip
 on:
   push:
-    paths: ['.github/workflows/nested-integer.yml','nested_integer_receipt.py','test_nested_integer_receipt.py','arrow_nested_integer_replay.py','arrow-nested-integer-observed.json','NESTED-INTEGER-RECEIPT.md']
+    paths: ['.github/workflows/nested-integer.yml','nested_integer_receipt.py','test_nested_integer_receipt.py','arrow_nested_integer_replay.py','arrow-nested-integer-observed.json','arrow_nested_ipc_trial.py','arrow-nested-ipc-observed.json','NESTED-INTEGER-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/nested-integer.yml','nested_integer_receipt.py','test_nested_integer_receipt.py','arrow_nested_integer_replay.py','arrow-nested-integer-observed.json','NESTED-INTEGER-RECEIPT.md']
+    paths: ['.github/workflows/nested-integer.yml','nested_integer_receipt.py','test_nested_integer_receipt.py','arrow_nested_integer_replay.py','arrow-nested-integer-observed.json','arrow_nested_ipc_trial.py','arrow-nested-ipc-observed.json','NESTED-INTEGER-RECEIPT.md']
 permissions:
   contents: read
 jobs:
@@ -22,3 +22,5 @@ jobs:
       - run: |
           python -B arrow_nested_integer_replay.py > actual.json
           cmp actual.json arrow-nested-integer-observed.json
+          python -B arrow_nested_ipc_trial.py > actual-ipc.json
+          cmp actual-ipc.json arrow-nested-ipc-observed.json

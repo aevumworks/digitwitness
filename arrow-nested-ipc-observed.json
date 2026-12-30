@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "case": "rebatched",
+      "different_rows": 0,
+      "exit": 0,
+      "null_topology_matches": true,
+      "numeric_rows_match": true,
+      "schema_matches": true
+    },
+    {
+      "case": "rounded",
+      "different_rows": 2,
+      "exit": 1,
+      "null_topology_matches": true,
+      "numeric_rows_match": false,
+      "schema_matches": true
+    },
+    {
+      "case": "arrow_dtype",
+      "different_rows": 0,
+      "exit": 0,
+      "null_topology_matches": true,
+      "numeric_rows_match": true,
+      "schema_matches": true
+    },
+    {
+      "case": "reordered",
+      "different_rows": 2,
+      "exit": 1,
+      "null_topology_matches": false,
+      "numeric_rows_match": false,
+      "schema_matches": true
+    }
+  ],
+  "duplicate_column_exit": 2,
+  "empty_controls": 3,
+  "missing_column_exit": 2,
+  "pandas": "2.2.3",
+  "pyarrow": "25.0.1",
+  "source_files_unchanged": true
+}
