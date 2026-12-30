@@ -1433,6 +1433,8 @@ of a new upstream defect.
 
 ### Produce and review a multi-column exact summary
 
+For a report requiring an independently declared complete category roster, including unobserved groups, see the [categorical roster receipt](CATEGORICAL-ROSTER-RECEIPT.md). It distinguishes real zero sums from no observations across two actual pandas versions.
+
 The machine-readable `grouped_integer_table.py` command generalizes the
 fixed-column receipt to one through eight explicitly ordered text keys
 and a named, canonical integer amount field. Extra source columns can

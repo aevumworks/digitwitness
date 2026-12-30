@@ -1,0 +1,341 @@
+{
+  "pandas": "2.2.3",
+  "cases": [
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 3,
+      "mode": "default",
+      "groups": 6,
+      "expected_groups": 6,
+      "missing": 0,
+      "wrong": 4,
+      "matched": false,
+      "empty_zero": 4
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 3,
+      "mode": "observed",
+      "groups": 2,
+      "expected_groups": 6,
+      "missing": 4,
+      "wrong": 0,
+      "matched": false,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 3,
+      "mode": "full",
+      "groups": 6,
+      "expected_groups": 6,
+      "missing": 0,
+      "wrong": 4,
+      "matched": false,
+      "empty_zero": 4
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 3,
+      "mode": "explicit_roster",
+      "groups": 6,
+      "expected_groups": 6,
+      "missing": 0,
+      "wrong": 0,
+      "matched": true,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 3,
+      "mode": "default",
+      "groups": 6,
+      "expected_groups": 6,
+      "missing": 0,
+      "wrong": 4,
+      "matched": false,
+      "empty_zero": 4
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 3,
+      "mode": "observed",
+      "groups": 2,
+      "expected_groups": 6,
+      "missing": 4,
+      "wrong": 0,
+      "matched": false,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 3,
+      "mode": "full",
+      "groups": 6,
+      "expected_groups": 6,
+      "missing": 0,
+      "wrong": 4,
+      "matched": false,
+      "empty_zero": 4
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 3,
+      "mode": "explicit_roster",
+      "groups": 6,
+      "expected_groups": 6,
+      "missing": 0,
+      "wrong": 0,
+      "matched": true,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 0,
+      "mode": "default",
+      "groups": 6,
+      "expected_groups": 6,
+      "missing": 0,
+      "wrong": 6,
+      "matched": false,
+      "empty_zero": 6
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 0,
+      "mode": "observed",
+      "groups": 0,
+      "expected_groups": 6,
+      "missing": 6,
+      "wrong": 0,
+      "matched": false,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 0,
+      "mode": "full",
+      "groups": 6,
+      "expected_groups": 6,
+      "missing": 0,
+      "wrong": 6,
+      "matched": false,
+      "empty_zero": 6
+    },
+    {
+      "domains": [
+        2,
+        3
+      ],
+      "rows": 0,
+      "mode": "explicit_roster",
+      "groups": 6,
+      "expected_groups": 6,
+      "missing": 0,
+      "wrong": 0,
+      "matched": true,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 3,
+      "mode": "default",
+      "groups": 12,
+      "expected_groups": 12,
+      "missing": 0,
+      "wrong": 10,
+      "matched": false,
+      "empty_zero": 10
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 3,
+      "mode": "observed",
+      "groups": 2,
+      "expected_groups": 12,
+      "missing": 10,
+      "wrong": 0,
+      "matched": false,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 3,
+      "mode": "full",
+      "groups": 12,
+      "expected_groups": 12,
+      "missing": 0,
+      "wrong": 10,
+      "matched": false,
+      "empty_zero": 10
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 3,
+      "mode": "explicit_roster",
+      "groups": 12,
+      "expected_groups": 12,
+      "missing": 0,
+      "wrong": 0,
+      "matched": true,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 3,
+      "mode": "default",
+      "groups": 12,
+      "expected_groups": 12,
+      "missing": 0,
+      "wrong": 10,
+      "matched": false,
+      "empty_zero": 10
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 3,
+      "mode": "observed",
+      "groups": 2,
+      "expected_groups": 12,
+      "missing": 10,
+      "wrong": 0,
+      "matched": false,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 3,
+      "mode": "full",
+      "groups": 12,
+      "expected_groups": 12,
+      "missing": 0,
+      "wrong": 10,
+      "matched": false,
+      "empty_zero": 10
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 3,
+      "mode": "explicit_roster",
+      "groups": 12,
+      "expected_groups": 12,
+      "missing": 0,
+      "wrong": 0,
+      "matched": true,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 0,
+      "mode": "default",
+      "groups": 12,
+      "expected_groups": 12,
+      "missing": 0,
+      "wrong": 12,
+      "matched": false,
+      "empty_zero": 12
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 0,
+      "mode": "observed",
+      "groups": 0,
+      "expected_groups": 12,
+      "missing": 12,
+      "wrong": 0,
+      "matched": false,
+      "empty_zero": 0
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 0,
+      "mode": "full",
+      "groups": 12,
+      "expected_groups": 12,
+      "missing": 0,
+      "wrong": 12,
+      "matched": false,
+      "empty_zero": 12
+    },
+    {
+      "domains": [
+        3,
+        4
+      ],
+      "rows": 0,
+      "mode": "explicit_roster",
+      "groups": 12,
+      "expected_groups": 12,
+      "missing": 0,
+      "wrong": 0,
+      "matched": true,
+      "empty_zero": 0
+    }
+  ]
+}
