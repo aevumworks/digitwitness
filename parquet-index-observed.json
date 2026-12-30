@@ -1,0 +1,509 @@
+{
+  "all_value_columns_match": true,
+  "cases": [
+    {
+      "case": "range",
+      "index_kind_matches": true,
+      "matches": true,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            10
+          ],
+          [
+            12
+          ],
+          [
+            14
+          ]
+        ],
+        "names": [
+          "row"
+        ]
+      },
+      "preserve_index": null,
+      "store_schema": true
+    },
+    {
+      "case": "range",
+      "index_kind_matches": true,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": null,
+      "store_schema": false
+    },
+    {
+      "case": "range",
+      "index_kind_matches": false,
+      "matches": true,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "Index",
+        "keys": [
+          [
+            10
+          ],
+          [
+            12
+          ],
+          [
+            14
+          ]
+        ],
+        "names": [
+          "row"
+        ]
+      },
+      "preserve_index": true,
+      "store_schema": true
+    },
+    {
+      "case": "range",
+      "index_kind_matches": true,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value",
+          "row"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": true,
+      "store_schema": false
+    },
+    {
+      "case": "range",
+      "index_kind_matches": true,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": false,
+      "store_schema": true
+    },
+    {
+      "case": "range",
+      "index_kind_matches": true,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": false,
+      "store_schema": false
+    },
+    {
+      "case": "literal",
+      "index_kind_matches": true,
+      "matches": true,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "Index",
+        "keys": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ]
+        ],
+        "names": [
+          "row"
+        ]
+      },
+      "preserve_index": null,
+      "store_schema": true
+    },
+    {
+      "case": "literal",
+      "index_kind_matches": false,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value",
+          "row"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": null,
+      "store_schema": false
+    },
+    {
+      "case": "literal",
+      "index_kind_matches": true,
+      "matches": true,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "Index",
+        "keys": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ]
+        ],
+        "names": [
+          "row"
+        ]
+      },
+      "preserve_index": true,
+      "store_schema": true
+    },
+    {
+      "case": "literal",
+      "index_kind_matches": false,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value",
+          "row"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": true,
+      "store_schema": false
+    },
+    {
+      "case": "literal",
+      "index_kind_matches": false,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": false,
+      "store_schema": true
+    },
+    {
+      "case": "literal",
+      "index_kind_matches": false,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": false,
+      "store_schema": false
+    },
+    {
+      "case": "multi",
+      "index_kind_matches": true,
+      "matches": true,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "MultiIndex",
+        "keys": [
+          [
+            "N",
+            1
+          ],
+          [
+            "N",
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "names": [
+          "region",
+          "seq"
+        ]
+      },
+      "preserve_index": null,
+      "store_schema": true
+    },
+    {
+      "case": "multi",
+      "index_kind_matches": false,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value",
+          "region",
+          "seq"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": null,
+      "store_schema": false
+    },
+    {
+      "case": "multi",
+      "index_kind_matches": true,
+      "matches": true,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "MultiIndex",
+        "keys": [
+          [
+            "N",
+            1
+          ],
+          [
+            "N",
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "names": [
+          "region",
+          "seq"
+        ]
+      },
+      "preserve_index": true,
+      "store_schema": true
+    },
+    {
+      "case": "multi",
+      "index_kind_matches": false,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value",
+          "region",
+          "seq"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": true,
+      "store_schema": false
+    },
+    {
+      "case": "multi",
+      "index_kind_matches": false,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": false,
+      "store_schema": true
+    },
+    {
+      "case": "multi",
+      "index_kind_matches": false,
+      "matches": false,
+      "observed": {
+        "columns": [
+          "value"
+        ],
+        "index_kind": "RangeIndex",
+        "keys": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "names": [
+          null
+        ]
+      },
+      "preserve_index": false,
+      "store_schema": false
+    }
+  ],
+  "logical_index_matches": 6,
+  "pandas": "2.2.3",
+  "pyarrow": "25.0.1"
+}
