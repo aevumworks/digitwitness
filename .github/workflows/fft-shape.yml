@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths:
       - 'fft_shape*.py'
+      - 'spectrum_grid*.py'
+      - 'test_spectrum_grid_review.py'
+      - 'capture_spectrum_grid_review.py'
+      - 'examples/spectrum-grid-*'
+      - 'SPECTRUM-GRID-RECEIPT.md'
       - 'test_fft_shape_receipt.py'
       - 'test_fft_shape_review.py'
       - 'capture_fft_shape_review.py'
@@ -31,7 +36,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_fft_shape_receipt test_fft_shape_review
+      - run: python -S -B -m unittest test_fft_shape_receipt test_fft_shape_review test_spectrum_grid_review
       - run: |
           python -m pip install "numpy==${{ matrix.numpy }}"
           python -B fft_shape_replay.py > /tmp/observed.json
@@ -40,3 +45,7 @@ jobs:
             python -B capture_fft_shape_review.py examples/fft-destination-plan.json "$route" > /tmp/fft-capture.json
             cmp /tmp/fft-capture.json "examples/fft-destination-${{ matrix.report }}-$route.json"
           done
+          python -B spectrum_grid_replay.py
+          python -B spectrum_grid_native_receipt.py
+          python -B capture_spectrum_grid_review.py /tmp/fft-grid-fixtures
+          for f in /tmp/fft-grid-fixtures/*; do cmp "$f" "examples/${f##*/}"; done

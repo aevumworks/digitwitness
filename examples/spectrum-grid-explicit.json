@@ -1,0 +1,14 @@
+{
+  "inverse_length": 5,
+  "metadata": {
+    "axis": 0,
+    "encoding": "complex128-le",
+    "input_length": 5,
+    "normalization": "backward",
+    "payload_sha256": "de138eb5c75ccc98c0a6d82de6694ed1f0a727ca1da1c9798c841d2d7eaca111",
+    "sample_rate_hz": 8000,
+    "transform_length": 5
+  },
+  "plan_sha256": "49adf528ed4e7eeb14415c68f925b16fef914efe1c7b94c58128e7e958e61eb9",
+  "schema": "spectrum-grid-capture-v1"
+}

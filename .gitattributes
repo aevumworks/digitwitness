@@ -19,3 +19,6 @@ examples/arrow-snapshot-captured.json -text
 /examples/arrow-temporal-*.json -text
 
 /examples/fft-destination-*.json -text
+
+/examples/spectrum-grid-*.json -text
+/examples/spectrum-grid-*.bin -text
