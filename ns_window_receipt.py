@@ -12,23 +12,50 @@ def ns(s):
     return n
 
 
-def expected_rows(plan):
+def _expected_range(plan):
     if not isinstance(plan,dict) or set(plan)!={'index_ns','boundary_ns','direction','closed'}:raise ValueError('explicit final window plan required')
     index=plan['index_ns'];direction=plan['direction'];closed=plan['closed']
     if not isinstance(index,list) or not 1<=len(index)<=100000 or type(direction) is not int or direction not in (-1,1) or closed not in ('left','right','both','neither'):raise ValueError('unsupported window plan')
-    ticks=[ns(x) for x in index];far=ns(plan['boundary_ns']);near=ticks[-1]
-    if any((b-a)*direction<=0 for a,b in zip(ticks,ticks[1:])) or (near-far)*direction<=0:raise ValueError('strict monotone index and positive window required')
+    far=ns(plan['boundary_ns'])
     far_closed=closed in ('left','both');near_closed=closed in ('right','both')
-    # Compare endpoints directly. Do not shift a nanosecond or subtract in int64.
-    if direction==1:
-        return [i for i,x in enumerate(ticks) if (x>far or far_closed and x==far) and (x<near or near_closed and x==near)]
-    return [i for i,x in enumerate(ticks) if (x<far or far_closed and x==far) and (x>near or near_closed and x==near)]
+    first=None;previous=None
+    # Validate all timestamps but retain only the monotone boundary ordinal.
+    # Compare endpoints directly, without shifting an int64 nanosecond.
+    for i,value in enumerate(index):
+        x=ns(value)
+        if previous is not None and (x-previous)*direction<=0:
+            raise ValueError('strict monotone index and positive window required')
+        if first is None and ((x-far)*direction>0 or far_closed and x==far):
+            first=i
+        previous=x
+    if (previous-far)*direction<=0:raise ValueError('strict monotone index and positive window required')
+    stop=len(index) if near_closed else len(index)-1
+    return range(first,stop)
+
+
+def expected_rows(plan):
+    return list(_expected_range(plan))
 
 
 def review(plan,observed):
-    expected=expected_rows(plan)
-    if not isinstance(observed,list) or len(observed)>len(plan['index_ns']) or any(type(x) is not int or not 0<=x<len(plan['index_ns']) for x in observed) or observed!=sorted(set(observed)):raise ValueError('ordered unique observed row ordinals required')
-    return {'matches':expected==observed,'expected':expected,'observed':observed,'missing':sorted(set(expected)-set(observed)),'unexpected':sorted(set(observed)-set(expected)),
+    from itertools import pairwise
+    expected_range=_expected_range(plan)
+    if not isinstance(observed,list) or len(observed)>len(plan['index_ns']) or any(type(x) is not int or not 0<=x<len(plan['index_ns']) for x in observed) or any(a>=b for a,b in pairwise(observed)):raise ValueError('ordered unique observed row ordinals required')
+    expected=list(expected_range)
+    if expected==observed:
+        missing=[];unexpected=[]
+    else:
+        # Expected ordinals form one contiguous range. Walk the observed
+        # sorted roster once to enumerate gaps and out-of-range positions.
+        missing=[];unexpected=[];position=expected_range.start
+        for x in observed:
+            if x not in expected_range:
+                unexpected.append(x)
+            else:
+                missing.extend(range(position,x))
+                position=x+1
+        missing.extend(range(position,expected_range.stop))
+    return {'matches':expected==observed,'expected':expected,'observed':observed,'missing':missing,'unexpected':unexpected,
             'scope':'final_window_membership_at_explicit_ordinary_ns_boundary'}
 
 
