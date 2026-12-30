@@ -30,6 +30,11 @@ jobs:
           python -S -B -c "import sys,sqlite3; print(sys.version); print(sqlite3.sqlite_version)"
       - name: Require the full Python suite without site packages
         run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.')); assert r.wasSuccessful() and r.testsRun>=11 and not r.skipped"
+      - name: Require native nested JSON numeric enum control
+        run: |
+          python -O -S -B -m unittest test_json_enum_receipt -v
+          python -S -B json_enum_replay.py > actual-json-enum.json
+          python -c "import json; a=json.load(open('actual-json-enum.json',encoding='utf-8-sig')); b=json.load(open('observed-json-enum.json')); assert a['cases']==b['cases'] and not a['api_called']"
       - name: Require all nonoptional Node tests to execute
         run: node verify-offline.mjs
       - name: Require cross-runtime literal offset admission

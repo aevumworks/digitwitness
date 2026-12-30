@@ -38,6 +38,7 @@ For example, the actual NPY trial compares 10,000 synthetic integer IDs against 
 
 ## More research and tools
 
+- **JSON number handoff:** [exact nested scalar-array receipt](JSON-ENUM-RECEIPT.md), including tool-schema enum declarations.
 - **Time and ordering:** [calendar steps](CALENDAR-STEP-RECEIPT.md), [business windows](BUSINESS-WINDOW-RECEIPT.md), [nanosecond windows](NS-WINDOW-RECEIPT.md), [offset admission](OFFSET-ADMISSION-RECEIPT.md), [local event instants](REFERENCE.md#equal-local-datetimes-can-identify-different-event-instants).
 - **Tabular data:** [grouped boolean transitions](GROUPED-BOOLEAN-DIFF.md), [grouped mean](GROUPED-MEAN-RECEIPT.md), [exact interval membership](examples/DUCKDB-INTERVAL-MEMBERSHIP-RECEIPT.md), [semi-joins](examples/DUCKDB-SEMI-JOIN-RECEIPT.md), [nullable CSV](REFERENCE.md#nullable-csv-delivery-quoted-empty-is-not-null).
 - **Arrow and Parquet:** [nested integer conversion](NESTED-INTEGER-RECEIPT.md), [temporal validity](ARROW-TEMPORAL-VALIDITY.md), [Parquet sidecars](PARQUET-SIDECAR-RECEIPT.md), [logical index](PARQUET-INDEX-RECEIPT.md), [categorical domain/order](REFERENCE.md#parquet-category-order-is-not-decoded-row-identity).

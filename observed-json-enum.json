@@ -1,0 +1,56 @@
+{
+  "api_called": false,
+  "cases": {
+    "ordinary": {
+      "approved_sha256": "5512a0c0bafa8347cc5e8cd23019fef4aaf0342b7627289a4fad6dae07a79e7a",
+      "arrays": [
+        {
+          "changed_indices": [
+            2,
+            3,
+            4
+          ],
+          "expected_count": 9,
+          "observed_count": 9,
+          "pointer": "/parameters/properties/id/enum",
+          "status": "different"
+        },
+        {
+          "changed_indices": [
+            0,
+            1,
+            2
+          ],
+          "expected_count": 7,
+          "observed_count": 7,
+          "pointer": "/parameters/properties/a~1b~0c/enum",
+          "status": "different"
+        }
+      ],
+      "matched": false,
+      "scope": "selected_ordered_json_scalar_arrays"
+    },
+    "source_numbers": {
+      "approved_sha256": "5512a0c0bafa8347cc5e8cd23019fef4aaf0342b7627289a4fad6dae07a79e7a",
+      "arrays": [
+        {
+          "changed_indices": [],
+          "expected_count": 9,
+          "observed_count": 9,
+          "pointer": "/parameters/properties/id/enum",
+          "status": "match"
+        },
+        {
+          "changed_indices": [],
+          "expected_count": 7,
+          "observed_count": 7,
+          "pointer": "/parameters/properties/a~1b~0c/enum",
+          "status": "match"
+        }
+      ],
+      "matched": true,
+      "scope": "selected_ordered_json_scalar_arrays"
+    }
+  },
+  "node": "v24.24.0"
+}
