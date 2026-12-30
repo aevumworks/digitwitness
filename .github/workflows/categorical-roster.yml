@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
       - run: python -S -B -m unittest test_categorical_roster_receipt
       - run: python -m pip install numpy==2.3.5 pandas==${{ matrix.version }}
-      - run: python -B -m unittest test_categorical_roster_receipt
+      - run: python -B -m unittest test_categorical_roster_receipt categorical_roster_native_checks
       - run: |
           python -B categorical_roster_replay.py > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('categorical-roster-${{ matrix.report }}-observed.json'))"

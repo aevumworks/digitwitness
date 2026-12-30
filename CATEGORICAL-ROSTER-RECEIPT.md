@@ -64,7 +64,7 @@ change. Use the native producer experiment to reproduce the distinction:
 ```sh
 python -m pip install numpy==2.3.5 pandas==2.2.3
 python -B categorical_roster_replay.py
-python -B -m unittest test_categorical_roster_receipt
+python -B -m unittest test_categorical_roster_receipt categorical_roster_native_checks
 ```
 
 Repeat with pandas 3.1.2 in a separate environment. Native CI uses both
