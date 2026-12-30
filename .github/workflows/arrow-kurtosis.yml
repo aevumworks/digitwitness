@@ -1,0 +1,25 @@
+name: Native Arrow chunked kurtosis receipt
+on:
+  push:
+    paths: ['.github/workflows/arrow-kurtosis.yml','kurtosis_receipt.py','test_kurtosis_receipt.py','examples/arrow_chunked_kurtosis_replay.py','ARROW-KURTOSIS-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/arrow-kurtosis.yml','kurtosis_receipt.py','test_kurtosis_receipt.py','examples/arrow_chunked_kurtosis_replay.py','ARROW-KURTOSIS-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        pyarrow: ['25.0.1','27.0.0']
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_kurtosis_receipt
+      - run: python -m pip install pyarrow==${{ matrix.pyarrow }} numpy==2.3.5
+      - run: python -B -m examples.arrow_chunked_kurtosis_replay

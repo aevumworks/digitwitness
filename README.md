@@ -1891,6 +1891,10 @@ triggers, foreign keys, concurrent changes, or future behavior outside
 the tested fixture, and does not edit or repair the database. Exit 0
 matches, 1 differs, 2 unavailable.
 
+### Chunked scientific aggregations can change the statistic
+
+[Exact population excess kurtosis receipt](ARROW-KURTOSIS-RECEIPT.md): independent streamed integer moments and actual Arrow chunk-boundary replay.
+
 ### Parquet pruning bounds can disagree with the actual rows
 
 See also the [Parquet metadata sidecar receipt](PARQUET-SIDECAR-RECEIPT.md) for approved source order, original schema and row-group metadata delivery.
