@@ -1,0 +1,21 @@
+{
+  "cases": 168,
+  "correct_buffer_mismatch": 0,
+  "correct_out_mismatch": 0,
+  "correct_out_preflight_mismatch": 0,
+  "correct_rejected": 0,
+  "correct_return_value_mismatch": 0,
+  "correct_returned_candidate": 168,
+  "explicit_copy_mismatch": 0,
+  "explicit_copy_wrong_accepted": 0,
+  "explicit_copy_wrong_mutation": 0,
+  "numpy": "2.6.0",
+  "shape_oracle_mismatch": 0,
+  "transforms": 14,
+  "wrong_out_accepted": 168,
+  "wrong_out_mutated": 168,
+  "wrong_out_preflight_mismatch": 0,
+  "wrong_out_returned_candidate": 168,
+  "wrong_out_returned_other": 0,
+  "wrong_rejected_after_mutation": 0
+}

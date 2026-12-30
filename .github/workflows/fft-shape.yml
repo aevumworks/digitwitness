@@ -1,0 +1,35 @@
+name: Native FFT output shape and destination
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fft_shape*.py'
+      - 'test_fft_shape_receipt.py'
+      - 'fft-shape-*-observed.json'
+      - '.github/workflows/fft-shape.yml'
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        include:
+          - numpy: '2.3.5'
+            report: '235'
+          - numpy: '2.6.0'
+            report: '260'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_fft_shape_receipt
+      - run: |
+          python -m pip install "numpy==${{ matrix.numpy }}"
+          python -B fft_shape_replay.py > /tmp/observed.json
+          cmp /tmp/observed.json "fft-shape-${{ matrix.report }}-observed.json"
