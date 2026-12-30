@@ -69,3 +69,32 @@ The actual Cython and explicit sum/count results both passed all 768
 receipt comparisons. All 768 removed-group and 768 changed-mean-state
 controls were rejected. These are synthetic local tests; no upstream
 claim of support is made.
+
+## Exact counts and totals do not guarantee the reported mean
+
+An additional cross-version study uses 96 groups of 2–4 signed int64
+values near powers of two (52, 53, 54 and 60). Every group sum fits
+int64. Each version produces three actual mean routes, checked
+against the same independent rational receipt.
+
+| Version | Native mean | Exact integer sum divided by count | Rational reference |
+|---|---:|---:|---:|
+| pandas 2.2.3 / NumPy 2.3.5 | 96/96 | 96/96 | 96/96 |
+| pandas 3.1.2 / NumPy 2.5.5 | 90/96 | 96/96 | 96/96 |
+
+For example, the four consecutive integers starting at 9007199254740992
+have exact rational mean 9007199254740993.5, rounded to binary64
+`0x1.0000000000001p+53`. The pandas 3.1.2 native mean reports
+`0x1.0000000000000p+53` instead. All six differing receipts report the
+mean field alone; contributor count and integer totals were correct.
+The explicit sum/count control is not recommended when a sum can
+overflow int64; in that case use exact integer accumulation.
+
+```sh
+python -B -m examples.pandas_group_mean_precision
+```
+
+Both pinned runtime pairs run independently in CI. Output contains
+the synthetic failing groups and exact binary64 representations,
+not real customer data. This documents tested cases, not a general
+accuracy guarantee or an upstream root-cause diagnosis.

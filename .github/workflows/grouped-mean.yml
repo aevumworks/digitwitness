@@ -1,9 +1,9 @@
 name: Native grouped mean receipt
 on:
   push:
-    paths: ['.github/workflows/grouped-mean.yml','grouped_integer_receipt.py','test_grouped_integer_receipt.py','examples/pandas_group_mean_replay.py','GROUPED-MEAN-RECEIPT.md']
+    paths: ['.github/workflows/grouped-mean.yml','grouped_integer_receipt.py','test_grouped_integer_receipt.py','examples/pandas_group_mean_replay.py','examples/pandas_group_mean_precision.py','GROUPED-MEAN-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/grouped-mean.yml','grouped_integer_receipt.py','test_grouped_integer_receipt.py','examples/pandas_group_mean_replay.py','GROUPED-MEAN-RECEIPT.md']
+    paths: ['.github/workflows/grouped-mean.yml','grouped_integer_receipt.py','test_grouped_integer_receipt.py','examples/pandas_group_mean_replay.py','examples/pandas_group_mean_precision.py','GROUPED-MEAN-RECEIPT.md']
 permissions:
   contents: read
 jobs:
@@ -20,3 +20,20 @@ jobs:
       - run: python -S -B -m unittest test_grouped_integer_receipt
       - run: python -m pip install pandas==3.1.2 numpy==2.5.5 numba==0.68.1 llvmlite==0.50.0 python-dateutil==4.0.0 tzdata==2026.6
       - run: python -B -m examples.pandas_group_mean_replay
+  precision:
+    strategy:
+      matrix:
+        include:
+          - {pandas: '2.2.3', numpy: '2.3.5'}
+          - {pandas: '3.1.2', numpy: '2.5.5'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==${{ matrix.pandas }} numpy==${{ matrix.numpy }} python-dateutil==4.0.0 pytz==2026.6 tzdata==2026.6
+      - run: python -B -m examples.pandas_group_mean_precision
