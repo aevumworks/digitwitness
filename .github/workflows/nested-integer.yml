@@ -1,0 +1,24 @@
+name: Native nullable nested integer roundtrip
+on:
+  push:
+    paths: ['.github/workflows/nested-integer.yml','nested_integer_receipt.py','test_nested_integer_receipt.py','arrow_nested_integer_replay.py','arrow-nested-integer-observed.json','NESTED-INTEGER-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/nested-integer.yml','nested_integer_receipt.py','test_nested_integer_receipt.py','arrow_nested_integer_replay.py','arrow-nested-integer-observed.json','NESTED-INTEGER-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -OB -m unittest test_nested_integer_receipt
+      - run: python -m pip install pyarrow==25.0.1 pandas==2.2.3 numpy==2.3.5
+      - run: |
+          python -B arrow_nested_integer_replay.py > actual.json
+          cmp actual.json arrow-nested-integer-observed.json

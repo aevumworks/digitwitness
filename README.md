@@ -2030,3 +2030,9 @@ The acceptance report contains counts and matches, not the row values.
 The optional native capture is limited to trusted small single-chunk
 Parquet columns; it emits values locally, does not mutate the file,
 and is not a general Parquet or category-reconstruction tool.
+
+### Nullable nested integer conversion
+
+[Native Arrow/pandas list replay](NESTED-INTEGER-RECEIPT.md): eight
+explicitly restored schemas still contain changed integers; 24/24
+Arrow-backed round trips preserve the tested declaration and rows.
