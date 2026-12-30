@@ -22,3 +22,6 @@ examples/arrow-snapshot-captured.json -text
 
 /examples/spectrum-grid-*.json -text
 /examples/spectrum-grid-*.bin -text
+
+# Pinned native nanosecond window observations.
+/ns-window-*-observed.json -text
