@@ -11,6 +11,16 @@ Pandas documents that the default `observed` parameter for categorical
 changed to true in version 3.0. Our native comparison additionally examines
 integer sums with `min_count=1` and exact category rosters.
 
+## Try without setup
+
+From the extracted development source, run:
+
+```sh
+python -S -B try_categorical_roster.py
+```
+
+Five actual local CLI calls check a complete report, missing unobserved groups, fabricated zero sums, an all-null group, and a mismatched approved-plan digest. Every input is fictional; no pandas or network is needed.
+
 ## Verify your explicit report
 
 Use Python 3.10+ with no package installation, an independently approved

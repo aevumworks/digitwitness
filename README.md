@@ -28,6 +28,8 @@ In particular, **wrong_members_aggregate_passes** returns 0 while
 trial workspace are modified. Use [the real-data receipt](#verify-the-members-not-just-the-sums)
 with your independently observed membership CSV when ready.
 
+**Complete category report:** `python -S -B try_categorical_roster.py` distinguishes missing groups from measured zero totals without pandas. [Guide](CATEGORICAL-ROSTER-RECEIPT.md).
+
 For group-wise state changes, [verify boolean/null transitions](GROUPED-BOOLEAN-DIFF.md) from independently approved source order, without pandas.
 
 **Timestamp QA:** [Try the captured invalid-offset normalization](OFFSET-ADMISSION-RECEIPT.md#try-the-captured-normalization-without-installing-the-sdk) using Python only.

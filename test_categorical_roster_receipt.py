@@ -25,4 +25,9 @@ class Roster(unittest.TestCase):
    self.assertEqual(subprocess.run(args,capture_output=True).returncode,1)
    self.assertEqual(subprocess.run(args[:-1]+['0'*64],capture_output=True).returncode,2)
 
+class Demo(unittest.TestCase):
+ def test_demo_no_dependencies(self):
+  from try_categorical_roster import trial
+  r=trial();self.assertTrue(r['demo_ok']);self.assertEqual([x['exit'] for x in r['cases']],[0,1,1,1,2]);self.assertEqual(r['cases'][2]['empty_zero_groups'],4);self.assertTrue(r['inputs_unchanged'])
+
 if __name__=='__main__':unittest.main()

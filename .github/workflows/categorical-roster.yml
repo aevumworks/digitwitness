@@ -1,9 +1,9 @@
 name: Native categorical roster report
 on:
   push:
-    paths: ['.github/workflows/categorical-roster.yml','categorical_roster*.py','test_categorical_roster_receipt.py','categorical-roster-*-observed.json','CATEGORICAL-ROSTER-RECEIPT.md']
+    paths: ['.github/workflows/categorical-roster.yml','categorical_roster*.py','try_categorical_roster.py','test_categorical_roster_receipt.py','categorical-roster-*-observed.json','CATEGORICAL-ROSTER-RECEIPT.md']
   pull_request:
-    paths: ['.github/workflows/categorical-roster.yml','categorical_roster*.py','test_categorical_roster_receipt.py','categorical-roster-*-observed.json','CATEGORICAL-ROSTER-RECEIPT.md']
+    paths: ['.github/workflows/categorical-roster.yml','categorical_roster*.py','try_categorical_roster.py','test_categorical_roster_receipt.py','categorical-roster-*-observed.json','CATEGORICAL-ROSTER-RECEIPT.md']
 permissions:
   contents: read
 jobs:
