@@ -49,3 +49,29 @@ class Table(unittest.TestCase):
                 with self.assertRaises(ValueError):export(source,hashlib.sha256(source).hexdigest(),["g"],"v",p)
                 self.assertFalse(p.exists())
         with self.assertRaises(ValueError):policy(["row_count"],"v")
+
+    def test_bounded_integer_cache_and_inplace_summary_match_oracle(self):
+        from grouped_integer_table import source_table
+        import random
+        rng=random.Random(43)
+        keys=["zone","period"]
+        for n in (0,1,257,1000,20000):
+            rows=[]
+            wanted={}
+            for i in range(n):
+                key=(rng.choice(["é","e\u0301","A,B","","含\r\n行"]),str(i%257))
+                v=rng.choice([None,0,1,-10**39+1,10**39-1,i])
+                rows.append([*key,NULL if v is None else str(v)])
+                g=wanted.setdefault(key,[])
+                g.append(v)
+            a=encode([keys+["v"],*rows])
+            expected={k:(len(v),sum(x is not None for x in v),
+                           sum(x for x in v if x is not None) if any(x is not None for x in v) else None)
+                      for k,v in wanted.items()}
+            actual,count=source_table(a,keys,"v")
+            self.assertEqual(count,n)
+            self.assertEqual(actual,expected)
+            self.assertEqual(list(actual),list(expected))
+            for bad in ("01","-0","1.5","9"*41):
+                with self.assertRaises(ValueError):
+                    source_table(a+encode([["late","x",bad]]),keys,"v")
