@@ -32,6 +32,10 @@ jobs:
         run: python -S -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.')); assert r.wasSuccessful() and r.testsRun>=11 and not r.skipped"
       - name: Require all nonoptional Node tests to execute
         run: node verify-offline.mjs
+      - name: Require cross-runtime literal offset admission
+        run: |
+          python -S -B offset_admission_cross_runtime.py > actual-offset-cross-runtime.json
+          python -c "import json; a=json.load(open('actual-offset-cross-runtime.json',encoding='utf-8-sig')); b=json.load(open('offset-admission-cross-runtime-observed.json')); assert {k:v for k,v in a.items() if k!='native_date_counts'}=={k:v for k,v in b.items() if k!='native_date_counts'}; assert sum(a['native_date_counts'].values())==a['cases']"
       - name: Record native SQLite and require both actual tests
         run: python -S -B -c "import sqlite3,unittest; print(sqlite3.sqlite_version); s=unittest.defaultTestLoader.loadTestsFromName('test_sqlite_float_class_receipt'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
       - name: Reproduce optional native PyYAML key-identity receipt

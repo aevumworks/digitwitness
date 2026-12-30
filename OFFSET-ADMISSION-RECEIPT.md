@@ -73,3 +73,32 @@ raw-source identity nor a correct UTC instant combined with a wrong
 original offset. Report only counts/digests; no input files are modified.
 This checks supplied evidence, not a cryptographic signature of the
 upstream service.
+
+## Node adapter with exact fractional seconds
+
+The same known-offset profile is available in a standard-library Node
+adapter. It validates the original date components by an integral-second
+UTC calendar round trip, keeps the fractional part as decimal digits,
+and returns the exact source hash, offset minutes and UTC string.
+
+```sh
+node offset_admission_adapter.mjs '2026-01-01T00:00:00.123456+05:30'
+python -S -B offset_admission_cross_runtime.py
+```
+
+Import `admit(literal)` for a receiver's event pipeline. Preserve the
+original literal independently; use the existing pinned Python batch
+verifier to compare the observed receipt roster. The adapter does not
+parse an approval JSON file or assert authenticated provenance.
+
+On Node 24.24.0, 929 synthetic cross-language inputs exercise calendar
+boundaries (including years 0001, 0099, 0100 and 9999), leap years,
+fractions, offsets and excluded literals. The strict Python and Node
+adapters agreed on 396 accepted and 533 refused inputs; all 396
+accepted independent batch receipts matched. Native `Date.parse`
+conversion returned only 132 exact values, 264 valid values lost
+microsecond precision, 398 out-of-profile sources were normalized, and
+135 were rejected. These are observations of the tested profile and
+runtime, not a claim that JavaScript violates its own timestamp standard.
+The native Date counts are diagnostic; CI requires exact adapter parity
+and the independent batch receipt.
