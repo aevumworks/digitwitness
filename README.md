@@ -1382,6 +1382,8 @@ result. [Recorded outcomes](observed-event-delivery-trial.json).
 
 ## Grouped integer summaries can preserve row count but lose the total
 
+Optional [group mean and denominator receipt](GROUPED-MEAN-RECEIPT.md) verifies the rounded binary64 mean and the missing result for zero contributors.
+
 [pandas grouping](https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.DataFrame.groupby.html)
 and [grouped sum](https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.core.groupby.DataFrameGroupBy.sum.html)
 offer independent null-key and minimum-count policies. Exact integer
