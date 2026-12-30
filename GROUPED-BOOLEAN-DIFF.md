@@ -50,3 +50,23 @@ checks 24 captured results: 12 explicit XOR controls match, 4 native
 numeric results differ, and 8 native calls fail before delivering values.
 All 24 stale pins are refused. This is a source-order group comparison,
 not a timezone or chronological sorting policy.
+
+### Compare without staging the expected result dictionary
+
+The reference API still returns a complete dictionary in group-first
+source order. The receipt now consumes the same expected items once,
+checks identity membership and exact typed values directly, and retains
+only differing IDs. Source uniqueness and every row's type are validated
+before yielding expected items; an extra or missing captured ID remains
+unavailable evidence. Mixed positive, zero and negative lags retain the
+same result order and semantics.
+
+Compared to `f633ce3`, a 100,000-row synthetic roster with 100
+interleaved groups, null every seventeenth row, otherwise Boolean
+`bool(i % 3)`, lag one, and one numeric mismatch at the last row
+produced identical full receipts. Local Python 3.12 extra traced peak
+with inputs preallocated fell from 16,339,140 to 11,281,064 bytes
+(31% less). Three-run medians were 0.372 s and 0.320 s.
+These are receipt-comparison measurements, not pandas execution time
+or total process memory. The independent 28 source/lag configurations
+check exact order, nulls, type identity, duplicates and wrong rosters.

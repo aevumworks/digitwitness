@@ -25,3 +25,32 @@ class TestBooleanDiff(unittest.TestCase):
             with self.assertRaises(ValueError):verify_bytes(plan,capture(v),pin)
         with self.assertRaises(ValueError):verify_bytes(plan,capture(None),pin)
         with self.assertRaises(ValueError):verify_bytes(plan,capture({"a":None,"b":True}),"0"*64)
+
+
+    def test_streamed_review_order_roster_and_every_lag(self):
+        import random
+        rng=random.Random(41)
+        for n in (1,2,17,100):
+            rows=[{"id":str(i),"group":rng.choice("abc"),"value":rng.choice((None,True,False))}
+                  for i in range(n)]
+            for lag in (-101,-3,-1,0,1,3,101):
+                expected={}
+                for group in dict.fromkeys(r["group"] for r in rows):
+                    subset=[r for r in rows if r["group"]==group]
+                    for i,r in enumerate(subset):
+                        j=i-lag
+                        a=r["value"]
+                        b=subset[j]["value"] if 0<=j<len(subset) else None
+                        expected[r["id"]]=None if a is None or b is None else a!=b
+                self.assertEqual(list(reference(rows,lag).items()),list(expected.items()))
+                observed=dict(reversed(list(expected.items())))
+                self.assertTrue(review(rows,lag,observed)["matched"])
+                for ident in list(expected)[::2]:
+                    observed[ident]=0 if expected[ident] is not None else False
+                different=[k for k,v in expected.items()
+                           if type(observed[k]) is not type(v) or observed[k]!=v]
+                self.assertEqual(review(rows,lag,observed)["different_ids"],different)
+                bad=dict(observed);bad.pop(rows[-1]["id"]);bad["extra"]=None
+                with self.assertRaises(ValueError):review(rows,lag,bad)
+                with self.assertRaises(ValueError):review(rows,lag,observed|{"extra":None})
+                with self.assertRaises(ValueError):review(rows+[rows[-1]],lag,observed)
