@@ -1,0 +1,29 @@
+name: Native nanosecond window endpoint membership
+on:
+  push:
+    paths: ['.github/workflows/ns-window-native.yml','ns_window*.py','test_ns_window_receipt.py','ns-window-*-observed.json','NS-WINDOW-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/ns-window-native.yml','ns_window*.py','test_ns_window_receipt.py','ns-window-*-observed.json','NS-WINDOW-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {version: '2.2.3', report: '223'}
+          - {version: '3.1.2', report: '312'}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_ns_window_receipt
+      - run: python -m pip install numpy==2.3.5 pandas==${{ matrix.version }}
+      - run: |
+          python -B ns_window_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('ns-window-${{ matrix.report }}-observed.json'))"
