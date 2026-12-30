@@ -27,3 +27,53 @@ class BusinessWindowTest(unittest.TestCase):
                                 (d,367,"both"),(d,1,None),(d,1,[])]:
             with self.subTest(values=values,n=n,closed=closed),self.assertRaises(ValueError):
                 window_bounds(values,n,closed)
+
+    def test_weekday_offset_matches_day_by_day_oracle(self):
+        from datetime import date,timedelta
+        from business_window_receipt import shift
+
+        # All start weekdays and every offset in the supported range, in
+        # both directions, including leap day and the year boundary.
+        for base in (date(2020,2,24),date(2023,12,25)):
+            for i in range(7):
+                start=base+timedelta(days=i)
+                self.assertEqual(shift(start,0),start)
+                for sign in (-1,1):
+                    current=start
+                    for n in range(1,367):
+                        current+=timedelta(days=sign)
+                        while current.weekday()>=5:
+                            current+=timedelta(days=sign)
+                        self.assertEqual(shift(start,sign*n),current)
+
+    def test_date_range_boundaries_preserve_overflow(self):
+        from datetime import date
+        from business_window_receipt import shift
+
+        self.assertEqual(shift(date.min,0),date.min)
+        self.assertEqual(shift(date.max,0),date.max)
+        for bound,sign in ((date.min,-1),(date.max,1)):
+            for n in (1,5,366):
+                with self.assertRaises(OverflowError):
+                    shift(bound,sign*n)
+
+    def test_long_sparse_window_membership(self):
+        from datetime import date,timedelta
+
+        dates=[date(2020,1,1)+timedelta(days=i) for i in range(0,1500,3)]
+        for sequence,sign in ((dates,1),(dates[::-1],-1)):
+            for days in (1,5,366):
+                for closed in ("left","right","both","neither"):
+                    expected=[]
+                    for i,current in enumerate(sequence):
+                        far=current
+                        for _ in range(days):
+                            far-=timedelta(days=sign)
+                            while far.weekday()>=5:
+                                far-=timedelta(days=sign)
+                        stop=i+int(closed in ("right","both"))
+                        start=next((k for k,d in enumerate(sequence[:stop])
+                            if sign*(d-far).days>0 or
+                            (d==far and closed in ("left","both"))),stop)
+                        expected.append((start,stop))
+                    self.assertEqual(window_bounds([x.isoformat() for x in sequence],days,closed),expected)

@@ -7,7 +7,6 @@ Weekends can appear as observations but do not contribute to offset stepping.
 from bisect import bisect_left,bisect_right
 from datetime import date,timedelta
 
-DAY=timedelta(days=1)
 MODES={"left","right","both","neither"}
 
 def parse_dates(values):
@@ -26,12 +25,20 @@ def parse_dates(values):
     return dates,sign,keys
 
 def shift(d,n):
-    delta=DAY if n>0 else -DAY
+    if not n:return d
+    sign=1 if n>0 else -1
     todo=abs(n)
-    while todo:
-        d+=delta
-        if d.weekday()<5:todo-=1
-    return d
+    weekday=d.weekday()
+    # A weekend start consumes its first step on the next weekday in
+    # the requested direction. From any weekday, five steps span seven
+    # calendar days. Only the remaining partial week can cross a weekend.
+    if weekday>=5:
+        d+=timedelta(days=7-weekday if sign>0 else 4-weekday)
+        todo-=1
+        weekday=d.weekday()
+    weeks,remainder=divmod(todo,5)
+    crossed=(weekday+remainder>=5 if sign>0 else weekday-remainder<0)
+    return d+timedelta(days=sign*(7*weeks+remainder+2*int(crossed)))
 
 def window_bounds(values,days,closed):
     if type(days) is not int or not 1<=days<=366 or type(closed) is not str or closed not in MODES:

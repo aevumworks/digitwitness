@@ -54,8 +54,14 @@ in this controlled experiment. Other selected cases match. Full reports:
 [2.2.3](examples/pandas-business-window-2.2.3.json),
 [3.1.2](examples/pandas-business-window-3.1.2.json).
 These are synthetic date-level cases, not market data or a claim of
-universal pandas rolling behavior. Candidate slices are computed by
-business-day stepping and binary search; no speedup is claimed.
+universal pandas rolling behavior. Candidate slices now skip whole five-business-day weeks in one exact
+integer calculation before binary search. An independent day-by-day oracle
+checks all seven start weekdays, both directions, and all 366 offsets
+across leap-day and year boundaries (10,248 checks). On 20,000 daily dates
+with a 366-business-day window and both boundaries included, the complete
+slice result matched the previous implementation. Median of three local
+CPython 3.12 computations: 1.219 s before, 0.0445 s after (~27.4x). This
+measures the receipt algorithm, not pandas execution.
 
 ## No-install named-roster review
 
