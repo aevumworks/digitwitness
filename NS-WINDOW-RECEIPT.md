@@ -29,6 +29,19 @@ boundary and `right` closes the current observation in traversal order.
 This is an explicit-boundary membership receipt, not a production rolling
 implementation or a patch for calendar arithmetic.
 
+## Review captured observations, no pandas installation
+
+```sh
+python -S -B ns_window_captured_review.py
+```
+
+This independently checks the expected membership of the 160 pinned
+native observations and compares the same case roster across versions.
+It reports eight cases changing from incorrect row membership to a bounds
+error, without treating an error as an empty result. It does not run
+pandas or claim that the captured observations are fresh. Exit 0 means the
+comparison report was produced; individual outcomes remain in the report.
+
 ## Actual native comparisons
 
 [pandas issue #73387](https://github.com/pandas-dev/pandas/issues/73387)
