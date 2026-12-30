@@ -42,6 +42,8 @@ For group-wise state changes, [verify boolean/null transitions](GROUPED-BOOLEAN-
 
 **Sparse array QA:** [Verify stored positions, explicit fill values and slice shape](SPARSE-SLICE-RECEIPT.md#review-captured-sparse-output-without-pandas) without installing pandas.
 
+**Masked trace QA:** [Check exact zero-filled integer and complex traces](MASKED-TRACE-RECEIPT.md) independently of NumPy.
+
 **Chart tick QA:** [Check numeric secondary-axis alignment](AXIS-ALIGNMENT-RECEIPT.md) from independently approved values and captured tick centers.
 
 **Signal spectrum QA:** [Verify real-spectrum length, normalization, sample rate and exact payload](SPECTRUM-GRID-RECEIPT.md), including the ambiguous odd/even inverse grid.

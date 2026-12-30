@@ -1,0 +1,96 @@
+{
+  "cases": 648,
+  "numpy": "2.5.5",
+  "summary": {
+    "bool": {
+      "cases": 72,
+      "complete_matches": 27,
+      "dtype_matched": 27,
+      "out_identity": 27,
+      "out_values_matched": 36,
+      "receipt_cases": 0,
+      "receipt_matches": 0,
+      "values_matched": 72
+    },
+    "complex128": {
+      "cases": 72,
+      "complete_matches": 9,
+      "dtype_matched": 27,
+      "out_identity": 27,
+      "out_values_matched": 18,
+      "receipt_cases": 24,
+      "receipt_matches": 3,
+      "values_matched": 18
+    },
+    "complex64": {
+      "cases": 72,
+      "complete_matches": 9,
+      "dtype_matched": 27,
+      "out_identity": 27,
+      "out_values_matched": 18,
+      "receipt_cases": 24,
+      "receipt_matches": 3,
+      "values_matched": 18
+    },
+    "float32": {
+      "cases": 72,
+      "complete_matches": 27,
+      "dtype_matched": 27,
+      "out_identity": 27,
+      "out_values_matched": 36,
+      "receipt_cases": 0,
+      "receipt_matches": 0,
+      "values_matched": 72
+    },
+    "float64": {
+      "cases": 72,
+      "complete_matches": 63,
+      "dtype_matched": 72,
+      "out_identity": 27,
+      "out_values_matched": 36,
+      "receipt_cases": 0,
+      "receipt_matches": 0,
+      "values_matched": 72
+    },
+    "int32": {
+      "cases": 72,
+      "complete_matches": 27,
+      "dtype_matched": 27,
+      "out_identity": 27,
+      "out_values_matched": 36,
+      "receipt_cases": 0,
+      "receipt_matches": 0,
+      "values_matched": 72
+    },
+    "int64": {
+      "cases": 72,
+      "complete_matches": 12,
+      "dtype_matched": 27,
+      "out_identity": 27,
+      "out_values_matched": 21,
+      "receipt_cases": 24,
+      "receipt_matches": 5,
+      "values_matched": 28
+    },
+    "int8": {
+      "cases": 72,
+      "complete_matches": 27,
+      "dtype_matched": 27,
+      "out_identity": 27,
+      "out_values_matched": 36,
+      "receipt_cases": 0,
+      "receipt_matches": 0,
+      "values_matched": 72
+    },
+    "uint64": {
+      "cases": 72,
+      "complete_matches": 12,
+      "dtype_matched": 27,
+      "out_identity": 27,
+      "out_values_matched": 21,
+      "receipt_cases": 24,
+      "receipt_matches": 5,
+      "values_matched": 28
+    }
+  }
+}

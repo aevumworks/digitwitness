@@ -1,0 +1,28 @@
+name: Native masked trace evidence
+on:
+  push:
+    paths: ['masked_trace_*.py','test_masked_trace_receipt.py','masked-trace-*-observed.json','MASKED-TRACE-RECEIPT.md','.github/workflows/masked-trace.yml']
+  pull_request:
+    paths: ['masked_trace_*.py','test_masked_trace_receipt.py','masked-trace-*-observed.json','MASKED-TRACE-RECEIPT.md','.github/workflows/masked-trace.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {version: '2.3.5', report: '235'}
+          - {version: '2.5.5', report: '255'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_masked_trace_receipt
+      - run: python -S -OB -m unittest test_masked_trace_receipt
+      - run: python -m pip install numpy==${{ matrix.version }}
+      - run: python -B masked_trace_replay.py > actual.json
+      - run: python -c "import json; assert json.load(open('actual.json')) == json.load(open('masked-trace-${{ matrix.report }}-observed.json'))"
