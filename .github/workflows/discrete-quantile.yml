@@ -1,0 +1,31 @@
+name: Native discrete quantile rank receipt
+on:
+  push:
+    paths: ['.github/workflows/discrete-quantile.yml','discrete_quantile*.py','test_discrete_quantile_receipt.py','discrete-quantile-*-observed.json','DISCRETE-QUANTILE-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/discrete-quantile.yml','discrete_quantile*.py','test_discrete_quantile_receipt.py','discrete-quantile-*-observed.json','DISCRETE-QUANTILE-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - duckdb: '1.4.4'
+            tag: '144'
+          - duckdb: '2.0.1'
+            tag: '201'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_discrete_quantile_receipt
+      - run: python -m pip install duckdb==${{ matrix.duckdb }}
+      - run: |
+          python -B discrete_quantile_replay.py > observed.json
+          python -c "import json;assert json.load(open('observed.json'))==json.load(open('discrete-quantile-${{ matrix.tag }}-observed.json'))"

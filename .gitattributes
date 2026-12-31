@@ -50,3 +50,5 @@ examples/arrow-snapshot-captured.json -text
 /polar-bar-*-observed.json -text
 
 /rebound-column-*-observed.json -text
+
+/discrete-quantile-*-observed.json -text

@@ -1,0 +1,124 @@
+{
+  "counts": {
+    "alias_direct/asc": {
+      "binder_error": 0,
+      "calls": 70,
+      "match": 70,
+      "other_error": 0,
+      "wrong": 0
+    },
+    "alias_ordered/asc": {
+      "binder_error": 70,
+      "calls": 70,
+      "match": 0,
+      "other_error": 0,
+      "wrong": 0
+    },
+    "alias_ordered/desc": {
+      "binder_error": 70,
+      "calls": 70,
+      "match": 0,
+      "other_error": 0,
+      "wrong": 0
+    },
+    "disc_direct/asc": {
+      "binder_error": 0,
+      "calls": 70,
+      "match": 70,
+      "other_error": 0,
+      "wrong": 0
+    },
+    "disc_ordered/asc": {
+      "binder_error": 0,
+      "calls": 70,
+      "match": 70,
+      "other_error": 0,
+      "wrong": 0
+    },
+    "disc_ordered/desc": {
+      "binder_error": 0,
+      "calls": 70,
+      "match": 70,
+      "other_error": 0,
+      "wrong": 0
+    },
+    "percentile_within/asc": {
+      "binder_error": 0,
+      "calls": 70,
+      "match": 70,
+      "other_error": 0,
+      "wrong": 0
+    },
+    "percentile_within/desc": {
+      "binder_error": 0,
+      "calls": 70,
+      "match": 70,
+      "other_error": 0,
+      "wrong": 0
+    }
+  },
+  "duckdb": "2.0.1",
+  "examples": [
+    {
+      "expected": null,
+      "observed": {
+        "status": "error",
+        "value": null
+      },
+      "plan": {
+        "fraction": "0",
+        "order": "asc",
+        "values": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "expected": null,
+      "observed": {
+        "status": "error",
+        "value": null
+      },
+      "plan": {
+        "fraction": "0",
+        "order": "desc",
+        "values": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "expected": null,
+      "observed": {
+        "status": "error",
+        "value": null
+      },
+      "plan": {
+        "fraction": "0.1",
+        "order": "asc",
+        "values": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "expected": null,
+      "observed": {
+        "status": "error",
+        "value": null
+      },
+      "plan": {
+        "fraction": "0.1",
+        "order": "desc",
+        "values": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "wrong_examples": []
+}
