@@ -34,3 +34,6 @@ examples/arrow-snapshot-captured.json -text
 
 # Native chart geometry captures are byte-pinned by the offline trial.
 /stacked-histogram-*-observed.json -text
+
+# Native weighted-wiggle capture bytes
+/weighted-wiggle-*-observed.json -text

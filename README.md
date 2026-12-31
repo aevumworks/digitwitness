@@ -21,6 +21,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
 | Histogram counts match but stacked bars move or invert | `python -S -B try_stacked_histogram.py` | [Stacked histogram geometry receipt](STACKED-HISTOGRAM-RECEIPT.md) |
+| Streamgraph thickness matches but baseline shifts | `python -S -B -m unittest test_weighted_wiggle_receipt` | [Weighted-wiggle band receipt](WEIGHTED-WIGGLE-RECEIPT.md) |
 | Literal replacement changes unapproved text | `python -S -B try_literal_replace.py` | [Literal replacement receipt](LITERAL-REPLACE-RECEIPT.md) |
 | Group totals match, but members differ | `python -S -B try_group_delivery.py` | [Membership receipt](REFERENCE.md#verify-the-members-not-just-the-sums) |
 | Missing categories look like zero totals | `python -S -B try_categorical_roster.py` | [Category roster](CATEGORICAL-ROSTER-RECEIPT.md) |
