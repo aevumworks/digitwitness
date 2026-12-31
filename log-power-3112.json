@@ -1,0 +1,16 @@
+{
+  "cases": 569,
+  "lower_failures": {
+    "above": 10,
+    "below": 153,
+    "exact": 10
+  },
+  "matplotlib": "3.11.2",
+  "numpy": "2.3.5",
+  "rows_sha256": "b96ad99f07250ee82f94f36a24c207d784419f5ff7734bfa3c6379a9000ea440",
+  "upper_failures": {
+    "above": 133,
+    "below": 7,
+    "exact": 13
+  }
+}
