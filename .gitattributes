@@ -64,3 +64,5 @@ examples/arrow-snapshot-captured.json -text
 /null-left-join-*-observed.json -text
 
 /csv-left-join-*-observed.json -text
+
+/streamplot-norm-*-observed.json -text
