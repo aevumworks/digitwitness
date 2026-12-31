@@ -41,3 +41,36 @@ python -S -B directed_route_receipt.py plan.json delivered.json --require-plan-s
 Exit 0 matches, 1 differs, 2 unavailable. No files are modified.
 Negative, fractional or zero-weight edges, multigraph edge identity
 and actual road/network routing are not covered.
+
+## Batch delivery and shared graph calculation
+
+A single accepted route does not prove that a batch delivered every
+requested route. With `--batch`, approve one graph and an ordered roster
+of unique query IDs, source, target; supply an array of delivered rows
+with ID, path and cost. Reordering the delivery is permitted; missing,
+extra or duplicate IDs fail rather than allowing a delivered row to
+stand in for another route.
+
+Example fictional approval:
+```json
+{"graph":[[0,2],[3,0]],"queries":[{"id":"trip-a","source":0,"target":1},{"id":"trip-b","source":1,"target":0}]}
+```
+Delivery:
+```json
+[{"id":"trip-b","path":[1,0],"cost":3},{"id":"trip-a","path":[0,1],"cost":2}]
+```
+```sh
+python -S -B directed_route_receipt.py plan.json delivered.json --require-plan-sha256 APPROVED_PLAN_SHA256 --batch
+python -S -B -m unittest test_directed_route_batch
+python -S -B benchmark_directed_route_batch.py
+```
+
+The receiver computes the graph's exact distance matrix once, then
+checks each submitted route against that same independently approved
+matrix. Batch tests check every one of the 282 captured real NetworkX
+outputs against the original per-query verdict (86 rejected, unchanged),
+as well as missing, duplicate and extra queries. The synthetic
+40-vertex/128-query benchmark compares complete ordered reports
+against the repeated per-query calculation, not just timings;
+actual speed depends on graph and batch size. No real routing data
+or service is involved.
