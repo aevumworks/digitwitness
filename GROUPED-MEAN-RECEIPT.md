@@ -98,3 +98,5 @@ Both pinned runtime pairs run independently in CI. Output contains
 the synthetic failing groups and exact binary64 representations,
 not real customer data. This documents tested cases, not a general
 accuracy guarantee or an upstream root-cause diagnosis.
+
+[Masked mean denominator receipt](MASKED-MEAN-RECEIPT.md) independently checks exact returned counts and composition of partial means.

@@ -1,0 +1,8 @@
+{
+  "cases": 36,
+  "combined_failures": 12,
+  "dask": "2026.8.0",
+  "denominator_failures": 16,
+  "numpy": "2.3.5",
+  "rows_sha256": "b53a373c6f48f4f1ea764fdeaa00da333e60278bbca1bf538d398794bfc38627"
+}
