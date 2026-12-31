@@ -50,3 +50,44 @@ The graph pin must come from independent approval. Files remain
 unchanged. Negative weights, zero-weight edges, fractional weights,
 undirected inference, predecessor tie choices, and real routing
 accuracy are outside this contract.
+
+## Check the predecessor witness independently of the distance matrix
+
+A downstream caller reconstructing a shortest route needs more than
+correct numeric distances. Equal-cost route ties may legitimately
+produce different predecessors. For the existing positive-integer directed
+edge contract, a valid predecessor of reachable vertex j from source i
+must be an actual incoming neighbor with strictly smaller independent
+distance, such that its independent distance plus edge weight equals
+the independent distance to j. Each backward step decreases distance,
+so any valid witness terminates at the source without cycles. Unreachable
+vertices and the source itself must have null predecessors.
+
+Use a JSON observed object with `distances` and `predecessors` square
+matrices (integer vertex indices or null; map SciPy's -9999 sentinel
+to null first). The receipt checks both against the approved graph
+without insisting on one tie-break order.
+
+```sh
+python -S -B predecessor_witness.py graph.json observed.json --graph-sha256 APPROVED_SHA256
+python -S -B -m unittest test_predecessor_witness
+```
+
+Exit 0 both pass, 1 discrepancy, 2 unsupported inputs. No input file is
+changed. This is a bounded graph-only contract, not real-world routing.
+
+Native SciPy 1.17.0 and 1.18.1 (NumPy 2.3.5) each ran 156 actual calls
+with `return_predecessors=True` on the prior 12 graphs plus an equal-cost
+tie graph, 4 layouts and 3 methods. In each version 26 calls have
+incorrect distances, while only 2 have predecessor witnesses that fail
+the independent recurrence. The two failure modes are not equivalent.
+All C-contiguous, strided, F-to-C, and Dijkstra controls pass both.
+A deliberately incorrect predecessor with correct distances is rejected;
+either correct tie is accepted. These are local synthetic observations.
+
+```sh
+python -B predecessor_witness_replay.py --summary
+```
+
+Captured result digests: [1.17.0](predecessor-witness-117-summary.json),
+[1.18.1](predecessor-witness-118-summary.json).

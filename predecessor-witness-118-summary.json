@@ -1,0 +1,8 @@
+{
+  "cases": 156,
+  "distance_failures": 26,
+  "numpy": "2.3.5",
+  "predecessor_failures": 2,
+  "rows_sha256": "67054100186cda776cbb51dac8b86a3ce505f4cf4916d1b87a5b7caa324c3200",
+  "scipy": "1.18.1"
+}
