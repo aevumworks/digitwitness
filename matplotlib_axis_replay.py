@@ -2,6 +2,7 @@
 import json,math,os,tempfile
 from pathlib import Path
 from axis_alignment_receipt import review
+from fixed_secondary_axis import add_fixed_axis,check_fixed_axis
 CACHE=tempfile.TemporaryDirectory()
 os.environ["MPLCONFIGDIR"]=CACHE.name
 os.environ["XDG_CACHE_HOME"]=CACHE.name
@@ -48,21 +49,39 @@ def trial(scale,direction,inverted,shift,dpi):
     bbox=a.bbox; base=float(bbox.x0 if direction=="x" else bbox.y0); extent=float(bbox.width if direction=="x" else bbox.height)
     parent_actual=[float(a.transData.transform((p,0) if direction=="x" else (0,p))[0 if direction=="x" else 1]) for p in points]
     observed=tick_coordinate(sec_axis,mapped,direction)
-    twin=a.twiny() if direction=="x" else a.twinx()
-    getattr(twin,"set_"+direction+"scale")(scale,**kw)
-    getattr(twin,"set_"+direction+"lim")(*lim)
-    getattr(twin,"set_"+direction+"ticks")(points,labels=[str(x) for x in mapped])
-    f.canvas.draw()
+    anchors=[{"parent_value":p,"secondary_value":m} for p,m in zip(points,mapped)]
+    twin,verified=add_fixed_axis(a,direction,scale,lim,anchors)
+    assert verified["accepted"] and verified["labels_match"]
     control=tick_coordinate(getattr(twin,direction+"axis"),points,direction)
     plan={"scale":scale,"parent_limits":list(lim),"display_bounds_px":[base,base+extent],
-          "anchors":[{"parent_value":p,"secondary_value":m} for p,m in zip(points,mapped)],"tolerance_px":0.5}
+          "anchors":anchors,"tolerance_px":0.5}
     def check(values):return review(plan,[{"secondary_value":m,"center_px":x} for m,x in zip(mapped,values)])
     checks=[check(parent_actual),check(observed),check(control)]
     assert checks[0]["matched"] and checks[2]["matched"], (scale,direction,checks)
     return {"points":len(points),"parent_matches":checks[0]["matched"],"native_matches":checks[1]["matched"],
             "manual_display_matches":checks[2]["matched"],"native_ticks_over_half_pixel":checks[1]["misaligned"],
             "native_max_error_px":round(checks[1]["max_error_px"],6)}
+def helper_controls():
+    f=Figure(figsize=(4,3),dpi=80);FigureCanvasAgg(f)
+    a=f.add_subplot();a.set_xscale("symlog",linthresh=1);a.set_xlim(-100,100)
+    anchors=[{"parent_value":p,"secondary_value":2*p} for p in (-50,-1,0,1,10,50)]
+    twin,result=add_fixed_axis(a,"x","symlog",[-100,100],anchors)
+    assert result["accepted"]
+    twin.set_xticks([v["parent_value"] for v in anchors],labels=["wrong"]*len(anchors))
+    assert not check_fixed_axis(a,twin,"x","symlog",[-100,100],anchors)["accepted"]
+    a.set_xlim(-50,50)
+    try:check_fixed_axis(a,twin,"x","symlog",[-100,100],anchors)
+    except ValueError:pass
+    else:raise AssertionError("changed parent limits accepted")
+    n=len(f.axes)
+    try:add_fixed_axis(a,"x","symlog",[-100,100],anchors)
+    except ValueError:pass
+    else:raise AssertionError("unapproved parent accepted")
+    assert len(f.axes)==n
+
+
 def main():
+    helper_controls()
     rows={}
     for scale in FIXTURES:
       for direction in ("x","y"):

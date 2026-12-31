@@ -56,3 +56,34 @@ python -B matplotlib_axis_replay.py
 Pinned native CI compares the categorical verdicts and allows only a
 small 0.00001 px difference in the displayed diagnostic maximum. This is
 a research replay and not an upstream Matplotlib fix.
+
+## Build an explicitly checked fixed secondary axis
+
+The optional Matplotlib helper now exposes the static twin control for
+application code. It verifies the existing parent against the approved
+scale model and anchor coordinates, creates a twin with the same known
+scale and limits, fixes positions in parent coordinates, and displays
+the explicit secondary labels. It draws and checks actual visible tick
+centers and label text before returning. On failure it removes its new
+twin; it does not replace the existing parent chart.
+
+```python
+from fixed_secondary_axis import add_fixed_axis, check_fixed_axis
+
+anchors = [{"parent_value": x, "secondary_value": 2*x}
+           for x in [-50, -1, 0, 1, 10, 50]]
+# ax already has symlog (base 10, linthresh/linscale 1), limits -100..100.
+twin, receipt = add_fixed_axis(ax, "x", "symlog", [-100, 100], anchors)
+assert receipt["accepted"]
+# After resizing or before exporting:
+assert check_fixed_axis(ax, twin, "x", "symlog", [-100, 100], anchors)["accepted"]
+```
+
+Use `"y"` for a right-side twin. The helper handles the five supported
+fixed scale models, reversed limits, and explicit distinct anchors.
+It deliberately does **not** link future pan/zoom or automatic locators:
+if limits, tick values, labels or checked geometry change, verify again
+or rebuild. The scale model is checked at selected anchors (not all
+points). The native replay calls this actual helper on all prior
+80 scenarios per version, including physical tick and label checks,
+and independently rejects altered labels and stale limit approval.
