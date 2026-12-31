@@ -1,9 +1,9 @@
 name: Native nested Parquet predicate replay
 on:
   push:
-    paths: ['parquet_nested_filter_replay.py','test_parquet_nested_filter_replay.py','parquet_nested_filter_file_review.py','test_parquet_nested_filter_file_review.py','parquet-nested-filter-*.json','PARQUET-NESTED-FILTER-REPLAY.md','.github/workflows/parquet-nested-filter.yml']
+    paths: ['parquet_nested_filter_replay.py','test_parquet_nested_filter_replay.py','parquet_nested_filter_file_review.py','test_parquet_nested_filter_file_review.py','parquet_nested_filter_file_native_checks.py','parquet-nested-filter-*.json','PARQUET-NESTED-FILTER-REPLAY.md','.github/workflows/parquet-nested-filter.yml']
   pull_request:
-    paths: ['parquet_nested_filter_replay.py','test_parquet_nested_filter_replay.py','parquet_nested_filter_file_review.py','test_parquet_nested_filter_file_review.py','parquet-nested-filter-*.json','PARQUET-NESTED-FILTER-REPLAY.md','.github/workflows/parquet-nested-filter.yml']
+    paths: ['parquet_nested_filter_replay.py','test_parquet_nested_filter_replay.py','parquet_nested_filter_file_review.py','test_parquet_nested_filter_file_review.py','parquet_nested_filter_file_native_checks.py','parquet-nested-filter-*.json','PARQUET-NESTED-FILTER-REPLAY.md','.github/workflows/parquet-nested-filter.yml']
 permissions:
   contents: read
 jobs:
@@ -23,9 +23,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -S -B -m unittest test_parquet_nested_filter_replay
-      - run: python -S -B -c "import unittest; r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromName('test_parquet_nested_filter_file_review')); assert r.wasSuccessful() and r.testsRun==3 and len(r.skipped)==1"
+      - run: python -S -B -c "import unittest; r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromName('test_parquet_nested_filter_file_review')); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
       - run: python -m pip install pyarrow==${{ matrix.version }} numpy==2.3.5
-      - run: python -B -c "import unittest; r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromName('test_parquet_nested_filter_file_review')); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"
+      - run: python -B -c "import unittest; r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromNames(['test_parquet_nested_filter_file_review','parquet_nested_filter_file_native_checks'])); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"
       - run: |
           python -B parquet_nested_filter_replay.py > actual.json
           python -c "import json; assert json.load(open('actual.json'))==json.load(open('parquet-nested-filter-${{ matrix.tag }}-observed.json'))"
