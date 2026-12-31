@@ -1,0 +1,7 @@
+{
+  "cases": 12,
+  "nullable_mismatches": 0,
+  "pyarrow": "25.0.1",
+  "rows_sha256": "03f586adc6988f522b18a45566c3ef5c82c990ae76a29b70def4941221532275",
+  "strict_mismatches": 8
+}

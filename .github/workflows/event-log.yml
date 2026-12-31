@@ -1,0 +1,40 @@
+name: Native ordinary event log import
+on:
+  push:
+    paths: ['event_log*.py','test_event_log_receipt.py','event-log-*.json','EVENT-LOG-RECEIPT.md','.github/workflows/event-log.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  arrow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '25.0.1'
+            capture: '25'
+          - version: '27.0.0'
+            capture: '27'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_event_log_receipt
+      - run: python -m pip install pyarrow==${{ matrix.version }}
+      - run: python -B event_log_native.py > actual.json && cmp actual.json event-log-arrow-${{ matrix.capture }}.json
+  datasets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install datasets==5.2.0 pyarrow==27.0.0
+      - run: python -B event_log_native.py datasets > actual.json && cmp actual.json event-log-datasets-52.json
