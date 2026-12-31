@@ -37,3 +37,6 @@ examples/arrow-snapshot-captured.json -text
 
 # Native weighted-wiggle capture bytes
 /weighted-wiggle-*-observed.json -text
+
+# Native concatenation snapshot observations
+/concat-snapshot-*-observed.json -text
