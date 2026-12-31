@@ -31,3 +31,21 @@ These are synthetic tiny local datasets only. The experiment was motivated by [h
 python -m pip install h5py==3.16.0 numpy==2.3.5
 python -B hdf5_index_replay.py
 ```
+
+
+## Inspect actual HDF5 file artifacts (optional h5py)
+
+For trusted local HDF5 files, the independent receipt can now directly inspect the actual stored vectors rather than requiring a hand-converted JSON observation. Use the original approved plan, an approved HDF5 file containing a root dataset named `source`, and the actual output artifact containing root datasets `read` (the provider's captured selection result) and `after` (the full resulting vector). The original approved file must agree exactly with the plan's source vector. The verifier pins both the plan and approved original file, and reports the observed artifact's SHA-256. It opens the files read-only from bounded in-memory snapshots; it never performs the user's write.
+
+```sh
+python -B hdf5_file_review.py plan.json original.h5 result.h5 --plan-sha256 APPROVED_PLAN_SHA256 --approved-sha256 APPROVED_HDF5_SHA256
+```
+
+Supported scope: ordinary unfiltered root hard-linked, one-dimensional signed 64-bit integer datasets in trusted local files no larger than 32 MiB; no virtual or external storage. This is not a sandbox, format validator for arbitrary hostile input, or general HDF5 access tool. Missing or unsupported evidence and stale pins exit 2; mismatched observed contents exit 1; exact agreement exit 0.
+
+Actual CLI verification on h5py 3.15.1 and 3.16.0 created small HDF5 artifacts in temporary Unicode/space-containing paths. Per version six verdicts were exercised: corrected mapping passes, actual native unsigned write/read ordering fails, a changed unselected element fails, incorrect read with correct write fails, missing read dataset is unavailable, stale approved pin is unavailable. Every input's bytes remained unchanged by the verifier. No claim of real-world transactional writes or authorization to modify customer files.
+
+```sh
+python -S -B -m unittest test_hdf5_file_review
+python -B hdf5_file_review_native.py
+```

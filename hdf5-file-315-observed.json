@@ -1,0 +1,48 @@
+{
+  "h5py": "3.15.1",
+  "numpy": "2.3.5",
+  "outcomes": {
+    "guard_wrong": {
+      "after_matches": false,
+      "matched": false,
+      "read_matches": true,
+      "unselected_difference_positions": [
+        0
+      ],
+      "wrong_write_positions": [
+        0
+      ]
+    },
+    "mapped": {
+      "after_matches": true,
+      "matched": true,
+      "read_matches": true,
+      "unselected_difference_positions": [],
+      "wrong_write_positions": []
+    },
+    "missing_read": {
+      "exit": 2
+    },
+    "native_unsigned": {
+      "after_matches": false,
+      "matched": false,
+      "read_matches": false,
+      "unselected_difference_positions": [],
+      "wrong_write_positions": [
+        1,
+        5,
+        8
+      ]
+    },
+    "read_wrong": {
+      "after_matches": true,
+      "matched": false,
+      "read_matches": false,
+      "unselected_difference_positions": [],
+      "wrong_write_positions": []
+    },
+    "stale_approved_pin": {
+      "exit": 2
+    }
+  }
+}
