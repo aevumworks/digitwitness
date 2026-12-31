@@ -1,0 +1,9 @@
+{
+  "cases": 36,
+  "changed_targets": 24,
+  "dask": "2026.8.0",
+  "native_failures": 12,
+  "numpy": "2.3.5",
+  "rows_sha256": "161d76cb3c8bcbec35e878f2e0942254d7006af1f4b18492c12bfea68d441d33",
+  "separate_failures": 0
+}

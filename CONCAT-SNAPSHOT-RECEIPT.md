@@ -104,3 +104,5 @@ python -B benchmark_concat_snapshot_adapter.py
 
 The native version-matrix tests run small correctness-only benchmark
 controls; no timing threshold is treated as a correctness condition.
+
+[Independent array destination receipts](ARRAY-DESTINATION-RECEIPT.md) distinguish data identity from completion at every named destination.
