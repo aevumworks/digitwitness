@@ -1,0 +1,2341 @@
+{
+  "pyarrow": "24.0.0",
+  "rows": [
+    {
+      "case": "nested-eq",
+      "error": "ValueError",
+      "expected": [
+        0,
+        4
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        0,
+        4
+      ],
+      "observed": [
+        0,
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        0,
+        4
+      ],
+      "observed": [
+        0,
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": "ValueError",
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": "ValueError",
+      "expected": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "observed": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "observed": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": "ValueError",
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        1,
+        3,
+        5
+      ],
+      "observed": [
+        1,
+        3,
+        5
+      ],
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        1,
+        3,
+        5
+      ],
+      "observed": [
+        1,
+        3,
+        5
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        1,
+        3,
+        5
+      ],
+      "observed": [
+        1,
+        3,
+        5
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": "ValueError",
+      "expected": [
+        4,
+        0
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        4,
+        0
+      ],
+      "observed": [
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        4,
+        0
+      ],
+      "observed": [
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": "ValueError",
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": "ValueError",
+      "expected": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "observed": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "observed": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": "ValueError",
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        5,
+        3,
+        1
+      ],
+      "observed": [
+        5,
+        3,
+        1
+      ],
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        5,
+        3,
+        1
+      ],
+      "observed": [
+        5,
+        3,
+        1
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        5,
+        3,
+        1
+      ],
+      "observed": [
+        5,
+        3,
+        1
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 1,
+      "status": "error"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 1,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": "ValueError",
+      "expected": [
+        0,
+        4
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        0,
+        4
+      ],
+      "observed": [
+        0,
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        0,
+        4
+      ],
+      "observed": [
+        0,
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": "ValueError",
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": "ValueError",
+      "expected": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "observed": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "observed": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": "ValueError",
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        1,
+        3,
+        5
+      ],
+      "observed": [
+        1,
+        3,
+        5
+      ],
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        1,
+        3,
+        5
+      ],
+      "observed": [
+        1,
+        3,
+        5
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        1,
+        3,
+        5
+      ],
+      "observed": [
+        1,
+        3,
+        5
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": "ValueError",
+      "expected": [
+        4,
+        0
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        4,
+        0
+      ],
+      "observed": [
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        4,
+        0
+      ],
+      "observed": [
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": "ValueError",
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": "ValueError",
+      "expected": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "observed": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "observed": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": "ValueError",
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        5,
+        3,
+        1
+      ],
+      "observed": [
+        5,
+        3,
+        1
+      ],
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        5,
+        3,
+        1
+      ],
+      "observed": [
+        5,
+        3,
+        1
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        5,
+        3,
+        1
+      ],
+      "observed": [
+        5,
+        3,
+        1
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 3,
+      "status": "error"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 3,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": "ValueError",
+      "expected": [
+        0,
+        4
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        0,
+        4
+      ],
+      "observed": [
+        0,
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        0,
+        4
+      ],
+      "observed": [
+        0,
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": "ValueError",
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": "ValueError",
+      "expected": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "observed": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "observed": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": "ValueError",
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "observed": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        1,
+        3,
+        5
+      ],
+      "observed": [
+        1,
+        3,
+        5
+      ],
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        1,
+        3,
+        5
+      ],
+      "observed": [
+        1,
+        3,
+        5
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        1,
+        3,
+        5
+      ],
+      "observed": [
+        1,
+        3,
+        5
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": false,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": false,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": "ValueError",
+      "expected": [
+        4,
+        0
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        4,
+        0
+      ],
+      "observed": [
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-eq",
+      "error": null,
+      "expected": [
+        4,
+        0
+      ],
+      "observed": [
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": "ValueError",
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-ne",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": "ValueError",
+      "expected": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "observed": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-gt",
+      "error": null,
+      "expected": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "observed": [
+        7,
+        6,
+        5,
+        1
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": "ValueError",
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-in",
+      "error": null,
+      "expected": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "observed": [
+        7,
+        5,
+        4,
+        0
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        5,
+        3,
+        1
+      ],
+      "observed": [
+        5,
+        3,
+        1
+      ],
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        5,
+        3,
+        1
+      ],
+      "observed": [
+        5,
+        3,
+        1
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "literal-dot",
+      "error": null,
+      "expected": [
+        5,
+        3,
+        1
+      ],
+      "observed": [
+        5,
+        3,
+        1
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "nested-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "plain-first",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": "ValueError",
+      "expected": [
+        4
+      ],
+      "observed": null,
+      "reverse": true,
+      "route": "flat",
+      "row_group_size": 8,
+      "status": "error"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "nested",
+      "row_group_size": 8,
+      "status": "match"
+    },
+    {
+      "case": "two-fields",
+      "error": null,
+      "expected": [
+        4
+      ],
+      "observed": [
+        4
+      ],
+      "reverse": true,
+      "route": "expression",
+      "row_group_size": 8,
+      "status": "match"
+    }
+  ],
+  "summary": {
+    "expression": {
+      "calls": 48,
+      "different": 0,
+      "errors": 0,
+      "matches": 48
+    },
+    "flat": {
+      "calls": 48,
+      "different": 0,
+      "errors": 36,
+      "matches": 12
+    },
+    "nested": {
+      "calls": 48,
+      "different": 0,
+      "errors": 0,
+      "matches": 48
+    }
+  }
+}
