@@ -35,6 +35,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 | Boolean slice admits a mode without enough valid rows | `python -S -B -m unittest test_boolean_mode_receipt` | [Boolean mode receipt](BOOLEAN-MODE-RECEIPT.md) |
 | ONNX prefixing changes branch reference ownership | `python -S -B -m unittest test_onnx_branch_binding_receipt` | [ONNX branch binding](ONNX-BRANCH-BINDING-RECEIPT.md) |
 | Standardization silently returns zero or inaccurate scores | `python -S -B -m unittest test_zscore_receipt` | [Standardization receipt](ZSCORE-RECEIPT.md) |
+| Nested compound field update fails or changes sibling fields | `python -S -B -m unittest test_compound_field_receipt` | [Compound field receipt](COMPOUND-FIELD-RECEIPT.md) |
 | HDF5 read/write reorders selected indices | `python -S -B -m unittest test_hdf5_index_receipt` | [HDF5 selection receipt](HDF5-INDEX-RECEIPT.md) |
 | Discrete quantile returns wrong ordered rank | `python -S -B -m unittest test_discrete_quantile_receipt` | [Discrete quantile receipt](DISCRETE-QUANTILE-RECEIPT.md) |
 | A later same-named column binds to old inputs | `python -S -B -m unittest test_rebound_column_receipt` | [Rebound column membership](REBOUND-COLUMN-RECEIPT.md) |

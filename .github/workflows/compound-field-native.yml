@@ -1,0 +1,28 @@
+name: Native compound field receipt
+on:
+  push:
+    paths: ['compound_field_*.py','test_compound_field_receipt.py','compound-field-*.json','COMPOUND-FIELD-RECEIPT.md','.github/workflows/compound-field-native.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '3.15.1'
+            capture: '315'
+          - version: '3.16.0'
+            capture: '316'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_compound_field_receipt
+      - run: python -m pip install h5py==${{ matrix.version }} numpy==2.3.5
+      - run: python -B compound_field_native.py > actual.json && cmp actual.json compound-field-${{ matrix.capture }}.json
