@@ -1,0 +1,27 @@
+name: Native DuckDB appender row witness
+on:
+  push:
+    paths: ['duckdb_appender_replay.c','duckdb-appender-observed.json','appender_row_receipt.py','test_appender_row_receipt.py','APPENDER-ROW-RECEIPT.md','.github/workflows/duckdb-appender.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_appender_row_receipt
+      - run: |
+          mkdir -p /tmp/native-appender
+          curl -fsSL --max-time 60 https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-shared-libs-linux-amd64.tar.gz -o /tmp/native-appender/archive.tgz
+          echo "e25502612fed533a243b61f23a2a574daad030e7e88906222a5f0ab30d06769e  /tmp/native-appender/archive.tgz" | sha256sum -c -
+          tar -xzf /tmp/native-appender/archive.tgz -C /tmp/native-appender
+          cc -std=c11 -Wall -Wextra -I/tmp/native-appender duckdb_appender_replay.c -L/tmp/native-appender -lduckdb -o /tmp/native-appender/replay
+          LD_LIBRARY_PATH=/tmp/native-appender /tmp/native-appender/replay > actual.json
+          cmp actual.json duckdb-appender-observed.json

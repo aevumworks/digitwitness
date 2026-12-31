@@ -20,6 +20,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
+| Appended rows have the right total but wrong amounts per ID | `python -S -B -m unittest test_appender_row_receipt` | [Appender row receipt](APPENDER-ROW-RECEIPT.md) |
 | Directed route and quoted cost disagree | `python -S -B -m unittest test_directed_route_receipt` | [Directed route receipt](DIRECTED-ROUTE-RECEIPT.md) |
 | Identical graph values produce different shortest paths | `python -S -B -m unittest test_shortest_path_receipt` | [Shortest-path receipt](SHORTEST-PATH-RECEIPT.md) |
 | A serialized duration silently changes units | `python -S -B try_duration_unit.py` | [Duration-unit receipt](DURATION-UNIT-RECEIPT.md) |
