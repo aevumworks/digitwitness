@@ -1,0 +1,31 @@
+name: Native HDF5 selection order receipt
+on:
+  push:
+    paths: ['.github/workflows/hdf5-index.yml','hdf5_index*.py','test_hdf5_index_receipt.py','hdf5-index-*-observed.json','HDF5-INDEX-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/hdf5-index.yml','hdf5_index*.py','test_hdf5_index_receipt.py','hdf5-index-*-observed.json','HDF5-INDEX-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - h5py: '3.15.1'
+            tag: '315'
+          - h5py: '3.16.0'
+            tag: '316'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_hdf5_index_receipt
+      - run: python -m pip install h5py==${{ matrix.h5py }} numpy==2.3.5
+      - run: |
+          python -B hdf5_index_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('hdf5-index-${{ matrix.tag }}-observed.json'))"

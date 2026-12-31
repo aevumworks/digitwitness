@@ -1,0 +1,278 @@
+{
+  "counts": {
+    "i8": {
+      "adapter_wrong": 0,
+      "cases": 200,
+      "guard_wrong": 0,
+      "native_read_rejected": 175,
+      "native_write_rejected": 175,
+      "rejected_write_changed": 0,
+      "wrong_reads": 0,
+      "wrong_writes": 0
+    },
+    "u1": {
+      "adapter_wrong": 0,
+      "cases": 200,
+      "guard_wrong": 0,
+      "native_read_rejected": 0,
+      "native_write_rejected": 0,
+      "rejected_write_changed": 0,
+      "wrong_reads": 175,
+      "wrong_writes": 175
+    },
+    "u2": {
+      "adapter_wrong": 0,
+      "cases": 200,
+      "guard_wrong": 0,
+      "native_read_rejected": 0,
+      "native_write_rejected": 0,
+      "rejected_write_changed": 0,
+      "wrong_reads": 175,
+      "wrong_writes": 175
+    },
+    "u4": {
+      "adapter_wrong": 0,
+      "cases": 200,
+      "guard_wrong": 0,
+      "native_read_rejected": 0,
+      "native_write_rejected": 0,
+      "rejected_write_changed": 0,
+      "wrong_reads": 175,
+      "wrong_writes": 175
+    },
+    "u8": {
+      "adapter_wrong": 0,
+      "cases": 200,
+      "guard_wrong": 0,
+      "native_read_rejected": 0,
+      "native_write_rejected": 0,
+      "rejected_write_changed": 0,
+      "wrong_reads": 175,
+      "wrong_writes": 175
+    }
+  },
+  "examples": [
+    {
+      "after": [
+        -10,
+        -11,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80
+      ],
+      "expected": {
+        "after": [
+          -11,
+          -10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "read": [
+          10,
+          0
+        ]
+      },
+      "plan": {
+        "indices": [
+          1,
+          0
+        ],
+        "replacement": [
+          -10,
+          -11
+        ],
+        "source": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ]
+      },
+      "read": [
+        0,
+        10
+      ]
+    },
+    {
+      "after": [
+        -10,
+        10,
+        20,
+        -11,
+        40,
+        50,
+        60,
+        70,
+        80
+      ],
+      "expected": {
+        "after": [
+          -11,
+          10,
+          20,
+          -10,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "read": [
+          30,
+          0
+        ]
+      },
+      "plan": {
+        "indices": [
+          3,
+          0
+        ],
+        "replacement": [
+          -10,
+          -11
+        ],
+        "source": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ]
+      },
+      "read": [
+        0,
+        30
+      ]
+    },
+    {
+      "after": [
+        0,
+        -10,
+        20,
+        -11,
+        40,
+        50,
+        60,
+        70,
+        80
+      ],
+      "expected": {
+        "after": [
+          0,
+          -11,
+          20,
+          -10,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "read": [
+          30,
+          10
+        ]
+      },
+      "plan": {
+        "indices": [
+          3,
+          1
+        ],
+        "replacement": [
+          -10,
+          -11
+        ],
+        "source": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ]
+      },
+      "read": [
+        10,
+        30
+      ]
+    },
+    {
+      "after": [
+        -10,
+        10,
+        20,
+        30,
+        40,
+        -11,
+        60,
+        70,
+        80
+      ],
+      "expected": {
+        "after": [
+          -11,
+          10,
+          20,
+          30,
+          40,
+          -10,
+          60,
+          70,
+          80
+        ],
+        "read": [
+          50,
+          0
+        ]
+      },
+      "plan": {
+        "indices": [
+          5,
+          0
+        ],
+        "replacement": [
+          -10,
+          -11
+        ],
+        "source": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ]
+      },
+      "read": [
+        0,
+        50
+      ]
+    }
+  ],
+  "h5py": "3.16.0",
+  "numpy": "2.3.5"
+}

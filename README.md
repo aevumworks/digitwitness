@@ -24,6 +24,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 | Streamgraph thickness matches but baseline shifts | `python -S -B -m unittest test_weighted_wiggle_receipt` | [Weighted-wiggle band receipt](WEIGHTED-WIGGLE-RECEIPT.md) |
 | In-place array output has the right identity but wrong values | `python -S -B -m unittest test_concat_snapshot_receipt` | [Snapshot output receipt](CONCAT-SNAPSHOT-RECEIPT.md) |
 | Boolean slice admits a mode without enough valid rows | `python -S -B -m unittest test_boolean_mode_receipt` | [Boolean mode receipt](BOOLEAN-MODE-RECEIPT.md) |
+| HDF5 read/write reorders selected indices | `python -S -B -m unittest test_hdf5_index_receipt` | [HDF5 selection receipt](HDF5-INDEX-RECEIPT.md) |
 | Discrete quantile returns wrong ordered rank | `python -S -B -m unittest test_discrete_quantile_receipt` | [Discrete quantile receipt](DISCRETE-QUANTILE-RECEIPT.md) |
 | A later same-named column binds to old inputs | `python -S -B -m unittest test_rebound_column_receipt` | [Rebound column membership](REBOUND-COLUMN-RECEIPT.md) |
 | Missing polar bars become zero or shift angle | `python -S -B -m unittest test_polar_bar_receipt` | [Polar bar identity](POLAR-BAR-RECEIPT.md) |
