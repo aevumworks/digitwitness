@@ -7,6 +7,7 @@ import json
 import pyarrow as pa
 import pyarrow.compute as pc
 from decimal_round_receipt import expected, review
+from decimal_round_array import round_array,unscaled
 
 MODES = {"towards_zero": ROUND_DOWN, "down": ROUND_FLOOR, "up": ROUND_CEILING,
          "towards_infinity": ROUND_UP, "half_towards_zero": ROUND_HALF_DOWN,
@@ -31,6 +32,9 @@ def run():
                         oracle = [str(int(x.quantize(Decimal(1).scaleb(-nd),rounding=dm).scaleb(s)))
                                   if x is not None else None for x in vals]
                         assert want == oracle
+                        corrected = round_array(a,nd,mode)
+                        assert corrected.type == a.type
+                        assert [unscaled(x,s) for x in corrected.to_pylist()] == oracle
                         native = pc.round(a,ndigits=nd,round_mode=mode)
                         assert native.type == a.type
                         obs = [str(int(x.scaleb(s))) if x is not None else None for x in native.to_pylist()]

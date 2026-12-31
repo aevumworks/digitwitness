@@ -25,3 +25,39 @@ python -B decimal_round_replay.py
 ```
 
 The versioned JSON captures record counts by precision/scale/mode and representative exact coefficient differences. The offline tests pin their bytes and independently verify the example discrepancies.
+
+## Produce a correct Arrow array without invoking native decimal rounding
+
+For this explicit fixed-scale policy, the optional `round_array` adapter
+accepts a settled Decimal128/Decimal256 Arrow Array or ChunkedArray.
+It extracts exact coefficients using Decimal tuples (not ambient Decimal
+arithmetic), applies the reviewed integer quotient/remainder logic,
+and constructs a new Arrow array of the original precision and scale.
+Nulls, row order and chunk lengths are retained. It refuses unsupported
+types, negative scales, invalid rounding policy and precision overflow,
+rather than silently rounding or truncating a coefficient.
+
+```python
+from decimal_round_array import round_array
+
+# arrow_column is a trusted, settled PyArrow decimal Array/ChunkedArray.
+result = round_array(arrow_column, ndigits=2, mode="half_to_even")
+```
+
+This is a bounded (100,000 rows) correctness-first Python option, not a
+vectorized performance replacement or a financial-policy recommendation.
+Negative zero is not represented. Source arrays are not modified.
+The adapter is independent of Arrow's native round kernel; the existing
+native replay now compares its output against the independent Decimal
+oracle in every one of the 2,324 actual array calls across PyArrow
+25.0.1 and 27.0.0 (85,988 rows including nulls), with exact original
+type preserved. The original native-kernel discrepancies remain recorded
+unchanged. In each version, 16 additional actual Array/ChunkedArray
+checks at four ambient Decimal precision settings pass, including empty
+chunks; non-decimal and overflow cases are refused.
+
+```sh
+python -S -B -m unittest test_decimal_round_array test_decimal_round_receipt
+python -B decimal_round_array_native_checks.py
+python -B decimal_round_replay.py
+```
