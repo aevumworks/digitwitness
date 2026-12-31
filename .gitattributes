@@ -40,3 +40,5 @@ examples/arrow-snapshot-captured.json -text
 
 # Native concatenation snapshot observations
 /concat-snapshot-*-observed.json -text
+
+/boolean-mode-*-observed.json -text
