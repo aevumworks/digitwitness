@@ -1,0 +1,24 @@
+name: Native GeoParquet CRS identity
+on:
+  push:
+    paths: ['geoparquet_crs*.py','test_geoparquet_crs_receipt.py','geoparquet-crs-observed.json','GEOPARQUET-CRS-RECEIPT.md','.github/workflows/geoparquet-crs.yml']
+  pull_request:
+    paths: ['geoparquet_crs*.py','test_geoparquet_crs_receipt.py','geoparquet-crs-observed.json','GEOPARQUET-CRS-RECEIPT.md','.github/workflows/geoparquet-crs.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_geoparquet_crs_receipt
+      - run: python -m pip install pandas==2.2.3 pyarrow==25.0.1
+      - run: |
+          python -B geoparquet_crs_native.py > actual.json
+          cmp actual.json geoparquet-crs-observed.json

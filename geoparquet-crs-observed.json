@@ -1,0 +1,311 @@
+{
+  "arrow": "25.0.1",
+  "cases": [
+    {
+      "columns": 1,
+      "crs": "missing",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "arrow"
+    },
+    {
+      "columns": 1,
+      "crs": "missing",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "pandas_default"
+    },
+    {
+      "columns": 1,
+      "crs": "missing",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "pandas_schema"
+    },
+    {
+      "columns": 1,
+      "crs": "missing",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "remove_crs"
+    },
+    {
+      "columns": 1,
+      "crs": "missing",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "set_null"
+    },
+    {
+      "columns": 1,
+      "crs": "missing",
+      "geometry_bytes_match": false,
+      "matched": false,
+      "metadata_matches": true,
+      "method": "reverse_rows"
+    },
+    {
+      "columns": 1,
+      "crs": "undefined",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "arrow"
+    },
+    {
+      "columns": 1,
+      "crs": "undefined",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "pandas_default"
+    },
+    {
+      "columns": 1,
+      "crs": "undefined",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "pandas_schema"
+    },
+    {
+      "columns": 1,
+      "crs": "undefined",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "remove_crs"
+    },
+    {
+      "columns": 1,
+      "crs": "undefined",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "set_null"
+    },
+    {
+      "columns": 1,
+      "crs": "undefined",
+      "geometry_bytes_match": false,
+      "matched": false,
+      "metadata_matches": true,
+      "method": "reverse_rows"
+    },
+    {
+      "columns": 1,
+      "crs": "explicit",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "arrow"
+    },
+    {
+      "columns": 1,
+      "crs": "explicit",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "pandas_default"
+    },
+    {
+      "columns": 1,
+      "crs": "explicit",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "pandas_schema"
+    },
+    {
+      "columns": 1,
+      "crs": "explicit",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "remove_crs"
+    },
+    {
+      "columns": 1,
+      "crs": "explicit",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "set_null"
+    },
+    {
+      "columns": 1,
+      "crs": "explicit",
+      "geometry_bytes_match": false,
+      "matched": false,
+      "metadata_matches": true,
+      "method": "reverse_rows"
+    },
+    {
+      "columns": 2,
+      "crs": "missing",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "arrow"
+    },
+    {
+      "columns": 2,
+      "crs": "missing",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "pandas_default"
+    },
+    {
+      "columns": 2,
+      "crs": "missing",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "pandas_schema"
+    },
+    {
+      "columns": 2,
+      "crs": "missing",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "remove_crs"
+    },
+    {
+      "columns": 2,
+      "crs": "missing",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "set_null"
+    },
+    {
+      "columns": 2,
+      "crs": "missing",
+      "geometry_bytes_match": false,
+      "matched": false,
+      "metadata_matches": true,
+      "method": "reverse_rows"
+    },
+    {
+      "columns": 2,
+      "crs": "undefined",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "arrow"
+    },
+    {
+      "columns": 2,
+      "crs": "undefined",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "pandas_default"
+    },
+    {
+      "columns": 2,
+      "crs": "undefined",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "pandas_schema"
+    },
+    {
+      "columns": 2,
+      "crs": "undefined",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "remove_crs"
+    },
+    {
+      "columns": 2,
+      "crs": "undefined",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "set_null"
+    },
+    {
+      "columns": 2,
+      "crs": "undefined",
+      "geometry_bytes_match": false,
+      "matched": false,
+      "metadata_matches": true,
+      "method": "reverse_rows"
+    },
+    {
+      "columns": 2,
+      "crs": "explicit",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "arrow"
+    },
+    {
+      "columns": 2,
+      "crs": "explicit",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "pandas_default"
+    },
+    {
+      "columns": 2,
+      "crs": "explicit",
+      "geometry_bytes_match": true,
+      "matched": true,
+      "metadata_matches": true,
+      "method": "pandas_schema"
+    },
+    {
+      "columns": 2,
+      "crs": "explicit",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "remove_crs"
+    },
+    {
+      "columns": 2,
+      "crs": "explicit",
+      "geometry_bytes_match": true,
+      "matched": false,
+      "metadata_matches": false,
+      "method": "set_null"
+    },
+    {
+      "columns": 2,
+      "crs": "explicit",
+      "geometry_bytes_match": false,
+      "matched": false,
+      "metadata_matches": true,
+      "method": "reverse_rows"
+    }
+  ],
+  "cli": [
+    {
+      "exit": 0,
+      "method": "unchanged",
+      "unchanged": true
+    },
+    {
+      "exit": 1,
+      "method": "missing_metadata",
+      "unchanged": true
+    },
+    {
+      "exit": 2,
+      "method": "bad_pin",
+      "unchanged": true
+    }
+  ],
+  "pandas": "2.2.3"
+}
