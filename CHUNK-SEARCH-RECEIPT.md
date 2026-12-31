@@ -77,7 +77,7 @@ addresses retained). No combine_chunks call was needed.
 
 This is evidence of reused native input buffers for these controls,
 **not** a promise of an allocation-free overall workflow: validation
-materializes bounded logical Python values, and search creates results.
+materializes bounded logical Python slices (see the memory experiment below), and search creates results.
 The native adapter refuses a different logical source or incorrect
 trimmed result; the caller must independently approve the original plan.
 
@@ -115,3 +115,33 @@ speedup; no timing value is asserted in CI.
 python -S -B -m unittest test_chunk_search_memory
 python -S -B chunk_search_memory_replay.py
 ```
+
+### Bound native source validation scratch memory
+
+The verified native adapter now compares logical values in slices of at
+most 4,096 positions against a streaming iterator over the approved
+plan. This avoids materializing both the complete Arrow logical Python
+list and flattened approved values. The source is still checked
+elementwise before the trimmed native search. Array slicing works
+across different physical chunking, including run-end encoding;
+no native chunks are combined. This validates trusted ordinary
+supported arrays only, not arbitrary file integrity.
+
+A local 100,000-row PyArrow 27.0.0 benchmark (80,000 sorted integers,
+20,000 leading or trailing nulls, 5,001 needles) compared previous and
+new complete validated search paths for plain and run-end chunks.
+All four results and trimmed logical arrays matched. Median traced
+Python peak allocations across three runs dropped from 4,430,652–
+4,462,972 bytes to 881,620–913,908 bytes (about 79–80%); runtime
+was mixed. This is Python allocation tracking, not total RSS or native
+Arrow pool allocation. Native boundary controls also reject modified
+values on both sides of a validation block and near the end of the
+logical source.
+
+```sh
+python -B -m unittest chunk_search_window_native_checks
+python -B chunk_search_window_memory_replay.py
+```
+
+No CI requirement asserts a timing or memory threshold; the benchmark
+requires the returned native arrays and insertion indices to match.

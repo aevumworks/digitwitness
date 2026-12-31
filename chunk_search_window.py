@@ -1,9 +1,13 @@
 """Search a verified, approved non-null window using Arrow's native kernel."""
+from itertools import chain,islice
 from chunk_search_receipt import expected
 
+VALIDATION_BLOCK=4096
+
 def approved_window_search(values,plan):
-    # The contract is bounded and independent. Verifying Python values may
-    # allocate; this adapter does not claim an allocation-free full workflow.
+    # The contract is bounded and independent. Validate logical values in
+    # bounded Python slices without materializing the full native array.
+    # Search results and the independent receipt still allocate.
     import pyarrow as pa
     import pyarrow.compute as pc
     want,total,offset,count=expected(plan)
@@ -12,8 +16,13 @@ def approved_window_search(values,plan):
     typ=values.type
     if (typ!=pa.int64() and not (pa.types.is_run_end_encoded(typ) and typ.value_type==pa.int64())):
         raise ValueError("verified signed int64 or run-end int64 only")
-    if values.to_pylist()!=[x for chunk in plan["chunks"] for x in chunk]:
-        raise ValueError("actual source differs from approved logical values")
+    approved=chain.from_iterable(plan["chunks"])
+    for start in range(0,total,VALIDATION_BLOCK):
+        size=min(VALIDATION_BLOCK,total-start)
+        actual=values.slice(start,size).to_pylist()
+        # The approved physical partition need not match the native one.
+        if len(actual)!=size or actual!=list(islice(approved,size)):
+            raise ValueError("actual source differs from approved logical values")
     trimmed=values.slice(offset,count)
     if len(trimmed)!=count:
         raise ValueError("approved valid window extent")

@@ -25,3 +25,4 @@ jobs:
           python -c "import json; assert json.load(open('observed.json'))==json.load(open('chunk-search-2700-observed.json'))"
           python -B chunk_search_window_replay.py > window.json
           python -c "import json; assert json.load(open('window.json'))==json.load(open('chunk-search-window-2700-observed.json'))"
+      - run: python -B chunk_search_window_memory_replay.py
