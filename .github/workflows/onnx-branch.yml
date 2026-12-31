@@ -1,0 +1,31 @@
+name: Native ONNX branch binding receipt
+on:
+  push:
+    paths: ['.github/workflows/onnx-branch.yml','onnx_branch_binding*.py','test_onnx_branch_binding_receipt.py','onnx-branch-*-observed.json','ONNX-BRANCH-BINDING-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/onnx-branch.yml','onnx_branch_binding*.py','test_onnx_branch_binding_receipt.py','onnx-branch-*-observed.json','ONNX-BRANCH-BINDING-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - onnx: '1.23.0'
+            tag: '123'
+          - onnx: '1.24.0'
+            tag: '124'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_onnx_branch_binding_receipt
+      - run: python -m pip install onnx==${{ matrix.onnx }} numpy==2.3.5 protobuf==7.37.1
+      - run: |
+          python -B onnx_branch_binding_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('onnx-branch-${{ matrix.tag }}-observed.json'))"

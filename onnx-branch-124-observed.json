@@ -1,0 +1,845 @@
+{
+  "counts": {
+    "distinct/rename_nodes=False": {
+      "cases": 18,
+      "checker_pass": 0,
+      "explicit_control_pass": 18,
+      "receipt_pass": 0,
+      "role_change": 18,
+      "semantic_change": 0
+    },
+    "distinct/rename_nodes=True": {
+      "cases": 18,
+      "checker_pass": 0,
+      "explicit_control_pass": 18,
+      "receipt_pass": 0,
+      "role_change": 18,
+      "semantic_change": 0
+    },
+    "overlap/rename_nodes=False": {
+      "cases": 6,
+      "checker_pass": 0,
+      "explicit_control_pass": 6,
+      "receipt_pass": 0,
+      "role_change": 6,
+      "semantic_change": 0
+    },
+    "overlap/rename_nodes=True": {
+      "cases": 6,
+      "checker_pass": 6,
+      "explicit_control_pass": 6,
+      "receipt_pass": 0,
+      "role_change": 6,
+      "semantic_change": 6
+    }
+  },
+  "examples": [
+    {
+      "observed": {
+        "checker": false,
+        "else_inputs": [
+          "x",
+          "y"
+        ],
+        "initializer_names": [
+          "p_a",
+          "p_b"
+        ],
+        "input_names": [
+          "p_cond",
+          "p_x",
+          "p_y"
+        ],
+        "node_names": [
+          "outer",
+          "yes_sub",
+          "no_sub"
+        ],
+        "results": null,
+        "then_inputs": [
+          "a",
+          "b"
+        ]
+      },
+      "plan": {
+        "else": [
+          "x",
+          "y"
+        ],
+        "initializers": {
+          "a": 7,
+          "b": 2
+        },
+        "inputs": {
+          "x": 2,
+          "y": 7
+        },
+        "prefix": "p_",
+        "rename_nodes": false,
+        "then": [
+          "a",
+          "b"
+        ]
+      },
+      "receipt": {
+        "changed_fields": [
+          "then_inputs",
+          "else_inputs",
+          "checker",
+          "results"
+        ],
+        "changed_roles": [
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": null,
+            "operand": 0
+          },
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": null,
+            "operand": 1
+          },
+          {
+            "branch": "else_inputs",
+            "expected": "input",
+            "observed": null,
+            "operand": 0
+          },
+          {
+            "branch": "else_inputs",
+            "expected": "input",
+            "observed": null,
+            "operand": 1
+          }
+        ],
+        "expected_results": [
+          5,
+          -5
+        ],
+        "matched": false
+      }
+    },
+    {
+      "observed": {
+        "checker": false,
+        "else_inputs": [
+          "x",
+          "y"
+        ],
+        "initializer_names": [
+          "p_a",
+          "p_b"
+        ],
+        "input_names": [
+          "p_cond",
+          "p_x",
+          "p_y"
+        ],
+        "node_names": [
+          "outer",
+          "yes_sub",
+          "no_sub"
+        ],
+        "results": null,
+        "then_inputs": [
+          "a",
+          "b"
+        ]
+      },
+      "plan": {
+        "else": [
+          "x",
+          "y"
+        ],
+        "initializers": {
+          "a": 7,
+          "b": 2
+        },
+        "inputs": {
+          "x": 9,
+          "y": -4
+        },
+        "prefix": "p_",
+        "rename_nodes": false,
+        "then": [
+          "a",
+          "b"
+        ]
+      },
+      "receipt": {
+        "changed_fields": [
+          "then_inputs",
+          "else_inputs",
+          "checker",
+          "results"
+        ],
+        "changed_roles": [
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": null,
+            "operand": 0
+          },
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": null,
+            "operand": 1
+          },
+          {
+            "branch": "else_inputs",
+            "expected": "input",
+            "observed": null,
+            "operand": 0
+          },
+          {
+            "branch": "else_inputs",
+            "expected": "input",
+            "observed": null,
+            "operand": 1
+          }
+        ],
+        "expected_results": [
+          5,
+          13
+        ],
+        "matched": false
+      }
+    },
+    {
+      "observed": {
+        "checker": false,
+        "else_inputs": [
+          "x",
+          "y"
+        ],
+        "initializer_names": [
+          "p_a",
+          "p_b"
+        ],
+        "input_names": [
+          "p_cond",
+          "p_x",
+          "p_y"
+        ],
+        "node_names": [
+          "outer",
+          "yes_sub",
+          "no_sub"
+        ],
+        "results": null,
+        "then_inputs": [
+          "a",
+          "b"
+        ]
+      },
+      "plan": {
+        "else": [
+          "x",
+          "y"
+        ],
+        "initializers": {
+          "a": 7,
+          "b": 2
+        },
+        "inputs": {
+          "x": 0,
+          "y": 8
+        },
+        "prefix": "p_",
+        "rename_nodes": false,
+        "then": [
+          "a",
+          "b"
+        ]
+      },
+      "receipt": {
+        "changed_fields": [
+          "then_inputs",
+          "else_inputs",
+          "checker",
+          "results"
+        ],
+        "changed_roles": [
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": null,
+            "operand": 0
+          },
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": null,
+            "operand": 1
+          },
+          {
+            "branch": "else_inputs",
+            "expected": "input",
+            "observed": null,
+            "operand": 0
+          },
+          {
+            "branch": "else_inputs",
+            "expected": "input",
+            "observed": null,
+            "operand": 1
+          }
+        ],
+        "expected_results": [
+          5,
+          -8
+        ],
+        "matched": false
+      }
+    },
+    {
+      "observed": {
+        "checker": false,
+        "else_inputs": [
+          "y",
+          "x"
+        ],
+        "initializer_names": [
+          "p_a",
+          "p_b"
+        ],
+        "input_names": [
+          "p_cond",
+          "p_x",
+          "p_y"
+        ],
+        "node_names": [
+          "outer",
+          "yes_sub",
+          "no_sub"
+        ],
+        "results": null,
+        "then_inputs": [
+          "b",
+          "a"
+        ]
+      },
+      "plan": {
+        "else": [
+          "y",
+          "x"
+        ],
+        "initializers": {
+          "a": 7,
+          "b": 2
+        },
+        "inputs": {
+          "x": 2,
+          "y": 7
+        },
+        "prefix": "p_",
+        "rename_nodes": false,
+        "then": [
+          "b",
+          "a"
+        ]
+      },
+      "receipt": {
+        "changed_fields": [
+          "then_inputs",
+          "else_inputs",
+          "checker",
+          "results"
+        ],
+        "changed_roles": [
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": null,
+            "operand": 0
+          },
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": null,
+            "operand": 1
+          },
+          {
+            "branch": "else_inputs",
+            "expected": "input",
+            "observed": null,
+            "operand": 0
+          },
+          {
+            "branch": "else_inputs",
+            "expected": "input",
+            "observed": null,
+            "operand": 1
+          }
+        ],
+        "expected_results": [
+          -5,
+          5
+        ],
+        "matched": false
+      }
+    }
+  ],
+  "onnx": "1.24.0",
+  "semantic_examples": [
+    {
+      "observed": {
+        "checker": true,
+        "else_inputs": [
+          "p_x",
+          "p_y"
+        ],
+        "initializer_names": [
+          "p_p_x",
+          "p_p_y"
+        ],
+        "input_names": [
+          "p_cond",
+          "p_x",
+          "p_y"
+        ],
+        "node_names": [
+          "p_outer",
+          "p_yes_sub",
+          "p_no_sub"
+        ],
+        "results": [
+          -5,
+          -5
+        ],
+        "then_inputs": [
+          "p_x",
+          "p_y"
+        ]
+      },
+      "plan": {
+        "else": [
+          "x",
+          "y"
+        ],
+        "initializers": {
+          "p_x": 7,
+          "p_y": 2
+        },
+        "inputs": {
+          "x": 2,
+          "y": 7
+        },
+        "prefix": "p_",
+        "rename_nodes": true,
+        "then": [
+          "p_x",
+          "p_y"
+        ]
+      },
+      "receipt": {
+        "changed_fields": [
+          "then_inputs",
+          "results"
+        ],
+        "changed_roles": [
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 0
+          },
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 1
+          }
+        ],
+        "expected_results": [
+          5,
+          -5
+        ],
+        "matched": false
+      }
+    },
+    {
+      "observed": {
+        "checker": true,
+        "else_inputs": [
+          "p_x",
+          "p_y"
+        ],
+        "initializer_names": [
+          "p_p_x",
+          "p_p_y"
+        ],
+        "input_names": [
+          "p_cond",
+          "p_x",
+          "p_y"
+        ],
+        "node_names": [
+          "p_outer",
+          "p_yes_sub",
+          "p_no_sub"
+        ],
+        "results": [
+          13,
+          13
+        ],
+        "then_inputs": [
+          "p_x",
+          "p_y"
+        ]
+      },
+      "plan": {
+        "else": [
+          "x",
+          "y"
+        ],
+        "initializers": {
+          "p_x": 7,
+          "p_y": 2
+        },
+        "inputs": {
+          "x": 9,
+          "y": -4
+        },
+        "prefix": "p_",
+        "rename_nodes": true,
+        "then": [
+          "p_x",
+          "p_y"
+        ]
+      },
+      "receipt": {
+        "changed_fields": [
+          "then_inputs",
+          "results"
+        ],
+        "changed_roles": [
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 0
+          },
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 1
+          }
+        ],
+        "expected_results": [
+          5,
+          13
+        ],
+        "matched": false
+      }
+    },
+    {
+      "observed": {
+        "checker": true,
+        "else_inputs": [
+          "p_x",
+          "p_y"
+        ],
+        "initializer_names": [
+          "p_p_x",
+          "p_p_y"
+        ],
+        "input_names": [
+          "p_cond",
+          "p_x",
+          "p_y"
+        ],
+        "node_names": [
+          "p_outer",
+          "p_yes_sub",
+          "p_no_sub"
+        ],
+        "results": [
+          -8,
+          -8
+        ],
+        "then_inputs": [
+          "p_x",
+          "p_y"
+        ]
+      },
+      "plan": {
+        "else": [
+          "x",
+          "y"
+        ],
+        "initializers": {
+          "p_x": 7,
+          "p_y": 2
+        },
+        "inputs": {
+          "x": 0,
+          "y": 8
+        },
+        "prefix": "p_",
+        "rename_nodes": true,
+        "then": [
+          "p_x",
+          "p_y"
+        ]
+      },
+      "receipt": {
+        "changed_fields": [
+          "then_inputs",
+          "results"
+        ],
+        "changed_roles": [
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 0
+          },
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 1
+          }
+        ],
+        "expected_results": [
+          5,
+          -8
+        ],
+        "matched": false
+      }
+    },
+    {
+      "observed": {
+        "checker": true,
+        "else_inputs": [
+          "p_y",
+          "p_x"
+        ],
+        "initializer_names": [
+          "p_p_x",
+          "p_p_y"
+        ],
+        "input_names": [
+          "p_cond",
+          "p_x",
+          "p_y"
+        ],
+        "node_names": [
+          "p_outer",
+          "p_yes_sub",
+          "p_no_sub"
+        ],
+        "results": [
+          5,
+          5
+        ],
+        "then_inputs": [
+          "p_y",
+          "p_x"
+        ]
+      },
+      "plan": {
+        "else": [
+          "y",
+          "x"
+        ],
+        "initializers": {
+          "p_x": 7,
+          "p_y": 2
+        },
+        "inputs": {
+          "x": 2,
+          "y": 7
+        },
+        "prefix": "p_",
+        "rename_nodes": true,
+        "then": [
+          "p_y",
+          "p_x"
+        ]
+      },
+      "receipt": {
+        "changed_fields": [
+          "then_inputs",
+          "results"
+        ],
+        "changed_roles": [
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 0
+          },
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 1
+          }
+        ],
+        "expected_results": [
+          -5,
+          5
+        ],
+        "matched": false
+      }
+    },
+    {
+      "observed": {
+        "checker": true,
+        "else_inputs": [
+          "p_y",
+          "p_x"
+        ],
+        "initializer_names": [
+          "p_p_x",
+          "p_p_y"
+        ],
+        "input_names": [
+          "p_cond",
+          "p_x",
+          "p_y"
+        ],
+        "node_names": [
+          "p_outer",
+          "p_yes_sub",
+          "p_no_sub"
+        ],
+        "results": [
+          -13,
+          -13
+        ],
+        "then_inputs": [
+          "p_y",
+          "p_x"
+        ]
+      },
+      "plan": {
+        "else": [
+          "y",
+          "x"
+        ],
+        "initializers": {
+          "p_x": 7,
+          "p_y": 2
+        },
+        "inputs": {
+          "x": 9,
+          "y": -4
+        },
+        "prefix": "p_",
+        "rename_nodes": true,
+        "then": [
+          "p_y",
+          "p_x"
+        ]
+      },
+      "receipt": {
+        "changed_fields": [
+          "then_inputs",
+          "results"
+        ],
+        "changed_roles": [
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 0
+          },
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 1
+          }
+        ],
+        "expected_results": [
+          -5,
+          -13
+        ],
+        "matched": false
+      }
+    },
+    {
+      "observed": {
+        "checker": true,
+        "else_inputs": [
+          "p_y",
+          "p_x"
+        ],
+        "initializer_names": [
+          "p_p_x",
+          "p_p_y"
+        ],
+        "input_names": [
+          "p_cond",
+          "p_x",
+          "p_y"
+        ],
+        "node_names": [
+          "p_outer",
+          "p_yes_sub",
+          "p_no_sub"
+        ],
+        "results": [
+          8,
+          8
+        ],
+        "then_inputs": [
+          "p_y",
+          "p_x"
+        ]
+      },
+      "plan": {
+        "else": [
+          "y",
+          "x"
+        ],
+        "initializers": {
+          "p_x": 7,
+          "p_y": 2
+        },
+        "inputs": {
+          "x": 0,
+          "y": 8
+        },
+        "prefix": "p_",
+        "rename_nodes": true,
+        "then": [
+          "p_y",
+          "p_x"
+        ]
+      },
+      "receipt": {
+        "changed_fields": [
+          "then_inputs",
+          "results"
+        ],
+        "changed_roles": [
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 0
+          },
+          {
+            "branch": "then_inputs",
+            "expected": "initializer",
+            "observed": "input",
+            "operand": 1
+          }
+        ],
+        "expected_results": [
+          -5,
+          8
+        ],
+        "matched": false
+      }
+    }
+  ]
+}
