@@ -1,0 +1,535 @@
+{
+  "cases": [
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row1",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "x",
+        null,
+        "y"
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row1",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "x",
+        "y",
+        null
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        null,
+        "x",
+        "y"
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row1"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        null,
+        "y",
+        "x"
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "y",
+        "x",
+        null
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row1"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "y",
+        null,
+        "x"
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row1",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "x",
+        null,
+        "y"
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row1",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "x",
+        "y",
+        null
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        null,
+        "x",
+        "y"
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row1"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        null,
+        "y",
+        "x"
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "y",
+        "x",
+        null
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row1"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "y",
+        null,
+        "x"
+      ],
+      "source_reversed": false
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row1",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "x",
+        null,
+        "y"
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row1",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "x",
+        "y",
+        null
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        null,
+        "x",
+        "y"
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row1"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        null,
+        "y",
+        "x"
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "y",
+        "x",
+        null
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": false,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row1"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "y",
+        null,
+        "x"
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row1",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "x",
+        null,
+        "y"
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row1",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "x",
+        "y",
+        null
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        null,
+        "x",
+        "y"
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row1"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        null,
+        "y",
+        "x"
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row2"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "y",
+        "x",
+        null
+      ],
+      "source_reversed": true
+    },
+    {
+      "group_sort": true,
+      "outcomes": {
+        "join": {
+          "changed_ids": [
+            "row0",
+            "row1"
+          ],
+          "matched": false
+        },
+        "merge": {
+          "changed_ids": [],
+          "matched": true
+        }
+      },
+      "query_order": [
+        "y",
+        null,
+        "x"
+      ],
+      "source_reversed": true
+    }
+  ],
+  "join_mismatch_cases": 24,
+  "merge_mismatch_cases": 0,
+  "pandas": "2.2.3"
+}

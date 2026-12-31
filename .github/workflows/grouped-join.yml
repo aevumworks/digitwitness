@@ -1,0 +1,29 @@
+name: Native grouped null-key join
+on:
+  push:
+    paths: ['.github/workflows/grouped-join.yml','group_join_receipt.py','grouped_join_replay.py','test_group_join_receipt.py','grouped-join-*-observed.json','GROUPED-JOIN-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/grouped-join.yml','group_join_receipt.py','grouped_join_replay.py','test_group_join_receipt.py','grouped-join-*-observed.json','GROUPED-JOIN-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        include:
+          - {version: '2.2.3', report: '223'}
+          - {version: '3.1.2', report: '312'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_group_join_receipt -v
+      - run: python -m pip install numpy==2.3.5 pandas==${{ matrix.version }}
+      - run: |
+          python -B grouped_join_replay.py > actual.json
+          python -c "import json;assert json.load(open('actual.json'))==json.load(open('grouped-join-${{ matrix.report }}-observed.json'))"

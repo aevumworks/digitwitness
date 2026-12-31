@@ -56,3 +56,8 @@ node verify-offline.mjs
 The offline gate refuses unexpected skips; native integration experiments have separate pinned dependencies and workflows. The included trials use synthetic data or previously captured synthetic native outputs, and do not establish performance or correctness outside the declared contract. Keep private source data and local reports private.
 
 [MIT License](LICENSE)
+
+### Grouped null-key left join
+[Keyed-sum receipt](GROUPED-JOIN-RECEIPT.md): independently calculate
+expected integer totals by stable left-row ID. Two actual pandas versions,
+48 MultiIndex join cases rejected, 48 corresponding merge cases accepted.
