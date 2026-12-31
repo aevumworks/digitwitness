@@ -42,3 +42,29 @@ def verify_file(filesystem, path, *, expected_size, expected_sha256):
                     observed_size=size,observed_sha256=h)
     except (OSError,ValueError,KeyError,NotImplementedError):
         return dict(result,status="unavailable")
+
+
+def verify_roster(filesystem, entries):
+    """Check every explicitly approved file; no directory enumeration or retries.
+
+    Validate the entire roster before reading any file. This covers listed
+    files only, not unlisted extras, eventual consistency or atomic delivery.
+    """
+    if type(entries) is not list or not 1<=len(entries)<=128:
+        raise ValueError("1..128 approved files required")
+    seen=set();total=0
+    for entry in entries:
+        if type(entry) is not dict or set(entry)!={"path","size","sha256"}:
+            raise ValueError("explicit file identity, size and hash required")
+        path,size,pin=entry["path"],entry["size"],entry["sha256"]
+        if (type(path) is not str or not path or path in seen or type(size) is not int
+                or not 0<=size<=LIMIT or type(pin) is not str or not PIN.fullmatch(pin)):
+            raise ValueError("invalid or duplicate approved file")
+        seen.add(path);total+=size
+    if total>128*1024*1024:
+        raise ValueError("approved roster exceeds read budget")
+    rows=[dict(path=e["path"],**verify_file(filesystem,e["path"],expected_size=e["size"],
+                                          expected_sha256=e["sha256"])) for e in entries]
+    counts={status:sum(r["status"]==status for r in rows)
+            for status in ("match","different","missing","unavailable")}
+    return {"all_match":counts["match"]==len(rows),"counts":counts,"files":rows}

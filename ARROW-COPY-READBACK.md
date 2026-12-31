@@ -33,3 +33,20 @@ Replay with PyArrow installed:
 ```sh
 python -B arrow_copy_readback_replay.py
 ```
+
+## Approved partition roster
+
+`verify_roster(filesystem, entries)` checks an entire independently approved
+list of up to 128 exact paths (path, size, SHA-256), with 128 MiB total approved
+size. It validates every entry before the first read; duplicate or malformed
+entries fail preflight. It does not list unapproved paths or establish absence
+of extras. A successful receipt has `all_match=true`.
+
+Independent native directory-copy experiment: four actual locally generated
+Parquet partitions; 8 directory copies per version, threading on/off, four
+destination cases. Both PyArrow versions returned success on every copy.
+Only two directories per version delivered all four exactly. Six per version
+had one missing or changed file; two of those were injected close errors and
+the other four deliberate short/changed destination controls. The readback
+identified every file correctly (64 file checks total) with no remote service.
+Run `python -B arrow_copy_roster_replay.py` with PyArrow installed.

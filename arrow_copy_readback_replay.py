@@ -36,29 +36,34 @@ class Dest(fs.FileSystemHandler):
         s=Sink(self,path);self.sinks.append(s);return pa.PythonFile(s,mode="w")
     def open_append_stream(self,*a):raise NotImplementedError
 
-rows=[]
-with tempfile.TemporaryDirectory() as d:
-    p=Path(d)/"source.txt";p.write_bytes(b"synthetic delivery")
-    pin=hashlib.sha256(p.read_bytes()).hexdigest()
-    for mode in ("ok","close","short","changed"):
-     for threads in (False,True):
-      for chunk in (1,3,8):
-       h=Dest(mode);dst=fs.PyFileSystem(h);error=None
-       try:fs.copy_files(str(p),"received.txt",source_filesystem=fs.LocalFileSystem(),destination_filesystem=dst,use_threads=threads,chunk_size=chunk)
-       except Exception as e:error=type(e).__name__
-       receipt=verify_file(dst,"received.txt",expected_size=len(p.read_bytes()),expected_sha256=pin)
-       actual=h.saved.get("received.txt")==p.read_bytes()
-       if (receipt["status"]=="match")!=actual:
-        raise AssertionError("read-back differs from fixture evidence")
-       rows.append({"mode":mode,"threads":threads,"chunk":chunk,"returned":error is None,
-                    "error":error,"closes":h.closes,"committed_exact":actual,"readback":receipt["status"]})
-    local=fs.LocalFileSystem()
-    before=p.read_bytes()
-    normal=verify_file(local,str(p),expected_size=len(before),expected_sha256=pin)
-    wrong=verify_file(local,str(p),expected_size=len(before),expected_sha256="0"*64)
-    absent=verify_file(local,str(Path(d)/"absent.txt"),expected_size=len(before),expected_sha256=pin)
-    invalid=verify_file(local,d,expected_size=len(before),expected_sha256=pin)
-    controls={"local":normal["status"],"wrong_hash":wrong["status"],"missing":absent["status"],
-              "directory":invalid["status"],"source_unchanged":before==p.read_bytes()}
-    assert controls=={"local":"match","wrong_hash":"different","missing":"missing","directory":"unavailable","source_unchanged":True}
-print(json.dumps({"version":pa.__version__,"cases":rows,"controls":controls},sort_keys=True))
+def main():
+    rows=[]
+    with tempfile.TemporaryDirectory() as d:
+        p=Path(d)/"source.txt";p.write_bytes(b"synthetic delivery")
+        pin=hashlib.sha256(p.read_bytes()).hexdigest()
+        for mode in ("ok","close","short","changed"):
+         for threads in (False,True):
+          for chunk in (1,3,8):
+           h=Dest(mode);dst=fs.PyFileSystem(h);error=None
+           try:fs.copy_files(str(p),"received.txt",source_filesystem=fs.LocalFileSystem(),destination_filesystem=dst,use_threads=threads,chunk_size=chunk)
+           except Exception as e:error=type(e).__name__
+           receipt=verify_file(dst,"received.txt",expected_size=len(p.read_bytes()),expected_sha256=pin)
+           actual=h.saved.get("received.txt")==p.read_bytes()
+           if (receipt["status"]=="match")!=actual:
+            raise AssertionError("read-back differs from fixture evidence")
+           rows.append({"mode":mode,"threads":threads,"chunk":chunk,"returned":error is None,
+                        "error":error,"closes":h.closes,"committed_exact":actual,"readback":receipt["status"]})
+        local=fs.LocalFileSystem()
+        before=p.read_bytes()
+        normal=verify_file(local,str(p),expected_size=len(before),expected_sha256=pin)
+        wrong=verify_file(local,str(p),expected_size=len(before),expected_sha256="0"*64)
+        absent=verify_file(local,str(Path(d)/"absent.txt"),expected_size=len(before),expected_sha256=pin)
+        invalid=verify_file(local,d,expected_size=len(before),expected_sha256=pin)
+        controls={"local":normal["status"],"wrong_hash":wrong["status"],"missing":absent["status"],
+                  "directory":invalid["status"],"source_unchanged":before==p.read_bytes()}
+        assert controls=={"local":"match","wrong_hash":"different","missing":"missing","directory":"unavailable","source_unchanged":True}
+    print(json.dumps({"version":pa.__version__,"cases":rows,"controls":controls},sort_keys=True))
+
+
+if __name__=="__main__":
+    main()

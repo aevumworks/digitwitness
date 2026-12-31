@@ -1,9 +1,9 @@
 name: Native Arrow copy readback
 on:
   push:
-    paths: ['arrow_copy_readback*.py','arrow-copy-readback-*-observed.json','.github/workflows/arrow-copy-readback.yml']
+    paths: ['arrow_copy_readback*.py','arrow-copy-readback-*-observed.json','arrow-copy-roster-*-observed.json','arrow_copy_roster_replay.py','test_arrow_copy_roster.py','.github/workflows/arrow-copy-readback.yml']
   pull_request:
-    paths: ['arrow_copy_readback*.py','arrow-copy-readback-*-observed.json','.github/workflows/arrow-copy-readback.yml']
+    paths: ['arrow_copy_readback*.py','arrow-copy-readback-*-observed.json','arrow-copy-roster-*-observed.json','arrow_copy_roster_replay.py','test_arrow_copy_roster.py','.github/workflows/arrow-copy-readback.yml']
 permissions:
   contents: read
 jobs:
@@ -27,3 +27,6 @@ jobs:
       - run: |
           python -B arrow_copy_readback_replay.py > actual.json
           cmp actual.json arrow-copy-readback-${{ matrix.capture }}-observed.json
+          python -B arrow_copy_roster_replay.py > roster.json
+          cmp roster.json arrow-copy-roster-${{ matrix.capture }}-observed.json
+          python -S -B -m unittest test_arrow_copy_roster
