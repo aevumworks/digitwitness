@@ -1,0 +1,29 @@
+name: Native stem-series preflight
+on:
+  push:
+    paths: ['stem_preflight.py','stem_preflight_replay.py','stem-preflight-*-observed.json','.github/workflows/stem-preflight.yml']
+  pull_request:
+    paths: ['stem_preflight.py','stem_preflight_replay.py','stem-preflight-*-observed.json','.github/workflows/stem-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - matplotlib: '3.10.8'
+            capture: '3108'
+          - matplotlib: '3.11.2'
+            capture: '3112'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 matplotlib==${{ matrix.matplotlib }}
+      - run: |
+          python -B stem_preflight_replay.py > actual.json
+          cmp actual.json stem-preflight-${{ matrix.capture }}-observed.json
