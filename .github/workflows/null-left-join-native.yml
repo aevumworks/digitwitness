@@ -1,0 +1,29 @@
+name: Native nullable left join pair identity
+on:
+  push:
+    paths: ['.github/workflows/null-left-join-native.yml','left_join_pair_receipt.py','null_left_join_replay.py','test_left_join_pair_receipt.py','null-left-join-*-observed.json','NULL-LEFT-JOIN-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/null-left-join-native.yml','left_join_pair_receipt.py','null_left_join_replay.py','test_left_join_pair_receipt.py','null-left-join-*-observed.json','NULL-LEFT-JOIN-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '2.2.3', tag: '223'}
+          - {version: '3.1.2', tag: '312'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -O -m unittest test_left_join_pair_receipt
+      - run: python -m pip install numpy==2.3.5 pandas==${{ matrix.version }}
+      - run: |
+          python -B null_left_join_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('null-left-join-${{ matrix.tag }}-observed.json'))"

@@ -68,3 +68,5 @@ and incorrect approval pin. No dependency, no producer invocation,
 no source changes. [Observed replay](grouped-join-trial-observed.json).
 Generate native captures separately via `python -B grouped_join_replay.py
 --capture` with the relevant installed version.
+
+For unaggregated one-to-many joins, see [nullable left join row-pair identity](NULL-LEFT-JOIN-RECEIPT.md). It independently checks source ID pairs, including duplicate-key multiplicity and null-key matching.

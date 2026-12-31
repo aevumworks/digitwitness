@@ -60,3 +60,5 @@ examples/arrow-snapshot-captured.json -text
 /hdf5-file-*-observed.json -text
 
 /onnx-branch-*-observed.json -text
+
+/null-left-join-*-observed.json -text
