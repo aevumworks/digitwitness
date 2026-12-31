@@ -54,3 +54,25 @@ python -S -B concat_snapshot_receipt.py approved.json observed.json --plan-sha25
 ```
 Exit 0 match, 1 discrepancy, 2 invalid or unavailable evidence.
 A wrong intended slot and an unintended modified guard are distinct reports.
+
+## Practical 1-D adapter
+
+For ordinary bounded native int32/int64/float64 vectors with a writable,
+non-overlapping output view, `concat_snapshot_adapter.concatenate_snapshot(parts,out)`
+copies the input segments that NumPy conservatively reports may overlap
+the output before sending them to concatenate. Non-overlapping segments
+can be reused without copying. Inputs must have the same dtype and the
+total segment length must match the output. Bad shape/dtype is rejected
+before writes. This is not a general transaction, concurrent-mutation
+protection, arbitrary-stride buffer certification or dtype converter.
+
+The optional actual NumPy replay checks 486 combinations of the earlier
+1-D cases, including the complete backing buffer and return identity:
+```sh
+python -B concat_snapshot_adapter_replay.py
+python -B -m unittest test_concat_snapshot_adapter
+```
+
+In the local NumPy 2.3.5 run all 486 results, guards and output identities
+matched. The hosted version matrix also reruns the adapter tests; do not
+infer performance or support for every kind of ndarray from these cases.
