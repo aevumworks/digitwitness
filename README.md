@@ -20,6 +20,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
+| A safe Arrow cast silently loses numeric precision | `python -S -B -m unittest test_arrow_float_narrowing_receipt` | [Exact float-narrowing receipt](ARROW-FLOAT-NARROWING-RECEIPT.md) |
 | Empty Arrow projection loses logical rows | `python -S -B -m unittest test_arrow_empty_projection_receipt` | [Zero-column IPC cardinality](ARROW-EMPTY-PROJECTION-RECEIPT.md) |
 | A chart batch hides wrong colors, masked values or rotated labels | `python -S -B try_visual_chart_review.py` | [Combined chart artist gate](VISUAL-CHART-REVIEW.md) |
 | A joined CSV has the right count but wrong source records | `python -S -B csv_left_join_trial.py` | [Two-source CSV join receipt](NULL-LEFT-JOIN-RECEIPT.md#apply-directly-to-two-source-csvs-and-a-delivered-join-csv) |

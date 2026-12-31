@@ -1,0 +1,90 @@
+{
+  "inputs_unchanged": true,
+  "ipc_cases": [
+    {
+      "case": "lossless_required",
+      "exit": 1
+    },
+    {
+      "case": "rounding_explicit",
+      "exit": 0
+    },
+    {
+      "case": "wrong_zero_sign",
+      "exit": 1
+    },
+    {
+      "case": "renamed",
+      "exit": 1
+    },
+    {
+      "case": "wrong_type",
+      "exit": 2
+    },
+    {
+      "case": "wrong_pin",
+      "exit": 2
+    },
+    {
+      "case": "exact",
+      "exit": 0
+    }
+  ],
+  "native_observations": [
+    {
+      "allow_float_truncate": false,
+      "allow_rounding": false,
+      "count_matches": true,
+      "matched": false,
+      "precision_loss_rows": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "received_rows": 18,
+      "source_rows": 18,
+      "wrong_binary32_rows": []
+    },
+    {
+      "allow_float_truncate": true,
+      "allow_rounding": true,
+      "count_matches": true,
+      "matched": true,
+      "precision_loss_rows": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "received_rows": 18,
+      "source_rows": 18,
+      "wrong_binary32_rows": []
+    }
+  ],
+  "pyarrow": "27.0.0",
+  "stress": [
+    {
+      "allow_float_truncate": false,
+      "loss_count": 4094,
+      "loss_index_sha256": "84dc212076ef905b1e764aa9e6b88d31d7d9facf53c433eaab8fef16354ee10e",
+      "rows": 8192,
+      "wrong_rounding_count": 0
+    },
+    {
+      "allow_float_truncate": true,
+      "loss_count": 4094,
+      "loss_index_sha256": "84dc212076ef905b1e764aa9e6b88d31d7d9facf53c433eaab8fef16354ee10e",
+      "rows": 8192,
+      "wrong_rounding_count": 0
+    }
+  ]
+}

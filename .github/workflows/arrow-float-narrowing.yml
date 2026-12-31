@@ -1,0 +1,29 @@
+name: Native Arrow float-narrowing receipt
+on:
+  push:
+    paths: ['.github/workflows/arrow-float-narrowing.yml','arrow_float_narrowing*.py','test_arrow_float_narrowing_receipt.py','arrow-float-narrowing-*-observed.json','ARROW-FLOAT-NARROWING-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/arrow-float-narrowing.yml','arrow_float_narrowing*.py','test_arrow_float_narrowing_receipt.py','arrow-float-narrowing-*-observed.json','ARROW-FLOAT-NARROWING-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '25.0.1', tag: '2501'}
+          - {version: '27.0.0', tag: '2700'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_arrow_float_narrowing_receipt
+      - run: python -m pip install pyarrow==${{ matrix.version }} numpy==2.3.5
+      - run: |
+          python -B arrow_float_narrowing_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('arrow-float-narrowing-${{ matrix.tag }}-observed.json'))"
