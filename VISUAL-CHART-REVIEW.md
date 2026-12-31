@@ -38,3 +38,25 @@ independent controls pass; six CLI calls per version cover reordered,
 missing, stale-pin and duplicate evidence, original input bytes unchanged.
 No external services or real datasets. Run the dependency-free tests with
 `python -S -B -m unittest test_visual_chart_review`.
+
+## Replay two actual native captures without Matplotlib
+
+```sh
+python -S -B try_visual_chart_review.py
+```
+
+This command checks two SHA-pinned captures of the actual Matplotlib 3.11.0
+and 3.11.2 artists (original bad charts and controlled charts), with the
+separate source intent preserved. It writes temporary JSON and invokes the
+actual public review CLI, not precomputed verdicts. Floating-point artist
+coordinates are recorded to nine decimal places; the receipt retains its
+declared comparison tolerances. No drawing, Matplotlib or NumPy is needed
+for the replay.
+
+Twenty CLI outcomes: four matching controls including reordered charts,
+ten discrepancies including isolated errors for each of the three chart
+kinds and missing chart IDs, six unavailable results for stale approval,
+duplicate IDs or wrong chart kind. Both native capture files and all
+temporary inputs remain unchanged. The trial record is
+`visual-chart-trial-observed.json`; generate the native captures separately
+using `python -B visual_chart_native_trial.py --capture`.

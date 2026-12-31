@@ -20,7 +20,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
-| A chart batch hides wrong colors, masked values or rotated labels | `python -S -B -m unittest test_visual_chart_review` | [Combined chart artist gate](VISUAL-CHART-REVIEW.md) |
+| A chart batch hides wrong colors, masked values or rotated labels | `python -S -B try_visual_chart_review.py` | [Combined chart artist gate](VISUAL-CHART-REVIEW.md) |
 | A joined CSV has the right count but wrong source records | `python -S -B csv_left_join_trial.py` | [Two-source CSV join receipt](NULL-LEFT-JOIN-RECEIPT.md#apply-directly-to-two-source-csvs-and-a-delivered-join-csv) |
 | Histogram counts match but stacked bars move or invert | `python -S -B try_stacked_histogram.py` | [Stacked histogram geometry receipt](STACKED-HISTOGRAM-RECEIPT.md) |
 | Streamgraph thickness matches but baseline shifts | `python -S -B -m unittest test_weighted_wiggle_receipt` | [Weighted-wiggle band receipt](WEIGHTED-WIGGLE-RECEIPT.md) |

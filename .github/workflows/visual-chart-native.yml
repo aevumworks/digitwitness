@@ -1,9 +1,9 @@
 name: Native combined chart artist review
 on:
   push:
-    paths: ['.github/workflows/visual-chart-native.yml','visual_chart_review.py','visual_chart_native_trial.py','test_visual_chart_review.py','visual-chart-*-observed.json','VISUAL-CHART-REVIEW.md']
+    paths: ['.github/workflows/visual-chart-native.yml','visual_chart_review.py','visual_chart_native_trial.py','test_visual_chart_review.py','visual-chart-*-observed.json','visual-chart-*-captured.json','try_visual_chart_review.py','test_try_visual_chart_review.py','VISUAL-CHART-REVIEW.md']
   pull_request:
-    paths: ['.github/workflows/visual-chart-native.yml','visual_chart_review.py','visual_chart_native_trial.py','test_visual_chart_review.py','visual-chart-*-observed.json','VISUAL-CHART-REVIEW.md']
+    paths: ['.github/workflows/visual-chart-native.yml','visual_chart_review.py','visual_chart_native_trial.py','test_visual_chart_review.py','visual-chart-*-observed.json','visual-chart-*-captured.json','try_visual_chart_review.py','test_try_visual_chart_review.py','VISUAL-CHART-REVIEW.md']
 permissions:
   contents: read
 jobs:
@@ -22,8 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -O -m unittest test_visual_chart_review
+      - run: python -S -B -O -m unittest test_visual_chart_review test_try_visual_chart_review
       - run: python -m pip install numpy==2.3.5 matplotlib==${{ matrix.version }}
       - run: |
           python -B visual_chart_native_trial.py > actual.json
           python -c "import json; assert json.load(open('actual.json'))==json.load(open('visual-chart-${{ matrix.tag }}-observed.json'))"
+      - run: |
+          python -B visual_chart_native_trial.py --capture > captured.json
+          python -c "import json; assert json.load(open('captured.json'))==json.load(open('visual-chart-${{ matrix.tag }}-captured.json'))"

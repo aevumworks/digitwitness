@@ -1,7 +1,7 @@
 """Actual Matplotlib artist capture, separate approved plan and read-only gate."""
 import json,hashlib,subprocess,sys,tempfile
 from pathlib import Path
-def replay():
+def replay(capture_only=False):
     import matplotlib
     matplotlib.use("Agg")
     import numpy as np
@@ -46,6 +46,13 @@ def replay():
         finally:plt.close(f)
         return result
     good=capture(True);bad=capture(False)
+    if capture_only:
+        def canonical(value):
+            if type(value) is float:return round(value,9)
+            if isinstance(value,list):return [canonical(x) for x in value]
+            if isinstance(value,dict):return {k:canonical(v) for k,v in value.items()}
+            return value
+        return canonical({"matplotlib":matplotlib.__version__,"plan":plan,"good":good,"bad":bad})
     with tempfile.TemporaryDirectory() as d:
         root=Path(d)/"报告 验收";root.mkdir();p=root/"approved.json";o=root/"observed.json"
         raw=json.dumps(plan,sort_keys=True).encode();p.write_bytes(raw);pin=hashlib.sha256(raw).hexdigest()
@@ -62,4 +69,7 @@ def replay():
                          "bad_ids":None if r is None else [x["id"] for x in r["rows"] if not x["receipt"]["accepted"]],
                          "missing_ids":None if r is None else r["missing_ids"],"inputs_unchanged":True})
     return {"matplotlib":matplotlib.__version__,"rows":rows}
-if __name__=="__main__":print(json.dumps(replay(),sort_keys=True))
+if __name__=="__main__":
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--capture",action="store_true");a=p.parse_args()
+    print(json.dumps(replay(capture_only=a.capture),sort_keys=True))
