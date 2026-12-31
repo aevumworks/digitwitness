@@ -1,0 +1,188 @@
+{
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "rows": [
+    {
+      "n": 100000,
+      "columns": 1,
+      "density": 0.05,
+      "selected": 5047,
+      "direct_ns": 158104.0,
+      "shared_ns": 124297.5,
+      "direct_peak": 40808,
+      "shared_peak": 81120
+    },
+    {
+      "n": 100000,
+      "columns": 1,
+      "density": 0.5,
+      "selected": 50323,
+      "direct_ns": 898776.0,
+      "shared_ns": 169601.5,
+      "direct_peak": 403016,
+      "shared_peak": 805536
+    },
+    {
+      "n": 100000,
+      "columns": 1,
+      "density": 0.95,
+      "selected": 94974,
+      "direct_ns": 312453.5,
+      "shared_ns": 652257.5,
+      "direct_peak": 760224,
+      "shared_peak": 1519952
+    },
+    {
+      "n": 100000,
+      "columns": 4,
+      "density": 0.05,
+      "selected": 5026,
+      "direct_ns": 1175972.5,
+      "shared_ns": 198740.0,
+      "direct_peak": 121376,
+      "shared_peak": 161488
+    },
+    {
+      "n": 100000,
+      "columns": 4,
+      "density": 0.5,
+      "selected": 50137,
+      "direct_ns": 5756508.0,
+      "shared_ns": 349061.0,
+      "direct_peak": 1204040,
+      "shared_peak": 1605040
+    },
+    {
+      "n": 100000,
+      "columns": 4,
+      "density": 0.95,
+      "selected": 94937,
+      "direct_ns": 2502164.0,
+      "shared_ns": 1381078.5,
+      "direct_peak": 2279240,
+      "shared_peak": 3038640
+    },
+    {
+      "n": 100000,
+      "columns": 16,
+      "density": 0.05,
+      "selected": 4980,
+      "direct_ns": 4155442.0,
+      "shared_ns": 460436.0,
+      "direct_peak": 480224,
+      "shared_peak": 519984
+    },
+    {
+      "n": 100000,
+      "columns": 16,
+      "density": 0.5,
+      "selected": 49926,
+      "direct_ns": 22197389.5,
+      "shared_ns": 5803481.0,
+      "direct_peak": 4795040,
+      "shared_peak": 5194368
+    },
+    {
+      "n": 100000,
+      "columns": 16,
+      "density": 0.95,
+      "selected": 95012,
+      "direct_ns": 12597083.0,
+      "shared_ns": 6974974.5,
+      "direct_peak": 9123296,
+      "shared_peak": 9883312
+    },
+    {
+      "n": 1000000,
+      "columns": 1,
+      "density": 0.05,
+      "selected": 49813,
+      "direct_ns": 3269839.0,
+      "shared_ns": 1679060.5,
+      "direct_peak": 398936,
+      "shared_peak": 797376
+    },
+    {
+      "n": 1000000,
+      "columns": 1,
+      "density": 0.5,
+      "selected": 501375,
+      "direct_ns": 15477990.5,
+      "shared_ns": 3783452.0,
+      "direct_peak": 4011432,
+      "shared_peak": 8022368
+    },
+    {
+      "n": 1000000,
+      "columns": 1,
+      "density": 0.95,
+      "selected": 950043,
+      "direct_ns": 1862144.5,
+      "shared_ns": 4078791.5,
+      "direct_peak": 7600776,
+      "shared_peak": 15201056
+    },
+    {
+      "n": 1000000,
+      "columns": 4,
+      "density": 0.05,
+      "selected": 49682,
+      "direct_ns": 14534441.0,
+      "shared_ns": 4920457.5,
+      "direct_peak": 1193120,
+      "shared_peak": 1590480
+    },
+    {
+      "n": 1000000,
+      "columns": 4,
+      "density": 0.5,
+      "selected": 499914,
+      "direct_ns": 52382175.0,
+      "shared_ns": 13523689.5,
+      "direct_peak": 11998688,
+      "shared_peak": 15997904
+    },
+    {
+      "n": 1000000,
+      "columns": 4,
+      "density": 0.95,
+      "selected": 950031,
+      "direct_ns": 24561881.5,
+      "shared_ns": 24859523.0,
+      "direct_peak": 22801496,
+      "shared_peak": 30401648
+    },
+    {
+      "n": 1000000,
+      "columns": 16,
+      "density": 0.05,
+      "selected": 50020,
+      "direct_ns": 58651021.0,
+      "shared_ns": 15346515.5,
+      "direct_peak": 4804064,
+      "shared_peak": 5204144
+    },
+    {
+      "n": 1000000,
+      "columns": 16,
+      "density": 0.5,
+      "selected": 500644,
+      "direct_ns": 236796661.0,
+      "shared_ns": 50027415.5,
+      "direct_peak": 48063968,
+      "shared_peak": 52069040
+    },
+    {
+      "n": 1000000,
+      "columns": 16,
+      "density": 0.95,
+      "selected": 950046,
+      "direct_ns": 87684735.5,
+      "shared_ns": 80917828.0,
+      "direct_peak": 91206560,
+      "shared_peak": 98806848
+    }
+  ]
+}

@@ -35,8 +35,39 @@ are local Linux x86-64 Python 3.12 timings; hardware and contention were
 not controlled. No general threshold is justified. If memory is constrained,
 prefer direct masking; otherwise measure both on your actual distribution,
 including index construction, before changing a hot path. A mask reused
-across columns may justify amortizing index creation, but that case is not
-measured here. No multidimensional, object-dtype, assignment or broad
+across columns may justify amortizing index creation; see the separate
+follow-up below. No multidimensional, object-dtype, assignment or broad
 performance equivalence is asserted.
 
 Raw results: [2.3.5](numpy-235.json), [2.6.0](numpy-260.json).
+
+
+## Follow-up: reuse the same index for multiple columns
+
+```sh
+python studies/mask-selection/reuse.py
+```
+
+Two NumPy versions, 18 cases each: 100,000/1,000,000 rows,
+1/4/16 aligned numeric columns (alternating float64/int32), three random
+mask densities. Direct and shared-index results must match byte-for-byte for
+every column, with shape and dtype verified. Six alternating-order timed
+repetitions include creation of the index once per batch; all outputs are
+retained until timing ends. Separate incremental traced peaks include all
+result arrays. Inputs are already available and not included in memory peaks.
+
+| Version | 1M rows, 50% mask | direct/shared time | direct/shared peak bytes |
+|---|---|---:|---:|
+| 2.3.5 | 1 column | 4.09x | 4,011,432 / 8,022,368 |
+| 2.3.5 | 16 columns | 4.73x | 48,063,968 / 52,069,040 |
+| 2.6.0 | 1 column | 2.55x | 4,011,432 / 8,022,368 |
+| 2.6.0 | 16 columns | 4.42x | 48,063,968 / 52,069,040 |
+
+Here the additional roughly 4 MB index costs about 8.3% of retained
+16-column outputs, rather than about 100% for one float64 column.
+This is useful when multiple columns share an explicitly identical row mask.
+It does not justify reusing an index across distinct masks or different row
+orders. These local medians are not guarantees; rerun on actual hardware
+and workload, including allocation constraints.
+
+Raw follow-up results: [2.3.5](reuse-235.json), [2.6.0](reuse-260.json).
