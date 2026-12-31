@@ -20,6 +20,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
+| Directed route and quoted cost disagree | `python -S -B -m unittest test_directed_route_receipt` | [Directed route receipt](DIRECTED-ROUTE-RECEIPT.md) |
 | Identical graph values produce different shortest paths | `python -S -B -m unittest test_shortest_path_receipt` | [Shortest-path receipt](SHORTEST-PATH-RECEIPT.md) |
 | A serialized duration silently changes units | `python -S -B try_duration_unit.py` | [Duration-unit receipt](DURATION-UNIT-RECEIPT.md) |
 | A safe Arrow cast silently loses numeric precision | `python -S -B -m unittest test_arrow_float_narrowing_receipt` | [Exact float-narrowing receipt](ARROW-FLOAT-NARROWING-RECEIPT.md) |
