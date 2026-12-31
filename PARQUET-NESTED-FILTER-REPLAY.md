@@ -33,3 +33,30 @@ Run `python -S -B -m unittest test_parquet_nested_filter_replay` for the
 independent controls. With either pinned PyArrow version installed,
 `python -B parquet_nested_filter_replay.py` regenerates the corresponding
 observations.
+
+## Apply to an approved Parquet file
+
+Prepare an independently retained source SHA-256, explicit conjunction
+and expected ordered integer row IDs in a pinned JSON plan. For example:
+
+```json
+{"source_sha256":"<64 lowercase hex digits>","id_column":"rid","clauses":[{"field":["record","id"],"op":"==","value":1}],"expected_ids":[0,4]}
+```
+
+A field array is a struct path; a string such as `"record.id"` is a literal
+top-level name. The file reader uses one explicitly nested filter list,
+verifies the source and approval digests, and checks exact row ID order,
+missing, unexpected and duplicate IDs. Selected integer or string
+comparisons and homogeneous membership values are supported, not arbitrary
+SQL/expressions. The ID column must be a nonnegative, nonnull int64 in
+the observed result. Limit: trusted settled file, 32 MiB source, 100,000
+source rows, 1 MiB plan. No source or plan modification.
+
+```sh
+python -B parquet_nested_filter_file_review.py source.parquet approved.json --require-approved-sha256 APPROVED_PLAN_SHA256
+```
+
+Exit 0 matches, 1 differs, 2 no usable evidence. A valid empty selection
+is distinct from a missing field or wrong approval. Native tests use actual
+Parquet files with both literal and nested fields, correct empty selection,
+same-count wrong order and wrong IDs, stale plan and absent struct field.
