@@ -1,0 +1,30 @@
+name: Native filtered ROWS count
+on:
+  push:
+    paths: ['filtered_rows_count.py','duckdb_filtered_rows_replay.py','test_filtered_rows_count.py','duckdb-filtered-rows-*-observed.json','.github/workflows/duckdb-filtered-rows.yml']
+  pull_request:
+    paths: ['filtered_rows_count.py','duckdb_filtered_rows_replay.py','test_filtered_rows_count.py','duckdb-filtered-rows-*-observed.json','.github/workflows/duckdb-filtered-rows.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - version: '1.5.6'
+            capture: '156'
+          - version: '2.0.1'
+            capture: '201'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install duckdb==${{ matrix.version }}
+      - run: |
+          python -B duckdb_filtered_rows_replay.py > actual.json
+          cmp actual.json duckdb-filtered-rows-${{ matrix.capture }}-observed.json
+          python -S -B -m unittest test_filtered_rows_count
