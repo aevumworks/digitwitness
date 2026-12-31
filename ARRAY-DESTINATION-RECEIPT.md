@@ -44,7 +44,7 @@ to serialize distributed writes, nor an upstream fix or incidence estimate.
 
 ```sh
 python -B dask_destination_replay.py --summary
-python -B -m unittest test_array_destination_receipt
+python -B -m unittest test_array_destination_receipt array_destination_native_checks
 ```
 
 Recorded deterministic report digests:
