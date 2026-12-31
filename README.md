@@ -24,6 +24,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 | Streamgraph thickness matches but baseline shifts | `python -S -B -m unittest test_weighted_wiggle_receipt` | [Weighted-wiggle band receipt](WEIGHTED-WIGGLE-RECEIPT.md) |
 | In-place array output has the right identity but wrong values | `python -S -B -m unittest test_concat_snapshot_receipt` | [Snapshot output receipt](CONCAT-SNAPSHOT-RECEIPT.md) |
 | Boolean slice admits a mode without enough valid rows | `python -S -B -m unittest test_boolean_mode_receipt` | [Boolean mode receipt](BOOLEAN-MODE-RECEIPT.md) |
+| A later same-named column binds to old inputs | `python -S -B -m unittest test_rebound_column_receipt` | [Rebound column membership](REBOUND-COLUMN-RECEIPT.md) |
 | Missing polar bars become zero or shift angle | `python -S -B -m unittest test_polar_bar_receipt` | [Polar bar identity](POLAR-BAR-RECEIPT.md) |
 | Fixed-scale decimal rounding changes exact amounts | `python -S -B -m unittest test_decimal_round_receipt` | [Fixed-scale decimal receipt](DECIMAL-ROUND-RECEIPT.md) |
 | Sorted insertion changes across chunk boundaries | `python -S -B -m unittest test_chunk_search_receipt` | [Chunk insertion receipt](CHUNK-SEARCH-RECEIPT.md) |

@@ -1,0 +1,236 @@
+{
+  "counts": {
+    "default": {
+      "calls": 216,
+      "equal_count_wrong": 20,
+      "extra": 40,
+      "missing": 124,
+      "wrong": 136
+    },
+    "distinct_alias": {
+      "calls": 216,
+      "equal_count_wrong": 0,
+      "extra": 0,
+      "missing": 0,
+      "wrong": 0
+    },
+    "no_join_order": {
+      "calls": 216,
+      "equal_count_wrong": 0,
+      "extra": 0,
+      "missing": 0,
+      "wrong": 0
+    }
+  },
+  "examples": [
+    {
+      "expected": [
+        [
+          2,
+          8,
+          8
+        ]
+      ],
+      "observed": [
+        [
+          1,
+          null,
+          0
+        ],
+        [
+          2,
+          8,
+          8
+        ]
+      ],
+      "plan": {
+        "notes": [
+          2
+        ],
+        "orders": [
+          {
+            "id": 1,
+            "status": 0
+          },
+          {
+            "id": 2,
+            "status": 8
+          }
+        ],
+        "shipments": [
+          {
+            "id": 2,
+            "status": 8
+          }
+        ],
+        "wanted": [
+          {
+            "expected": 0,
+            "id": 1
+          },
+          {
+            "expected": 8,
+            "id": 2
+          }
+        ]
+      }
+    },
+    {
+      "expected": [
+        [
+          2,
+          8,
+          8
+        ]
+      ],
+      "observed": [
+        [
+          1,
+          null,
+          0
+        ]
+      ],
+      "plan": {
+        "notes": [
+          2
+        ],
+        "orders": [
+          {
+            "id": 1,
+            "status": 0
+          },
+          {
+            "id": 2,
+            "status": 9
+          }
+        ],
+        "shipments": [
+          {
+            "id": 2,
+            "status": 8
+          }
+        ],
+        "wanted": [
+          {
+            "expected": 0,
+            "id": 1
+          },
+          {
+            "expected": 8,
+            "id": 2
+          }
+        ]
+      }
+    },
+    {
+      "expected": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          8,
+          8
+        ]
+      ],
+      "observed": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "plan": {
+        "notes": [
+          2
+        ],
+        "orders": [
+          {
+            "id": 1,
+            "status": 0
+          },
+          {
+            "id": 2,
+            "status": 9
+          }
+        ],
+        "shipments": [
+          {
+            "id": 1,
+            "status": 0
+          },
+          {
+            "id": 2,
+            "status": 8
+          }
+        ],
+        "wanted": [
+          {
+            "expected": 0,
+            "id": 1
+          },
+          {
+            "expected": 8,
+            "id": 2
+          }
+        ]
+      }
+    },
+    {
+      "expected": [
+        [
+          2,
+          8,
+          8
+        ]
+      ],
+      "observed": [
+        [
+          1,
+          null,
+          0
+        ],
+        [
+          2,
+          8,
+          8
+        ]
+      ],
+      "plan": {
+        "notes": [
+          1,
+          2
+        ],
+        "orders": [
+          {
+            "id": 1,
+            "status": 0
+          },
+          {
+            "id": 2,
+            "status": 8
+          }
+        ],
+        "shipments": [
+          {
+            "id": 2,
+            "status": 8
+          }
+        ],
+        "wanted": [
+          {
+            "expected": 0,
+            "id": 1
+          },
+          {
+            "expected": 8,
+            "id": 2
+          }
+        ]
+      }
+    }
+  ],
+  "polars": "2.2.0"
+}

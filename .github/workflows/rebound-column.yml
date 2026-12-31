@@ -1,0 +1,31 @@
+name: Native rebound-column membership receipt
+on:
+  push:
+    paths: ['.github/workflows/rebound-column.yml','rebound_column*.py','test_rebound_column_receipt.py','rebound-column-*-observed.json','REBOUND-COLUMN-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/rebound-column.yml','rebound_column*.py','test_rebound_column_receipt.py','rebound-column-*-observed.json','REBOUND-COLUMN-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - polars: '2.1.0'
+            tag: '210'
+          - polars: '2.2.0'
+            tag: '220'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_rebound_column_receipt
+      - run: python -m pip install polars==${{ matrix.polars }}
+      - run: |
+          POLARS_MAX_THREADS=2 python -B rebound_column_replay.py > observed.json
+          python -c "import json;assert json.load(open('observed.json'))==json.load(open('rebound-column-${{ matrix.tag }}-observed.json'))"
