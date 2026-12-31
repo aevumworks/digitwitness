@@ -20,6 +20,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
+| Literal replacement changes unapproved text | `python -S -B literal_replace_receipt.py --help` | [Literal replacement receipt](LITERAL-REPLACE-RECEIPT.md) |
 | Group totals match, but members differ | `python -S -B try_group_delivery.py` | [Membership receipt](REFERENCE.md#verify-the-members-not-just-the-sums) |
 | Missing categories look like zero totals | `python -S -B try_categorical_roster.py` | [Category roster](CATEGORICAL-ROSTER-RECEIPT.md) |
 | Integer IDs round in array comparisons | `python -S -B try_npy_membership.py` | [Actual NPY files](REFERENCE.md#verify-actual-npy-artifacts-without-numpy-or-json-conversion) |

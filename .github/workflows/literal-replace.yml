@@ -1,0 +1,30 @@
+name: Native literal replacement receipts
+on:
+  push:
+    paths: ['.github/workflows/literal-replace.yml','literal_replace_receipt.py','literal_replace_replay.py','test_literal_replace_receipt.py','literal-replace-*-observed.json','LITERAL-REPLACE-RECEIPT.md','scalar_table_search.py']
+  pull_request:
+    paths: ['.github/workflows/literal-replace.yml','literal_replace_receipt.py','literal_replace_replay.py','test_literal_replace_receipt.py','literal-replace-*-observed.json','LITERAL-REPLACE-RECEIPT.md','scalar_table_search.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {version: '2.2.3', report: '223'}
+          - {version: '3.1.2', report: '312'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_literal_replace_receipt -v
+      - run: python -m pip install numpy==2.3.5 pyarrow==25.0.1 pandas==${{ matrix.version }}
+      - run: |
+          python -B literal_replace_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('literal-replace-${{ matrix.report }}-observed.json'))"
