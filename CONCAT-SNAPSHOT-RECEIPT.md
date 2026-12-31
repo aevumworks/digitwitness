@@ -70,9 +70,37 @@ The optional actual NumPy replay checks 486 combinations of the earlier
 1-D cases, including the complete backing buffer and return identity:
 ```sh
 python -B concat_snapshot_adapter_replay.py
-python -B -m unittest test_concat_snapshot_adapter
+python -B -m unittest concat_snapshot_adapter_native_checks
 ```
 
 In the local NumPy 2.3.5 run all 486 results, guards and output identities
 matched. The hosted version matrix also reruns the adapter tests; do not
 infer performance or support for every kind of ndarray from these cases.
+
+### When selective staging saves memory
+
+The [local measured benchmark](concat-snapshot-adapter-benchmark.json)
+uses one million int64 values, preallocated output, separate alternating
+timing and `tracemalloc` measurements (five runs each, NumPy 2.3.5).
+Inputs, output and independent expected vector are allocated before
+measurement. Every timed and measured call checks full output equality
+and returned output identity.
+
+| Source relation | All-copy median extra traced bytes | Selective median extra traced bytes |
+|---|---:|---:|
+| Disjoint | 8,000,720 | 640 |
+| One half overlapping | 8,000,720 | 4,000,736 |
+| Both halves overlapping | 8,000,736 | 8,000,848 |
+
+In this particular run, median stage times were 8.82/1.03 ms (disjoint),
+8.49/4.08 ms (mixed), and 6.21/7.34 ms (both overlapping). Thus the
+fully overlapping case saved no memory and was slower in this run.
+These are local traced allocation and operation timings, not total
+process memory or portable performance guarantees.
+
+```sh
+python -B benchmark_concat_snapshot_adapter.py
+```
+
+The native version-matrix tests run small correctness-only benchmark
+controls; no timing threshold is treated as a correctness condition.

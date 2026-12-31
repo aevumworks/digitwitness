@@ -19,3 +19,10 @@ class SnapshotAdapterTest(unittest.TestCase):
         r=replay()
         self.assertEqual(r["calls"],486)
         self.assertEqual((r["wrong"],r["guards_changed"],r["identity_wrong"]),(0,0,0))
+    def test_benchmark_controls(self):
+        from benchmark_concat_snapshot_adapter import run
+        r=run(1000,2)
+        self.assertEqual([x["scenario"] for x in r["rows"]],["disjoint","mixed","overlap"])
+        for x in r["rows"]:
+            self.assertEqual(set(x["results"]),{"all-copy","selective"})
+            self.assertTrue(all(v["median_extra_traced_bytes"]>=0 for v in x["results"].values()))

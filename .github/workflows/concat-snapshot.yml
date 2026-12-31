@@ -27,4 +27,4 @@ jobs:
       - run: |
           python -B concat_snapshot_replay.py > observed.json
           python -c "import json; assert json.load(open('observed.json'))==json.load(open('concat-snapshot-${{ matrix.report }}-observed.json'))"
-      - run: python -B -m unittest test_concat_snapshot_adapter
+      - run: python -B -m unittest concat_snapshot_adapter_native_checks
