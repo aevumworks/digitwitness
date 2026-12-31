@@ -1,0 +1,29 @@
+name: Native duration-unit receipt
+on:
+  push:
+    paths: ['.github/workflows/duration-unit.yml','duration_unit*.py','test_duration_unit_receipt.py','duration-unit-*-observed.json','DURATION-UNIT-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/duration-unit.yml','duration_unit*.py','test_duration_unit_receipt.py','duration-unit-*-observed.json','DURATION-UNIT-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '2.13.4', tag: '2134'}
+          - {version: '2.14.4', tag: '2144'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_duration_unit_receipt
+      - run: python -m pip install pydantic==${{ matrix.version }} pandas==2.2.3 numpy==2.3.5
+      - run: |
+          python -B duration_unit_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('duration-unit-${{ matrix.tag }}-observed.json'))"

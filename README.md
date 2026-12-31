@@ -20,6 +20,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
+| A serialized duration silently changes units | `python -S -B -m unittest test_duration_unit_receipt` | [Duration-unit receipt](DURATION-UNIT-RECEIPT.md) |
 | A safe Arrow cast silently loses numeric precision | `python -S -B -m unittest test_arrow_float_narrowing_receipt` | [Exact float-narrowing receipt](ARROW-FLOAT-NARROWING-RECEIPT.md) |
 | Empty Arrow projection loses logical rows | `python -S -B -m unittest test_arrow_empty_projection_receipt` | [Zero-column IPC cardinality](ARROW-EMPTY-PROJECTION-RECEIPT.md) |
 | A chart batch hides wrong colors, masked values or rotated labels | `python -S -B try_visual_chart_review.py` | [Combined chart artist gate](VISUAL-CHART-REVIEW.md) |

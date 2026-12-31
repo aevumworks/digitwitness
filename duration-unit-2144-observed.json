@@ -1,0 +1,158 @@
+{
+  "cases": [
+    {
+      "constructor": "builtin",
+      "different": [],
+      "matched": true,
+      "observed_two_hours": 7200.0,
+      "route": "adapter",
+      "unit": "seconds"
+    },
+    {
+      "constructor": "builtin",
+      "different": [],
+      "matched": true,
+      "observed_two_hours": 7200.0,
+      "route": "model",
+      "unit": "seconds"
+    },
+    {
+      "constructor": "subclass",
+      "different": [],
+      "matched": true,
+      "observed_two_hours": 7200.0,
+      "route": "adapter",
+      "unit": "seconds"
+    },
+    {
+      "constructor": "subclass",
+      "different": [],
+      "matched": true,
+      "observed_two_hours": 7200.0,
+      "route": "model",
+      "unit": "seconds"
+    },
+    {
+      "constructor": "pandas",
+      "different": [
+        "2",
+        "4"
+      ],
+      "matched": false,
+      "observed_two_hours": 7200.0,
+      "route": "adapter",
+      "unit": "seconds"
+    },
+    {
+      "constructor": "pandas",
+      "different": [
+        "2",
+        "4"
+      ],
+      "matched": false,
+      "observed_two_hours": 7200.0,
+      "route": "model",
+      "unit": "seconds"
+    },
+    {
+      "constructor": "builtin",
+      "different": [],
+      "matched": true,
+      "observed_two_hours": 7200000.0,
+      "route": "adapter",
+      "unit": "milliseconds"
+    },
+    {
+      "constructor": "builtin",
+      "different": [],
+      "matched": true,
+      "observed_two_hours": 7200000.0,
+      "route": "model",
+      "unit": "milliseconds"
+    },
+    {
+      "constructor": "subclass",
+      "different": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "matched": false,
+      "observed_two_hours": 7.2,
+      "route": "adapter",
+      "unit": "milliseconds"
+    },
+    {
+      "constructor": "subclass",
+      "different": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "matched": false,
+      "observed_two_hours": 7.2,
+      "route": "model",
+      "unit": "milliseconds"
+    },
+    {
+      "constructor": "pandas",
+      "different": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "matched": false,
+      "observed_two_hours": 7.2,
+      "route": "adapter",
+      "unit": "milliseconds"
+    },
+    {
+      "constructor": "pandas",
+      "different": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "matched": false,
+      "observed_two_hours": 7.2,
+      "route": "model",
+      "unit": "milliseconds"
+    }
+  ],
+  "inputs_unchanged": true,
+  "pandas": "2.2.3",
+  "pydantic": "2.14.4",
+  "values_per_case": 12
+}
