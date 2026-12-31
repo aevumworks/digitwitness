@@ -1,0 +1,513 @@
+{
+  "counts": {
+    "plain/chunked/end": {
+      "calls": 1092,
+      "needles": 7280,
+      "null_wrong": 0,
+      "wrong_calls": 312,
+      "wrong_needles": 468
+    },
+    "plain/chunked/no-null": {
+      "calls": 78,
+      "needles": 520,
+      "null_wrong": 0,
+      "wrong_calls": 0,
+      "wrong_needles": 0
+    },
+    "plain/chunked/start": {
+      "calls": 1092,
+      "needles": 7280,
+      "null_wrong": 0,
+      "wrong_calls": 0,
+      "wrong_needles": 0
+    },
+    "plain/single/end": {
+      "calls": 36,
+      "needles": 198,
+      "null_wrong": 0,
+      "wrong_calls": 0,
+      "wrong_needles": 0
+    },
+    "plain/single/no-null": {
+      "calls": 12,
+      "needles": 66,
+      "null_wrong": 0,
+      "wrong_calls": 0,
+      "wrong_needles": 0
+    },
+    "plain/single/start": {
+      "calls": 36,
+      "needles": 198,
+      "null_wrong": 0,
+      "wrong_calls": 0,
+      "wrong_needles": 0
+    },
+    "run-end/chunked/end": {
+      "calls": 1092,
+      "needles": 7280,
+      "null_wrong": 0,
+      "wrong_calls": 312,
+      "wrong_needles": 468
+    },
+    "run-end/chunked/no-null": {
+      "calls": 78,
+      "needles": 520,
+      "null_wrong": 0,
+      "wrong_calls": 0,
+      "wrong_needles": 0
+    },
+    "run-end/chunked/start": {
+      "calls": 1092,
+      "needles": 7280,
+      "null_wrong": 0,
+      "wrong_calls": 0,
+      "wrong_needles": 0
+    },
+    "run-end/single/end": {
+      "calls": 36,
+      "needles": 198,
+      "null_wrong": 0,
+      "wrong_calls": 0,
+      "wrong_needles": 0
+    },
+    "run-end/single/no-null": {
+      "calls": 12,
+      "needles": 66,
+      "null_wrong": 0,
+      "wrong_calls": 0,
+      "wrong_needles": 0
+    },
+    "run-end/single/start": {
+      "calls": 36,
+      "needles": 198,
+      "null_wrong": 0,
+      "wrong_calls": 0,
+      "wrong_needles": 0
+    }
+  },
+  "examples": [
+    {
+      "actual": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        null
+      ],
+      "chunks": [
+        [
+          -2,
+          0,
+          0,
+          4,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "encoding": "plain",
+      "expected": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ],
+      "needles": [
+        -3,
+        -2,
+        0,
+        4,
+        5,
+        null
+      ],
+      "null_placement": "end",
+      "side": "left"
+    },
+    {
+      "actual": [
+        0,
+        1,
+        3,
+        5,
+        5,
+        null
+      ],
+      "chunks": [
+        [
+          -2,
+          0,
+          0,
+          4,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "encoding": "plain",
+      "expected": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ],
+      "needles": [
+        -3,
+        -2,
+        0,
+        4,
+        5,
+        null
+      ],
+      "null_placement": "end",
+      "side": "right"
+    },
+    {
+      "actual": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        null
+      ],
+      "chunks": [
+        [
+          -2,
+          0,
+          0,
+          4,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "encoding": "run-end",
+      "expected": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ],
+      "needles": [
+        -3,
+        -2,
+        0,
+        4,
+        5,
+        null
+      ],
+      "null_placement": "end",
+      "side": "left"
+    },
+    {
+      "actual": [
+        0,
+        1,
+        3,
+        5,
+        5,
+        null
+      ],
+      "chunks": [
+        [
+          -2,
+          0,
+          0,
+          4,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "encoding": "run-end",
+      "expected": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ],
+      "needles": [
+        -3,
+        -2,
+        0,
+        4,
+        5,
+        null
+      ],
+      "null_placement": "end",
+      "side": "right"
+    },
+    {
+      "actual": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        null
+      ],
+      "chunks": [
+        [
+          -2,
+          0,
+          0
+        ],
+        [
+          4,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "encoding": "plain",
+      "expected": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ],
+      "needles": [
+        -3,
+        -2,
+        0,
+        4,
+        5,
+        null
+      ],
+      "null_placement": "end",
+      "side": "left"
+    },
+    {
+      "actual": [
+        0,
+        1,
+        3,
+        5,
+        5,
+        null
+      ],
+      "chunks": [
+        [
+          -2,
+          0,
+          0
+        ],
+        [
+          4,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "encoding": "plain",
+      "expected": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ],
+      "needles": [
+        -3,
+        -2,
+        0,
+        4,
+        5,
+        null
+      ],
+      "null_placement": "end",
+      "side": "right"
+    },
+    {
+      "actual": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        null
+      ],
+      "chunks": [
+        [
+          -2,
+          0,
+          0
+        ],
+        [
+          4,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "encoding": "run-end",
+      "expected": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ],
+      "needles": [
+        -3,
+        -2,
+        0,
+        4,
+        5,
+        null
+      ],
+      "null_placement": "end",
+      "side": "left"
+    },
+    {
+      "actual": [
+        0,
+        1,
+        3,
+        5,
+        5,
+        null
+      ],
+      "chunks": [
+        [
+          -2,
+          0,
+          0
+        ],
+        [
+          4,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "encoding": "run-end",
+      "expected": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ],
+      "needles": [
+        -3,
+        -2,
+        0,
+        4,
+        5,
+        null
+      ],
+      "null_placement": "end",
+      "side": "right"
+    },
+    {
+      "actual": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        null
+      ],
+      "chunks": [
+        [
+          -2,
+          0
+        ],
+        [
+          0,
+          4,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "encoding": "plain",
+      "expected": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ],
+      "needles": [
+        -3,
+        -2,
+        0,
+        4,
+        5,
+        null
+      ],
+      "null_placement": "end",
+      "side": "left"
+    },
+    {
+      "actual": [
+        0,
+        1,
+        3,
+        5,
+        5,
+        null
+      ],
+      "chunks": [
+        [
+          -2,
+          0
+        ],
+        [
+          0,
+          4,
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "encoding": "plain",
+      "expected": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ],
+      "needles": [
+        -3,
+        -2,
+        0,
+        4,
+        5,
+        null
+      ],
+      "null_placement": "end",
+      "side": "right"
+    }
+  ],
+  "pyarrow": "27.0.0"
+}

@@ -42,3 +42,5 @@ examples/arrow-snapshot-captured.json -text
 /concat-snapshot-*-observed.json -text
 
 /boolean-mode-*-observed.json -text
+
+/chunk-search-*-observed.json -text
