@@ -1,9 +1,9 @@
 name: Native stacked histogram geometry
 on:
   push:
-    paths: ['.github/workflows/stacked-histogram.yml','stacked_histogram*.py','test_stacked_histogram_receipt.py','stacked-histogram-*-observed.json','STACKED-HISTOGRAM-RECEIPT.md','scalar_table_search.py']
+    paths: ['.github/workflows/stacked-histogram.yml','stacked_histogram*.py','test_stacked_histogram_receipt.py','stacked-histogram-*-observed.json','try_stacked_histogram.py','test_try_stacked_histogram.py','.gitattributes','STACKED-HISTOGRAM-RECEIPT.md','scalar_table_search.py']
   pull_request:
-    paths: ['.github/workflows/stacked-histogram.yml','stacked_histogram*.py','test_stacked_histogram_receipt.py','stacked-histogram-*-observed.json','STACKED-HISTOGRAM-RECEIPT.md','scalar_table_search.py']
+    paths: ['.github/workflows/stacked-histogram.yml','stacked_histogram*.py','test_stacked_histogram_receipt.py','stacked-histogram-*-observed.json','try_stacked_histogram.py','test_try_stacked_histogram.py','.gitattributes','STACKED-HISTOGRAM-RECEIPT.md','scalar_table_search.py']
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_stacked_histogram_receipt -v
+      - run: python -S -B -m unittest test_stacked_histogram_receipt test_try_stacked_histogram -v
+      - run: |
+          python -S -B try_stacked_histogram.py > trial.json
+          cmp trial.json stacked-histogram-trial-observed.json
       - run: python -m pip install matplotlib==${{ matrix.version }} numpy==2.3.5
       - run: |
           python -B stacked_histogram_replay.py > actual.json

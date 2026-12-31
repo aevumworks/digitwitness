@@ -31,3 +31,6 @@ examples/arrow-snapshot-captured.json -text
 
 # Native literal replacement captures are byte-pinned by the offline trial.
 /literal-replace-*-captured.json -text
+
+# Native chart geometry captures are byte-pinned by the offline trial.
+/stacked-histogram-*-observed.json -text

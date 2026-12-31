@@ -1,0 +1,131 @@
+{
+  "cases": [
+    {
+      "case": "none",
+      "changed_patch_count": 0,
+      "exit": 0,
+      "matplotlib": "3.10.8"
+    },
+    {
+      "case": "positive",
+      "changed_patch_count": 12,
+      "exit": 1,
+      "matplotlib": "3.10.8"
+    },
+    {
+      "case": "negative",
+      "changed_patch_count": 12,
+      "exit": 1,
+      "matplotlib": "3.10.8"
+    },
+    {
+      "case": "per_bin",
+      "changed_patch_count": 9,
+      "exit": 1,
+      "matplotlib": "3.10.8"
+    },
+    {
+      "case": "zero",
+      "changed_patch_count": 0,
+      "exit": 0,
+      "matplotlib": "3.10.8"
+    },
+    {
+      "case": "reordered",
+      "changed_patch_count": 0,
+      "exit": 0,
+      "matplotlib": "3.10.8"
+    },
+    {
+      "case": "missing",
+      "changed_patch_count": 0,
+      "exit": 1,
+      "matplotlib": "3.10.8"
+    },
+    {
+      "case": "duplicate",
+      "changed_patch_count": 0,
+      "exit": 1,
+      "matplotlib": "3.10.8"
+    },
+    {
+      "case": "wrong_pin",
+      "changed_patch_count": null,
+      "exit": 2,
+      "matplotlib": "3.10.8"
+    },
+    {
+      "case": "none",
+      "changed_patch_count": 0,
+      "exit": 0,
+      "matplotlib": "3.11.2"
+    },
+    {
+      "case": "positive",
+      "changed_patch_count": 12,
+      "exit": 1,
+      "matplotlib": "3.11.2"
+    },
+    {
+      "case": "negative",
+      "changed_patch_count": 12,
+      "exit": 1,
+      "matplotlib": "3.11.2"
+    },
+    {
+      "case": "per_bin",
+      "changed_patch_count": 9,
+      "exit": 1,
+      "matplotlib": "3.11.2"
+    },
+    {
+      "case": "zero",
+      "changed_patch_count": 0,
+      "exit": 0,
+      "matplotlib": "3.11.2"
+    },
+    {
+      "case": "reordered",
+      "changed_patch_count": 0,
+      "exit": 0,
+      "matplotlib": "3.11.2"
+    },
+    {
+      "case": "missing",
+      "changed_patch_count": 0,
+      "exit": 1,
+      "matplotlib": "3.11.2"
+    },
+    {
+      "case": "duplicate",
+      "changed_patch_count": 0,
+      "exit": 1,
+      "matplotlib": "3.11.2"
+    },
+    {
+      "case": "wrong_pin",
+      "changed_patch_count": null,
+      "exit": 2,
+      "matplotlib": "3.11.2"
+    }
+  ],
+  "files_unchanged": true,
+  "native_plots_this_run": 0,
+  "summary": [
+    {
+      "charts": 40,
+      "matplotlib": "3.10.8",
+      "negative_extents": 36,
+      "wrong_charts": 24,
+      "wrong_patches": 264
+    },
+    {
+      "charts": 40,
+      "matplotlib": "3.11.2",
+      "negative_extents": 36,
+      "wrong_charts": 24,
+      "wrong_patches": 264
+    }
+  ],
+  "versions": 2
+}

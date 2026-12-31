@@ -32,6 +32,16 @@ python -m pip install matplotlib==3.11.2 numpy==2.3.5
 python -B stacked_histogram_replay.py
 ```
 
+## Replay captured geometry without Matplotlib
+
+Run `python -S -B try_stacked_histogram.py` from the source directory.
+It checks all 80 captured native chart geometries against independently
+computed counts from the pure fixture, then exercises 18 CLI verdicts
+including reorder, missing and duplicate patches, and bad approval pins.
+The trial reads exact pinned observed reports and never rerenders a plot.
+Source and receiver files are unchanged; no NumPy, Matplotlib or network
+access is required.
+
 ## Apply to your actual observed chart geometry
 
 Save a reviewed JSON plan with named bins, decimal-string baselines, ordered
