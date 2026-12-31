@@ -62,3 +62,5 @@ examples/arrow-snapshot-captured.json -text
 /onnx-branch-*-observed.json -text
 
 /null-left-join-*-observed.json -text
+
+/csv-left-join-*-observed.json -text

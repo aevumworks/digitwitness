@@ -47,3 +47,37 @@ supports literal string/integer/null key parts, unique per-side string IDs,
 or interpret arbitrary datetime formats. The native replay maps synthetic
 literal day numbers into datetime columns; its approved logical key identity
 is fixed before conversion. No real customer records or database are used.
+
+## Apply directly to two source CSVs and a delivered join CSV
+
+For literal text keys, use the CSV adapter without pandas or manual JSON
+conversion. Provide independent approved byte digests for both source
+tables, the key columns, source ID columns, and an explicit reserved null
+token. The observed table must have both source row ID columns.
+
+```sh
+python -S -B csv_left_join_review.py left.csv right.csv output.csv \
+  --left-sha256 LEFT_APPROVED_DIGEST --right-sha256 RIGHT_APPROVED_DIGEST \
+  --left-id left_id --right-id right_id --key customer --key end \
+  --null-token '<NULL>' --null-policy match
+```
+
+Repeat `--key` for each key component (one to four). Use
+`--null-policy never` for SQL-style nonmatching nulls, or `--inner` for an
+inner join. The supplied null token is reserved in projected keys and right
+output IDs; it must not represent genuine literal data. Empty key strings,
+leading zeros, quoted commas and newlines are preserved literally, with no
+numeric/date inference. The adapter uses ordinary UTF-8 CSV (optional BOM,
+comma and double quote), rejects ambiguous headers, bounds each file to
+8 MiB and 100,000 data rows, and never writes the files. Blank IDs are invalid.
+Output order does not matter. Exit 0 matches, 1 differs, 2 unavailable.
+
+Run `python -S -B csv_left_join_trial.py` to verify nine synthetic actual
+file cases (three passes, four detected differences, two unavailable), using
+Chinese/space paths and literal keys 001 versus 1, null versus empty, comma
+and newline. `python -B csv_left_join_native.py` additionally checks three
+actual exported pandas join CSVs per installed release. On the separate
+object-key fixture, 2.2.3 left and inner join fail while merge passes;
+3.1.2 all three pass. That difference is expected for this distinct fixture,
+and does not negate the broader earlier experiments. Original source and
+delivered output bytes are verified unchanged in every trial.
