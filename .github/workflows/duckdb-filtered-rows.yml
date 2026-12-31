@@ -1,9 +1,9 @@
 name: Native filtered ROWS count
 on:
   push:
-    paths: ['filtered_rows_count.py','duckdb_filtered_rows_replay.py','test_filtered_rows_count.py','duckdb-filtered-rows-*-observed.json','.github/workflows/duckdb-filtered-rows.yml']
+    paths: ['filtered_rows_count.py','filtered_range_count.py','duckdb_filtered_range_replay.py','test_filtered_range_count.py','duckdb-filtered-range-*-observed.json','duckdb_filtered_rows_replay.py','test_filtered_rows_count.py','duckdb-filtered-rows-*-observed.json','.github/workflows/duckdb-filtered-rows.yml']
   pull_request:
-    paths: ['filtered_rows_count.py','duckdb_filtered_rows_replay.py','test_filtered_rows_count.py','duckdb-filtered-rows-*-observed.json','.github/workflows/duckdb-filtered-rows.yml']
+    paths: ['filtered_rows_count.py','filtered_range_count.py','duckdb_filtered_range_replay.py','test_filtered_range_count.py','duckdb-filtered-range-*-observed.json','duckdb_filtered_rows_replay.py','test_filtered_rows_count.py','duckdb-filtered-rows-*-observed.json','.github/workflows/duckdb-filtered-rows.yml']
 permissions:
   contents: read
 jobs:
@@ -27,4 +27,6 @@ jobs:
       - run: |
           python -B duckdb_filtered_rows_replay.py > actual.json
           cmp actual.json duckdb-filtered-rows-${{ matrix.capture }}-observed.json
-          python -S -B -m unittest test_filtered_rows_count
+          python -B duckdb_filtered_range_replay.py > range.json
+          cmp range.json duckdb-filtered-range-${{ matrix.capture }}-observed.json
+          python -S -B -m unittest test_filtered_rows_count test_filtered_range_count

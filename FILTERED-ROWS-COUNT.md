@@ -64,3 +64,25 @@ and full-vector hashes for the confirmation. Re-run:
 ```sh
 python -B duckdb_filtered_window_confirm.py
 ```
+
+## Default RANGE and peer groups
+
+Do not replace a window frame while changing its aggregate. The default
+cumulative `ORDER BY k` frame in these DuckDB queries includes all equal-key
+peers; the explicit `ROWS ... CURRENT ROW` case with deterministic tie-break
+`id` may not. The separate `filtered_range_count.prefix_counts` oracle
+implements one integer-or-NULL key, explicit ascending/descending and
+NULLS FIRST/LAST, for cumulative RANGE only.
+
+Both native DuckDB versions were tested on 60 rows with tied keys, NULL
+keys, NULL values and predicates, across four direction/NULL orderings.
+For each ordering, all three expressions agreed with the independent oracle
+under both default and explicit RANGE (2,880 complete returned counts total).
+In each ordering, 22 rows differed from the deterministic ROWS comparator.
+This is a frame-semantics distinction, not an engine error. The earlier
+performance measurements apply to explicit ROWS only.
+
+```sh
+python -B duckdb_filtered_range_replay.py
+python -S -B -m unittest test_filtered_range_count
+```
