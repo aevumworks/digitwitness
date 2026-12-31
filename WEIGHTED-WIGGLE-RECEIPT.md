@@ -53,3 +53,40 @@ python -S -B weighted_wiggle_receipt.py plan.json observed.json --plan-sha256 AP
 ```
 Exit 0 exact within approved tolerance, 1 discrepancy, 2 invalid evidence.
 The receipt does not inspect a PNG or infer a contract from observed polygons.
+
+## Unsigned data needs two numerical controls, not just one
+
+A separate native experiment uses 18 small nonnegative streams represented
+as uint8, uint32 and uint64. In addition to the actual native integer and
+float64 streamgraphs, a local algebraic reconstruction varies the fractional
+reciprocal and signed layer-change calculation independently and supplies
+the resulting bands to native fill_between. It does not patch Matplotlib.
+
+| Path | Wrong charts / 54 per version |
+| --- | ---: |
+| Native unsigned stackplot | 48 |
+| Local fractional reciprocal only | 45 |
+| Local signed changes only | 45 |
+| Local both factors | 0 |
+| Native float64 on the same small integer values | 0 |
+
+Each Matplotlib version constructs 270 charts; 540 total across versions.
+The uint64 native path also loses layer thickness in 14/18 charts, because
+a wrapped negative change can produce a huge displaced baseline at which
+small increments cannot be represented. The fractional-reciprocal-only
+control still loses thickness in 14/18 uint64 charts. Correcting both
+factors or accepting exactly representable small integer input as float64
+produces the independently approved bands in this experiment.
+
+This is a deliberately bounded input policy. Do not blindly cast arbitrary
+large uint64 values into float64 or claim a universal correction. The two
+controls show why a reciprocal-only change does not address the full
+unsigned-input case.
+
+```sh
+python -B weighted_wiggle_unsigned_replay.py
+python -S -B -m unittest test_weighted_wiggle_unsigned_replay -v
+```
+
+The native [3.10.8](weighted-wiggle-unsigned-3108-observed.json) and
+[3.11.2](weighted-wiggle-unsigned-3112-observed.json) reports are pinned.

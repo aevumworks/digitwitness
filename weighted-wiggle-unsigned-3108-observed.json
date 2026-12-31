@@ -1,0 +1,127 @@
+{
+  "counts": {
+    "uint32/both-factors": {
+      "changed_bands": 0,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 0
+    },
+    "uint32/inverse-only": {
+      "changed_bands": 168,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 15
+    },
+    "uint32/native": {
+      "changed_bands": 176,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 16
+    },
+    "uint32/native-float": {
+      "changed_bands": 0,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 0
+    },
+    "uint32/signed-delta-only": {
+      "changed_bands": 174,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 15
+    },
+    "uint64/both-factors": {
+      "changed_bands": 0,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 0
+    },
+    "uint64/inverse-only": {
+      "changed_bands": 168,
+      "charts": 18,
+      "thickness_wrong": 14,
+      "wrong": 15
+    },
+    "uint64/native": {
+      "changed_bands": 176,
+      "charts": 18,
+      "thickness_wrong": 14,
+      "wrong": 16
+    },
+    "uint64/native-float": {
+      "changed_bands": 0,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 0
+    },
+    "uint64/signed-delta-only": {
+      "changed_bands": 174,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 15
+    },
+    "uint8/both-factors": {
+      "changed_bands": 0,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 0
+    },
+    "uint8/inverse-only": {
+      "changed_bands": 168,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 15
+    },
+    "uint8/native": {
+      "changed_bands": 176,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 16
+    },
+    "uint8/native-float": {
+      "changed_bands": 0,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 0
+    },
+    "uint8/signed-delta-only": {
+      "changed_bands": 174,
+      "charts": 18,
+      "thickness_wrong": 0,
+      "wrong": 15
+    }
+  },
+  "matplotlib": "3.10.8",
+  "selected": [
+    {
+      "changed_bands": 6,
+      "matched": false,
+      "mode": "native",
+      "wrong_thickness": 6
+    },
+    {
+      "changed_bands": 6,
+      "matched": false,
+      "mode": "inverse-only",
+      "wrong_thickness": 6
+    },
+    {
+      "changed_bands": 6,
+      "matched": false,
+      "mode": "signed-delta-only",
+      "wrong_thickness": 0
+    },
+    {
+      "changed_bands": 0,
+      "matched": true,
+      "mode": "both-factors",
+      "wrong_thickness": 0
+    },
+    {
+      "changed_bands": 0,
+      "matched": true,
+      "mode": "native-float",
+      "wrong_thickness": 0
+    }
+  ]
+}
