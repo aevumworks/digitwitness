@@ -1,0 +1,9 @@
+{
+  "cases": 48,
+  "covered": 48,
+  "files": 144,
+  "pyarrow": "27.0.0",
+  "rows_sha256": "f7f3e81583d6cd88bdac4e1bd3b9ab3510293920c77ec86f06ce8aae1f5f6cb9",
+  "unsupported_exact": 42,
+  "wrong_optimistic_count": 26
+}

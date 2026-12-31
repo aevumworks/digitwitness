@@ -22,6 +22,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 | --- | --- | --- |
 | The same returned enum label belongs to a different application domain | `python -S -B -m unittest test_enum_domain_receipt` | [Enum domain receipt](ENUM-DOMAIN-RECEIPT.md) |
 | Ordinary event logs change shape or lose identity after import | `python -S -B -m unittest test_event_log_receipt` | [Event log receipt](EVENT-LOG-RECEIPT.md) |
+| Group metadata leaves null counts unknown | `python -S -B -m unittest test_null_count_interval_receipt` | [Null-count interval receipt](NULL-COUNT-INTERVAL-RECEIPT.md) |
 | Logarithmic axis boundaries jump by a full power | `python -S -B -m unittest test_log_power_receipt` | [Exact log-power receipt](LOG-POWER-RECEIPT.md) |
 | A Parquet table keeps its row count but gains an unapproved column or changes row order | `python -S -B -m unittest test_ordered_table_receipt` | [Ordered table receipt](ORDERED-TABLE-RECEIPT.md) |
 | Appended rows have the right total but wrong amounts per ID | `python -S -B -m unittest test_appender_row_receipt` | [Appender row receipt](APPENDER-ROW-RECEIPT.md) |

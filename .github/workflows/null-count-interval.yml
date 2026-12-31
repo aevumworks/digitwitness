@@ -1,0 +1,28 @@
+name: Native Parquet metadata null-count intervals
+on:
+  push:
+    paths: ['null_count_interval*.py','test_null_count_interval_receipt.py','null-count-*.json','NULL-COUNT-INTERVAL-RECEIPT.md','.github/workflows/null-count-interval.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '25.0.1'
+            capture: '25'
+          - version: '27.0.0'
+            capture: '27'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_null_count_interval_receipt -q
+      - run: python -m pip install pyarrow==${{ matrix.version }}
+      - run: python -B null_count_interval_native.py > actual.json && cmp actual.json null-count-${{ matrix.capture }}.json
