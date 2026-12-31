@@ -52,3 +52,40 @@ python -S -B chunk_search_receipt.py plan.json observed.json --plan-sha256 APPRO
 Exit 0 match, 1 discrepancy, 2 invalid/unavailable evidence. Source,
 needle order and side must be independently approved. No real data,
 pointer arithmetic or upstream patch is involved.
+
+## Verified non-null window adapter, without combining native chunks
+
+For an independently approved non-null window, the native workaround is
+to slice that logical window, search the trimmed array and add back the
+leading-null offset for non-null positions. The bounded
+`chunk_search_window.approved_window_search(values, plan)` adapter
+verifies the actual Arrow int64 or run-end int64 logical values against
+the approved plan before deriving the window and verifies the result
+against the independent receipt. A different chunk partition is permitted;
+different logical values are rejected. The adapter does not infer a
+window from potentially incomplete encoded null-count metadata.
+
+We ran the original and trimmed native paths on 8,736 cases with leading
+or trailing nulls, ordinary and run-end encoded values, all contiguous
+partitions plus inserted empty chunks, and both sides.
+The direct path has 1,248 wrong calls and 1,872 wrong needle positions;
+the trimmed path has none among 58,240 positions. The trimmed logical
+values matched the independently approved valid window every time.
+Every nonempty native buffer reference in the trimmed arrays was also
+present in the original arrays (address equality checked locally; no
+addresses retained). No combine_chunks call was needed.
+
+This is evidence of reused native input buffers for these controls,
+**not** a promise of an allocation-free overall workflow: validation
+materializes bounded logical Python values, and search creates results.
+The native adapter refuses a different logical source or incorrect
+trimmed result; the caller must independently approve the original plan.
+
+```sh
+python -B chunk_search_window_replay.py
+python -S -B -m unittest test_chunk_search_window -v
+python -B -m unittest chunk_search_window_native_checks -v
+```
+
+The [native window evidence](chunk-search-window-2700-observed.json)
+retains the measured counts and selected direct/trimmed observations.

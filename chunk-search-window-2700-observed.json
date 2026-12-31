@@ -1,0 +1,515 @@
+{
+  "counts": {
+    "plain/end/nonempty": {
+      "calls": 1092,
+      "native_wrong": 312,
+      "needles": 7280,
+      "new_buffer_calls": 0,
+      "trimmed_wrong": 0,
+      "valid_window_wrong": 0,
+      "wrong_native_positions": 468,
+      "wrong_trimmed_positions": 0
+    },
+    "plain/end/with-empty": {
+      "calls": 1092,
+      "native_wrong": 312,
+      "needles": 7280,
+      "new_buffer_calls": 0,
+      "trimmed_wrong": 0,
+      "valid_window_wrong": 0,
+      "wrong_native_positions": 468,
+      "wrong_trimmed_positions": 0
+    },
+    "plain/start/nonempty": {
+      "calls": 1092,
+      "native_wrong": 0,
+      "needles": 7280,
+      "new_buffer_calls": 0,
+      "trimmed_wrong": 0,
+      "valid_window_wrong": 0,
+      "wrong_native_positions": 0,
+      "wrong_trimmed_positions": 0
+    },
+    "plain/start/with-empty": {
+      "calls": 1092,
+      "native_wrong": 0,
+      "needles": 7280,
+      "new_buffer_calls": 0,
+      "trimmed_wrong": 0,
+      "valid_window_wrong": 0,
+      "wrong_native_positions": 0,
+      "wrong_trimmed_positions": 0
+    },
+    "run-end/end/nonempty": {
+      "calls": 1092,
+      "native_wrong": 312,
+      "needles": 7280,
+      "new_buffer_calls": 0,
+      "trimmed_wrong": 0,
+      "valid_window_wrong": 0,
+      "wrong_native_positions": 468,
+      "wrong_trimmed_positions": 0
+    },
+    "run-end/end/with-empty": {
+      "calls": 1092,
+      "native_wrong": 312,
+      "needles": 7280,
+      "new_buffer_calls": 0,
+      "trimmed_wrong": 0,
+      "valid_window_wrong": 0,
+      "wrong_native_positions": 468,
+      "wrong_trimmed_positions": 0
+    },
+    "run-end/start/nonempty": {
+      "calls": 1092,
+      "native_wrong": 0,
+      "needles": 7280,
+      "new_buffer_calls": 0,
+      "trimmed_wrong": 0,
+      "valid_window_wrong": 0,
+      "wrong_native_positions": 0,
+      "wrong_trimmed_positions": 0
+    },
+    "run-end/start/with-empty": {
+      "calls": 1092,
+      "native_wrong": 0,
+      "needles": 7280,
+      "new_buffer_calls": 0,
+      "trimmed_wrong": 0,
+      "valid_window_wrong": 0,
+      "wrong_native_positions": 0,
+      "wrong_trimmed_positions": 0
+    }
+  },
+  "examples": [
+    {
+      "encoding": "plain",
+      "expected": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ],
+      "native": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        null
+      ],
+      "plan": {
+        "chunks": [
+          [
+            -2,
+            0,
+            0,
+            4,
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "needles": [
+          -3,
+          -2,
+          0,
+          4,
+          5,
+          null
+        ],
+        "null_placement": "end",
+        "side": "left"
+      },
+      "same_buffer_refs": true,
+      "trimmed": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ]
+    },
+    {
+      "encoding": "plain",
+      "expected": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ],
+      "native": [
+        0,
+        1,
+        3,
+        5,
+        5,
+        null
+      ],
+      "plan": {
+        "chunks": [
+          [
+            -2,
+            0,
+            0,
+            4,
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "needles": [
+          -3,
+          -2,
+          0,
+          4,
+          5,
+          null
+        ],
+        "null_placement": "end",
+        "side": "right"
+      },
+      "same_buffer_refs": true,
+      "trimmed": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ]
+    },
+    {
+      "encoding": "run-end",
+      "expected": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ],
+      "native": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        null
+      ],
+      "plan": {
+        "chunks": [
+          [
+            -2,
+            0,
+            0,
+            4,
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "needles": [
+          -3,
+          -2,
+          0,
+          4,
+          5,
+          null
+        ],
+        "null_placement": "end",
+        "side": "left"
+      },
+      "same_buffer_refs": true,
+      "trimmed": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ]
+    },
+    {
+      "encoding": "run-end",
+      "expected": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ],
+      "native": [
+        0,
+        1,
+        3,
+        5,
+        5,
+        null
+      ],
+      "plan": {
+        "chunks": [
+          [
+            -2,
+            0,
+            0,
+            4,
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "needles": [
+          -3,
+          -2,
+          0,
+          4,
+          5,
+          null
+        ],
+        "null_placement": "end",
+        "side": "right"
+      },
+      "same_buffer_refs": true,
+      "trimmed": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ]
+    },
+    {
+      "encoding": "plain",
+      "expected": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ],
+      "native": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        null
+      ],
+      "plan": {
+        "chunks": [
+          [],
+          [
+            -2,
+            0,
+            0,
+            4,
+            null
+          ],
+          [],
+          [
+            null
+          ],
+          []
+        ],
+        "needles": [
+          -3,
+          -2,
+          0,
+          4,
+          5,
+          null
+        ],
+        "null_placement": "end",
+        "side": "left"
+      },
+      "same_buffer_refs": true,
+      "trimmed": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ]
+    },
+    {
+      "encoding": "plain",
+      "expected": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ],
+      "native": [
+        0,
+        1,
+        3,
+        5,
+        5,
+        null
+      ],
+      "plan": {
+        "chunks": [
+          [],
+          [
+            -2,
+            0,
+            0,
+            4,
+            null
+          ],
+          [],
+          [
+            null
+          ],
+          []
+        ],
+        "needles": [
+          -3,
+          -2,
+          0,
+          4,
+          5,
+          null
+        ],
+        "null_placement": "end",
+        "side": "right"
+      },
+      "same_buffer_refs": true,
+      "trimmed": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ]
+    },
+    {
+      "encoding": "run-end",
+      "expected": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ],
+      "native": [
+        0,
+        0,
+        1,
+        3,
+        5,
+        null
+      ],
+      "plan": {
+        "chunks": [
+          [],
+          [
+            -2,
+            0,
+            0,
+            4,
+            null
+          ],
+          [],
+          [
+            null
+          ],
+          []
+        ],
+        "needles": [
+          -3,
+          -2,
+          0,
+          4,
+          5,
+          null
+        ],
+        "null_placement": "end",
+        "side": "left"
+      },
+      "same_buffer_refs": true,
+      "trimmed": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        null
+      ]
+    },
+    {
+      "encoding": "run-end",
+      "expected": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ],
+      "native": [
+        0,
+        1,
+        3,
+        5,
+        5,
+        null
+      ],
+      "plan": {
+        "chunks": [
+          [],
+          [
+            -2,
+            0,
+            0,
+            4,
+            null
+          ],
+          [],
+          [
+            null
+          ],
+          []
+        ],
+        "needles": [
+          -3,
+          -2,
+          0,
+          4,
+          5,
+          null
+        ],
+        "null_placement": "end",
+        "side": "right"
+      },
+      "same_buffer_refs": true,
+      "trimmed": [
+        0,
+        1,
+        3,
+        4,
+        4,
+        null
+      ]
+    }
+  ],
+  "pyarrow": "27.0.0"
+}
