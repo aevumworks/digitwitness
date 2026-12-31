@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "dtype": "object",
+      "inner": false,
+      "match_nulls": false,
+      "pairs": 12,
+      "reverse": false
+    },
+    {
+      "dtype": "object",
+      "inner": true,
+      "match_nulls": false,
+      "pairs": 2,
+      "reverse": false
+    },
+    {
+      "dtype": "object",
+      "inner": false,
+      "match_nulls": true,
+      "pairs": 13,
+      "reverse": false
+    },
+    {
+      "dtype": "object",
+      "inner": true,
+      "match_nulls": true,
+      "pairs": 7,
+      "reverse": false
+    },
+    {
+      "dtype": "string",
+      "inner": false,
+      "match_nulls": false,
+      "pairs": 12,
+      "reverse": false
+    },
+    {
+      "dtype": "string",
+      "inner": true,
+      "match_nulls": false,
+      "pairs": 2,
+      "reverse": false
+    },
+    {
+      "dtype": "string",
+      "inner": false,
+      "match_nulls": true,
+      "pairs": 13,
+      "reverse": false
+    },
+    {
+      "dtype": "string",
+      "inner": true,
+      "match_nulls": true,
+      "pairs": 7,
+      "reverse": false
+    },
+    {
+      "dtype": "object",
+      "inner": false,
+      "match_nulls": false,
+      "pairs": 12,
+      "reverse": true
+    },
+    {
+      "dtype": "object",
+      "inner": true,
+      "match_nulls": false,
+      "pairs": 2,
+      "reverse": true
+    },
+    {
+      "dtype": "object",
+      "inner": false,
+      "match_nulls": true,
+      "pairs": 13,
+      "reverse": true
+    },
+    {
+      "dtype": "object",
+      "inner": true,
+      "match_nulls": true,
+      "pairs": 7,
+      "reverse": true
+    },
+    {
+      "dtype": "string",
+      "inner": false,
+      "match_nulls": false,
+      "pairs": 12,
+      "reverse": true
+    },
+    {
+      "dtype": "string",
+      "inner": true,
+      "match_nulls": false,
+      "pairs": 2,
+      "reverse": true
+    },
+    {
+      "dtype": "string",
+      "inner": false,
+      "match_nulls": true,
+      "pairs": 13,
+      "reverse": true
+    },
+    {
+      "dtype": "string",
+      "inner": true,
+      "match_nulls": true,
+      "pairs": 7,
+      "reverse": true
+    }
+  ],
+  "pandas": "2.2.3"
+}

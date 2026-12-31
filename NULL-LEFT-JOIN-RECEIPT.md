@@ -81,3 +81,37 @@ object-key fixture, 2.2.3 left and inner join fail while merge passes;
 3.1.2 all three pass. That difference is expected for this distinct fixture,
 and does not negate the broader earlier experiments. Original source and
 delivered output bytes are verified unchanged in every trial.
+
+## Produce a clean row-pair roster directly from approved CSVs
+
+The companion producer resolves the declared key matches using a stable
+sorted index and binary search, independently of the receipt's hash-group
+oracle. It emits **only** the two source ID columns, including a reserved
+null token for an unmatched right row, not a full joined table. Distinct text
+keys, duplicate right matches and source row order are retained, and no
+date or numeric inference occurs. It rejects nonunique IDs, unapproved
+sources and outputs beyond 100,000 pairs or 8 MiB.
+
+Use a binary-preserving shell and choose a **new** output filename:
+
+```sh
+python -S -B csv_left_join_pairs.py left.csv right.csv   --left-sha256 LEFT_APPROVED_DIGEST --right-sha256 RIGHT_APPROVED_DIGEST   --left-id left_id --right-id right_id --key customer --key end   --null-token '<NULL>' --null-policy match > pairs.csv
+python -S -B csv_left_join_review.py left.csv right.csv pairs.csv   --left-sha256 LEFT_APPROVED_DIGEST --right-sha256 RIGHT_APPROVED_DIGEST   --left-id left_id --right-id right_id --key customer --key end   --null-token '<NULL>' --null-policy match
+```
+
+Both commands also support `--inner` and `--null-policy never`.
+The producer writes only stdout after validation; do not redirect onto
+an existing source. Eight literal CSV policy/order cases, wrong digest
+controls and a 160,000-pair fanout refusal exercise actual CLI calls.
+In addition, the native replay compared 16 cases each on pandas 2.2.3
+and 3.1.2 (272 actual returned row pairs): the independent receipt and
+ordinary native merges agreed with the producer in all 32 cases.
+This is a narrow pair plan, not a general DataFrame engine.
+
+```sh
+python -S -B -m unittest test_csv_left_join_pairs
+python -B csv_left_join_pairs_native.py
+```
+
+[2.2.3 observations](csv-left-join-pairs-223-observed.json) ·
+[3.1.2 observations](csv-left-join-pairs-312-observed.json).
