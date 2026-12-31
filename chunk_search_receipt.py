@@ -23,20 +23,31 @@ def expected(plan):
     if (type(chunks) is not list or not 1<=len(chunks)<=4096 or type(needles) is not list
             or not 1<=len(needles)<=MAX_ITEMS or side not in ("left","right") or placement not in ("start","end")):
         raise ValueError("bounded chunk/search policy")
-    values=[]
+    # Build only the non-null sorted window; check order and null
+    # placement while consuming the approved physical chunk roster.
+    nonnull=[];total=0;nulls=0;seen_null=False
     for chunk in chunks:
-        if type(chunk) is not list or len(chunk)>MAX_ITEMS-len(values):
+        if type(chunk) is not list or len(chunk)>MAX_ITEMS-total:
             raise ValueError("bounded chunk")
-        values.extend(token(x) for x in chunk)
-    nonnull=[x for x in values if x is not None]
-    if not nonnull or any(a>b for a,b in zip(nonnull,nonnull[1:])):
+        total+=len(chunk)
+        for item in chunk:
+            value=token(item)
+            if value is None:
+                if placement=="start" and nonnull:
+                    raise ValueError("nulls must occupy the declared end")
+                nulls+=1
+                seen_null=True
+                continue
+            if placement=="end" and seen_null:
+                raise ValueError("nulls must occupy the declared end")
+            if nonnull and value<nonnull[-1]:
+                raise ValueError("sorted nonempty non-null values required")
+            nonnull.append(value)
+    if not nonnull:
         raise ValueError("sorted nonempty non-null values required")
-    nulls=len(values)-len(nonnull)
     offset=nulls if placement=="start" else 0
-    if values!=( [None]*nulls+nonnull if placement=="start" else nonnull+[None]*nulls):
-        raise ValueError("nulls must occupy the declared end")
     fn=bisect_left if side=="left" else bisect_right
-    return [None if token(x) is None else offset+fn(nonnull,x) for x in needles],len(values),offset,len(nonnull)
+    return [None if token(x) is None else offset+fn(nonnull,x) for x in needles],total,offset,len(nonnull)
 
 
 def review(plan,observed):

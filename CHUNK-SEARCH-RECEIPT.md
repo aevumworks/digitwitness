@@ -89,3 +89,29 @@ python -B -m unittest chunk_search_window_native_checks -v
 
 The [native window evidence](chunk-search-window-2700-observed.json)
 retains the measured counts and selected direct/trimmed observations.
+
+## Validate one logical window with lower scratch memory
+
+The receipt validates signed integer values, sortedness and the declared
+null end while traversing the approved chunks once. It retains only
+the sorted non-null values for its binary search; it no longer constructs
+an additional fully flattened array or a reconstructed null-suffix
+comparison array. No source or result contract changed.
+
+The exhaustive before/after oracle checked 20,000 small chunk policies,
+including invalid value types, order and null placement, empty chunks,
+both search sides. The existing native PyArrow 27.0.0 plain/run-end and
+trimmed-window experiments were independently rerun: all 4,692 and
+8,736 call summaries and saved observations were identical.
+
+In a local five-run median benchmark over 100,000 approved values
+(80,000 integers, 20,000 nulls, 4,002 needles), traced peak Python
+allocations decreased from 2,472,904 to about 873,000 bytes (about 65%).
+Three measured groups ran faster; one was slower. This is bounded
+receipt scratch memory, not total process RSS or a guarantee of
+speedup; no timing value is asserted in CI.
+
+```sh
+python -S -B -m unittest test_chunk_search_memory
+python -S -B chunk_search_memory_replay.py
+```
