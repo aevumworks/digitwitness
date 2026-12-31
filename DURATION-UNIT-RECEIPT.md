@@ -25,6 +25,21 @@ boundaries. The collector retains the parsed binary64 values from the
 native JSON and writes a batch JSON artifact; it does not preserve
 the producer's original number lexeme.
 
+## No-install captured trial
+
+```sh
+python -S -B try_duration_unit.py
+```
+
+Two pinned captures contain actual native JSON number tokens emitted by
+Pydantic, copied without a float parse/reformat step. Each version includes
+eight native cases (two units, builtin/subclass, two API routes) and four
+deliberate receiver controls: missing, reordered, duplicate row, wrong
+approval pin. The trial invokes the real receipt in a clean interpreter
+with no third-party dependencies and verifies input bytes remain unchanged.
+It does not rerun the native serializer; both native captures are generated
+and byte-compared separately in CI using `duration_unit_capture.py`.
+
 ## Apply the pure-Python receipt
 
 Approve the source independently:

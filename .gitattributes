@@ -74,3 +74,6 @@ examples/arrow-snapshot-captured.json -text
 /visual-chart-*-observed.json -text
 
 /visual-chart-*-captured.json -text
+
+/duration-unit-*-captured.json -text
+/duration-unit-trial-observed.json -text

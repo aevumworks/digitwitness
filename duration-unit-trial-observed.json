@@ -1,0 +1,199 @@
+{
+  "cases": [
+    {
+      "case": "seconds-builtin-adapter",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "seconds-builtin-model",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "seconds-subclass-adapter",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "seconds-subclass-model",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "milliseconds-builtin-adapter",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "milliseconds-builtin-model",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "milliseconds-subclass-adapter",
+      "different": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "exit": 1,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "milliseconds-subclass-model",
+      "different": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "exit": 1,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "missing",
+      "different": [],
+      "exit": 1,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "reordered",
+      "different": [],
+      "exit": 1,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "duplicate-row",
+      "different": null,
+      "exit": 2,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "wrong-pin",
+      "different": null,
+      "exit": 2,
+      "pydantic": "2.13.4"
+    },
+    {
+      "case": "seconds-builtin-adapter",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "seconds-builtin-model",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "seconds-subclass-adapter",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "seconds-subclass-model",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "milliseconds-builtin-adapter",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "milliseconds-builtin-model",
+      "different": [],
+      "exit": 0,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "milliseconds-subclass-adapter",
+      "different": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "exit": 1,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "milliseconds-subclass-model",
+      "different": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "exit": 1,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "missing",
+      "different": [],
+      "exit": 1,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "reordered",
+      "different": [],
+      "exit": 1,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "duplicate-row",
+      "different": null,
+      "exit": 2,
+      "pydantic": "2.14.4"
+    },
+    {
+      "case": "wrong-pin",
+      "different": null,
+      "exit": 2,
+      "pydantic": "2.14.4"
+    }
+  ],
+  "inputs_unchanged": true,
+  "native_serializations_this_run": 0,
+  "versions": 2
+}
