@@ -20,6 +20,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
+| A Parquet table keeps its row count but gains an unapproved column or changes row order | `python -S -B -m unittest test_ordered_table_receipt` | [Ordered table receipt](ORDERED-TABLE-RECEIPT.md) |
 | Appended rows have the right total but wrong amounts per ID | `python -S -B -m unittest test_appender_row_receipt` | [Appender row receipt](APPENDER-ROW-RECEIPT.md) |
 | Directed route and quoted cost disagree | `python -S -B -m unittest test_directed_route_receipt` | [Directed route receipt](DIRECTED-ROUTE-RECEIPT.md) |
 | Identical graph values produce different shortest paths | `python -S -B -m unittest test_shortest_path_receipt` | [Shortest-path receipt](SHORTEST-PATH-RECEIPT.md) |

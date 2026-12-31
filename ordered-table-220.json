@@ -1,0 +1,14 @@
+{
+  "cases": 39,
+  "cli_exits": [
+    1,
+    0,
+    2
+  ],
+  "matched": 18,
+  "order_failures": 3,
+  "polars": "2.2.0",
+  "pyarrow": "25.0.1",
+  "rows_sha256": "9200d853d6323256317e2e3e3ddd31ceeb4074530f9ec264dc03baf3873796f8",
+  "schema_failures": 18
+}

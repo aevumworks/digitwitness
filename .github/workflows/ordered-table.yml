@@ -1,0 +1,28 @@
+name: Native ordered Parquet table receipt
+on:
+  push:
+    paths: ['ordered_table*.py','test_ordered_table_receipt.py','ordered-table-*.json','ORDERED-TABLE-RECEIPT.md','.github/workflows/ordered-table.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.44.2'
+            capture: '1442'
+          - version: '2.2.0'
+            capture: '220'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_ordered_table_receipt
+      - run: python -m pip install polars==${{ matrix.version }} pyarrow==25.0.1
+      - run: python -B ordered_table_native.py > actual.json && cmp actual.json ordered-table-${{ matrix.capture }}.json
