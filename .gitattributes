@@ -44,3 +44,5 @@ examples/arrow-snapshot-captured.json -text
 /boolean-mode-*-observed.json -text
 
 /chunk-search-*-observed.json -text
+
+/decimal-round-*-observed.json -text

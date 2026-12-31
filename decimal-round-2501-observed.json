@@ -1,0 +1,415 @@
+{
+  "counts": {
+    "38/18/down": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/18/half_to_even": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/18/half_towards_infinity": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/18/half_towards_zero": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/18/towards_infinity": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/18/towards_zero": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/18/up": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/2/down": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/2/half_to_even": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/2/half_towards_infinity": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/2/half_towards_zero": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/2/towards_infinity": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/2/towards_zero": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/2/up": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/36/down": {
+      "calls": 36,
+      "values": 1332,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/36/half_to_even": {
+      "calls": 36,
+      "values": 1332,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/36/half_towards_infinity": {
+      "calls": 36,
+      "values": 1332,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/36/half_towards_zero": {
+      "calls": 36,
+      "values": 1332,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/36/towards_infinity": {
+      "calls": 36,
+      "values": 1332,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/36/towards_zero": {
+      "calls": 36,
+      "values": 1332,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/36/up": {
+      "calls": 36,
+      "values": 1332,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/8/down": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/8/half_to_even": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/8/half_towards_infinity": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/8/half_towards_zero": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/8/towards_infinity": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/8/towards_zero": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "38/8/up": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/18/down": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/18/half_to_even": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/18/half_towards_infinity": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/18/half_towards_zero": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/18/towards_infinity": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/18/towards_zero": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/18/up": {
+      "calls": 18,
+      "values": 666,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/2/down": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/2/half_to_even": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/2/half_towards_infinity": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/2/half_towards_zero": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/2/towards_infinity": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/2/towards_zero": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/2/up": {
+      "calls": 2,
+      "values": 74,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/74/down": {
+      "calls": 74,
+      "values": 2738,
+      "wrong_calls": 19,
+      "wrong_values": 218
+    },
+    "76/74/half_to_even": {
+      "calls": 74,
+      "values": 2738,
+      "wrong_calls": 19,
+      "wrong_values": 218
+    },
+    "76/74/half_towards_infinity": {
+      "calls": 74,
+      "values": 2738,
+      "wrong_calls": 19,
+      "wrong_values": 218
+    },
+    "76/74/half_towards_zero": {
+      "calls": 74,
+      "values": 2738,
+      "wrong_calls": 19,
+      "wrong_values": 218
+    },
+    "76/74/towards_infinity": {
+      "calls": 74,
+      "values": 2738,
+      "wrong_calls": 19,
+      "wrong_values": 218
+    },
+    "76/74/towards_zero": {
+      "calls": 74,
+      "values": 2738,
+      "wrong_calls": 19,
+      "wrong_values": 218
+    },
+    "76/74/up": {
+      "calls": 74,
+      "values": 2738,
+      "wrong_calls": 19,
+      "wrong_values": 218
+    },
+    "76/8/down": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/8/half_to_even": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/8/half_towards_infinity": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/8/half_towards_zero": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/8/towards_infinity": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/8/towards_zero": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    },
+    "76/8/up": {
+      "calls": 8,
+      "values": 296,
+      "wrong_calls": 0,
+      "wrong_values": 0
+    }
+  },
+  "examples": [
+    {
+      "expected": "-199999999999999999999999999999990000000000000000000000000000000000000000000",
+      "mode": "towards_zero",
+      "native": "-199999999999999999999999999999980000000000000000000000000000000000000000000",
+      "ndigits": 31,
+      "precision": 76,
+      "scale": 74,
+      "source": "-199999999999999999999999999999999999999999999999999999999999999999999999999"
+    },
+    {
+      "expected": "-200000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mode": "down",
+      "native": "-199999999999999999999999999999990000000000000000000000000000000000000000000",
+      "ndigits": 31,
+      "precision": 76,
+      "scale": 74,
+      "source": "-199999999999999999999999999999999999999999999999999999999999999999999999999"
+    },
+    {
+      "expected": "-199999999999999999999999999999990000000000000000000000000000000000000000000",
+      "mode": "up",
+      "native": "-199999999999999999999999999999980000000000000000000000000000000000000000000",
+      "ndigits": 31,
+      "precision": 76,
+      "scale": 74,
+      "source": "-199999999999999999999999999999999999999999999999999999999999999999999999999"
+    },
+    {
+      "expected": "-200000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mode": "towards_infinity",
+      "native": "-199999999999999999999999999999990000000000000000000000000000000000000000000",
+      "ndigits": 31,
+      "precision": 76,
+      "scale": 74,
+      "source": "-199999999999999999999999999999999999999999999999999999999999999999999999999"
+    },
+    {
+      "expected": "-200000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mode": "half_towards_zero",
+      "native": "-199999999999999999999999999999990000000000000000000000000000000000000000000",
+      "ndigits": 31,
+      "precision": 76,
+      "scale": 74,
+      "source": "-199999999999999999999999999999999999999999999999999999999999999999999999999"
+    },
+    {
+      "expected": "-200000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mode": "half_towards_infinity",
+      "native": "-199999999999999999999999999999990000000000000000000000000000000000000000000",
+      "ndigits": 31,
+      "precision": 76,
+      "scale": 74,
+      "source": "-199999999999999999999999999999999999999999999999999999999999999999999999999"
+    },
+    {
+      "expected": "-200000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mode": "half_to_even",
+      "native": "-199999999999999999999999999999990000000000000000000000000000000000000000000",
+      "ndigits": 31,
+      "precision": 76,
+      "scale": 74,
+      "source": "-199999999999999999999999999999999999999999999999999999999999999999999999999"
+    },
+    {
+      "expected": "-49999999999999999999999999999999900000000000000000000000000000000000000000",
+      "mode": "towards_zero",
+      "native": "-49999999999999999999999999999999800000000000000000000000000000000000000000",
+      "ndigits": 33,
+      "precision": 76,
+      "scale": 74,
+      "source": "-49999999999999999999999999999999999999999999999999999999999999999999999999"
+    }
+  ],
+  "pyarrow": "25.0.1"
+}
