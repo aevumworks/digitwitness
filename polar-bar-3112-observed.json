@@ -1,0 +1,139 @@
+{
+  "counts": {
+    "all_null": 2,
+    "batch_receipt_pass": 32,
+    "compacted_pixels_match": 12,
+    "compacted_receipt_reject": 22,
+    "manual_pixels_match": 32,
+    "plans": 32,
+    "renders": 128,
+    "zero_pixels_match": 32,
+    "zero_receipt_reject": 30
+  },
+  "examples": [
+    {
+      "compacted": [
+        {
+          "bottom": 0.0,
+          "color": "#b83e36",
+          "height": 2.0,
+          "id": "B0",
+          "theta": 0.5,
+          "width": 0.44999999999999996
+        },
+        {
+          "bottom": 0.0,
+          "color": "#0b816b",
+          "height": 3.0,
+          "id": "B2",
+          "theta": 1.5,
+          "width": 0.44999999999999996
+        },
+        {
+          "bottom": 0.0,
+          "color": "#da921c",
+          "height": 1.0,
+          "id": "B3",
+          "theta": 2.5,
+          "width": 0.44999999999999996
+        }
+      ],
+      "observed": [
+        {
+          "bottom": 0.0,
+          "color": "#b83e36",
+          "height": 2.0,
+          "id": "B0",
+          "theta": 0.5,
+          "width": 0.44999999999999996
+        },
+        {
+          "bottom": 0.0,
+          "color": "#da921c",
+          "height": 3.0,
+          "id": "B2",
+          "theta": 2.5,
+          "width": 0.44999999999999996
+        },
+        {
+          "bottom": 0.0,
+          "color": "#3549ba",
+          "height": 1.0,
+          "id": "B3",
+          "theta": 4.0,
+          "width": 0.44999999999999996
+        }
+      ],
+      "plan": [
+        {
+          "bottom": 0,
+          "color": "#b83e36",
+          "height": 2,
+          "id": "B0",
+          "theta": 0.5,
+          "width": 0.45
+        },
+        {
+          "bottom": 0,
+          "color": "#0b816b",
+          "height": null,
+          "id": "B1",
+          "theta": 1.5,
+          "width": 0.45
+        },
+        {
+          "bottom": 0,
+          "color": "#da921c",
+          "height": 3,
+          "id": "B2",
+          "theta": 2.5,
+          "width": 0.45
+        },
+        {
+          "bottom": 0,
+          "color": "#3549ba",
+          "height": 1,
+          "id": "B3",
+          "theta": 4.0,
+          "width": 0.45
+        }
+      ],
+      "zero": [
+        {
+          "bottom": 0.0,
+          "color": "#b83e36",
+          "height": 2.0,
+          "id": "B0",
+          "theta": 0.5,
+          "width": 0.44999999999999996
+        },
+        {
+          "bottom": 0.0,
+          "color": "#0b816b",
+          "height": 0.0,
+          "id": "B1",
+          "theta": 1.5,
+          "width": 0.44999999999999996
+        },
+        {
+          "bottom": 0.0,
+          "color": "#da921c",
+          "height": 3.0,
+          "id": "B2",
+          "theta": 2.5,
+          "width": 0.44999999999999996
+        },
+        {
+          "bottom": 0.0,
+          "color": "#3549ba",
+          "height": 1.0,
+          "id": "B3",
+          "theta": 4.0,
+          "width": 0.44999999999999996
+        }
+      ],
+      "zero_pixels_match": true
+    }
+  ],
+  "matplotlib": "3.11.2"
+}

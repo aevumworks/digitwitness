@@ -46,3 +46,5 @@ examples/arrow-snapshot-captured.json -text
 /chunk-search-*-observed.json -text
 
 /decimal-round-*-observed.json -text
+
+/polar-bar-*-observed.json -text

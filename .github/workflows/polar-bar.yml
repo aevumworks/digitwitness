@@ -1,0 +1,31 @@
+name: Native polar bar identity receipt
+on:
+  push:
+    paths: ['.github/workflows/polar-bar.yml','polar_bar*.py','test_polar_bar_receipt.py','polar-bar-*-observed.json','POLAR-BAR-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/polar-bar.yml','polar_bar*.py','test_polar_bar_receipt.py','polar-bar-*-observed.json','POLAR-BAR-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - matplotlib: '3.10.8'
+            tag: '3108'
+          - matplotlib: '3.11.2'
+            tag: '3112'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_polar_bar_receipt
+      - run: python -m pip install matplotlib==${{ matrix.matplotlib }} numpy==2.3.5
+      - run: |
+          python -B polar_bar_replay.py > observed.json
+          python -c "import json; assert json.load(open('observed.json'))==json.load(open('polar-bar-${{ matrix.tag }}-observed.json'))"
