@@ -70,3 +70,5 @@ examples/arrow-snapshot-captured.json -text
 /masked-stack-area-*-observed.json -text
 
 /pie-label-*-observed.json -text
+
+/visual-chart-*-observed.json -text
