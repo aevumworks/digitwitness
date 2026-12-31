@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "case": "join",
+      "changed_ids": [
+        "row1",
+        "row2"
+      ],
+      "exit": 1,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "merge",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "reordered",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "missing",
+      "changed_ids": [],
+      "exit": 1,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "wrong_pin",
+      "changed_ids": null,
+      "exit": 2,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "join",
+      "changed_ids": [
+        "row1",
+        "row2"
+      ],
+      "exit": 1,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "merge",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "reordered",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "missing",
+      "changed_ids": [],
+      "exit": 1,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "wrong_pin",
+      "changed_ids": null,
+      "exit": 2,
+      "pandas": "3.1.2"
+    }
+  ],
+  "files_unchanged": true,
+  "native_dataframes_this_run": 0,
+  "versions": 2
+}

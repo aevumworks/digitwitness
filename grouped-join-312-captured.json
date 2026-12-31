@@ -1,0 +1,87 @@
+{
+  "observations": {
+    "join": [
+      {
+        "id": "row0",
+        "value": 7
+      },
+      {
+        "id": "row1",
+        "value": null
+      },
+      {
+        "id": "row2",
+        "value": 99
+      }
+    ],
+    "merge": [
+      {
+        "id": "row0",
+        "value": 7
+      },
+      {
+        "id": "row1",
+        "value": 99
+      },
+      {
+        "id": "row2",
+        "value": null
+      }
+    ]
+  },
+  "pandas": "3.1.2",
+  "plan": {
+    "include_null_groups": true,
+    "left": [
+      {
+        "id": "row0",
+        "key": [
+          "x",
+          1
+        ]
+      },
+      {
+        "id": "row1",
+        "key": [
+          null,
+          1
+        ]
+      },
+      {
+        "id": "row2",
+        "key": [
+          "y",
+          1
+        ]
+      }
+    ],
+    "match_nulls": true,
+    "source": [
+      {
+        "id": "s0",
+        "key": [
+          "x",
+          1
+        ],
+        "value": 10
+      },
+      {
+        "id": "s1",
+        "key": [
+          null,
+          1
+        ],
+        "value": 99
+      },
+      {
+        "id": "s2",
+        "key": [
+          "x",
+          1
+        ],
+        "value": -3
+      }
+    ],
+    "width": 2
+  }
+}

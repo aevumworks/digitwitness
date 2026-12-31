@@ -1,9 +1,9 @@
 name: Native grouped null-key join
 on:
   push:
-    paths: ['.github/workflows/grouped-join.yml','group_join_receipt.py','grouped_join_replay.py','test_group_join_receipt.py','grouped-join-*-observed.json','GROUPED-JOIN-RECEIPT.md']
+    paths: ['.github/workflows/grouped-join.yml','group_join_receipt.py','grouped_join_replay.py','test_group_join_receipt.py','grouped-join-*-observed.json','GROUPED-JOIN-RECEIPT.md','try_group_join.py','test_try_group_join.py','grouped-join-*-captured.json','grouped-join-trial-observed.json']
   pull_request:
-    paths: ['.github/workflows/grouped-join.yml','group_join_receipt.py','grouped_join_replay.py','test_group_join_receipt.py','grouped-join-*-observed.json','GROUPED-JOIN-RECEIPT.md']
+    paths: ['.github/workflows/grouped-join.yml','group_join_receipt.py','grouped_join_replay.py','test_group_join_receipt.py','grouped-join-*-observed.json','GROUPED-JOIN-RECEIPT.md','try_group_join.py','test_try_group_join.py','grouped-join-*-captured.json','grouped-join-trial-observed.json']
 permissions:
   contents: read
 jobs:
@@ -22,8 +22,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_group_join_receipt -v
+      - run: python -S -B -m unittest test_group_join_receipt test_try_group_join -v
+      - run: |
+          python -S -B try_group_join.py > offline.json
+          cmp offline.json grouped-join-trial-observed.json
       - run: python -m pip install numpy==2.3.5 pandas==${{ matrix.version }}
       - run: |
           python -B grouped_join_replay.py > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('grouped-join-${{ matrix.report }}-observed.json'))"
+      - run: |
+          python -B grouped_join_replay.py --capture > captured.json
+          python -c "import json;assert json.load(open('captured.json'))==json.load(open('grouped-join-${{ matrix.report }}-captured.json'))"

@@ -54,3 +54,17 @@ python -S -B -m unittest test_group_join_receipt -v
 ```
 Frozen independent observations: [2.2.3](grouped-join-223-observed.json),
 [3.1.2](grouped-join-312-observed.json).
+
+## No-install preview of the actual captured outputs
+
+```sh
+python -S -B try_group_join.py
+```
+
+This uses exact pinned output rosters captured from both native pandas
+versions, rather than rerunning either DataFrame engine. Ten CLI verdicts
+include actual wrong join values, correct merge, reorder, missing row,
+and incorrect approval pin. No dependency, no producer invocation,
+no source changes. [Observed replay](grouped-join-trial-observed.json).
+Generate native captures separately via `python -B grouped_join_replay.py
+--capture` with the relevant installed version.
