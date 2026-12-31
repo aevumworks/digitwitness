@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "case": "zero_sensitive",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "zero_insensitive",
+      "changed_ids": [
+        "0",
+        "1",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "8",
+        "9"
+      ],
+      "exit": 1,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "escaped_newline",
+      "changed_ids": [
+        "0",
+        "1",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "8",
+        "9"
+      ],
+      "exit": 1,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "literal_backref",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "backref_error",
+      "changed_ids": null,
+      "exit": 2,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "ordinary_insensitive",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "reordered",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "missing",
+      "changed_ids": [],
+      "exit": 1,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "wrong_pin",
+      "changed_ids": null,
+      "exit": 2,
+      "pandas": "2.2.3"
+    },
+    {
+      "case": "zero_sensitive",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "zero_insensitive",
+      "changed_ids": [
+        "0",
+        "1",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "8",
+        "9"
+      ],
+      "exit": 1,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "escaped_newline",
+      "changed_ids": [
+        "0",
+        "1",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "8",
+        "9"
+      ],
+      "exit": 1,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "literal_backref",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "backref_error",
+      "changed_ids": null,
+      "exit": 2,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "ordinary_insensitive",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "reordered",
+      "changed_ids": [],
+      "exit": 0,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "missing",
+      "changed_ids": [],
+      "exit": 1,
+      "pandas": "3.1.2"
+    },
+    {
+      "case": "wrong_pin",
+      "changed_ids": null,
+      "exit": 2,
+      "pandas": "3.1.2"
+    }
+  ],
+  "files_unchanged": true,
+  "native_dataframes_this_run": 0,
+  "versions": 2
+}

@@ -1,4 +1,5 @@
 """Native pandas study; all inputs are synthetic, no service or private data."""
+import argparse
 import itertools
 import json
 import warnings
@@ -36,4 +37,32 @@ def run():
             "zero_limit_status_counts":dict(Counter(c["status"] for c in results if c["n"]==0)),
             "cases":results}
 
-if __name__=="__main__":print(json.dumps(run(),ensure_ascii=True,sort_keys=True))
+def capture():
+    specs=[
+        ("zero_sensitive","string[python]","a","X",0,True),
+        ("zero_insensitive","string[pyarrow]","a","X",0,False),
+        ("escaped_newline","string[python]","a",r"\n",1,False),
+        ("literal_backref","string[python]","a",r"\1",1,True),
+        ("backref_error","string[python]","a",r"\1",1,False),
+        ("ordinary_insensitive","string[pyarrow]","a","X",2,False),
+    ]
+    cases=[]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for name,dtype,pattern,replacement,n,case in specs:
+            plan={"pattern":pattern,"replacement":replacement,"n":n,
+                  "case_mode":"sensitive" if case else "ascii-insensitive",
+                  "rows":[{"id":str(i),"text":v} for i,v in enumerate(VALUES)]}
+            try:
+                actual=pd.Series(VALUES,dtype=dtype).str.replace(pattern,replacement,n=n,regex=False,case=case).tolist()
+            except Exception as exc:
+                observed=None;error=type(exc).__name__
+            else:
+                observed=[{"id":str(i),"text":None if pd.isna(v) else v} for i,v in enumerate(actual)]
+                error=None
+            cases.append({"case":name,"dtype":dtype,"plan":plan,"observed":observed,"error":error})
+    return {"pandas":pd.__version__,"cases":cases}
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--capture",action="store_true");a=p.parse_args()
+    print(json.dumps(capture() if a.capture else run(),ensure_ascii=True,sort_keys=True))

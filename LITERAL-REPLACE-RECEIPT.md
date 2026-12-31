@@ -15,6 +15,14 @@ strings from left to right; `n=-1` repeats all matches, `n=0` changes none and
 positive `n` limits the replacements per row. Null remains distinct from empty
 text. Row order does not affect identity.
 
+## Try captured native outputs without pandas
+
+Run `python -S -B try_literal_replace.py` from the source directory. It
+replays two pinned actual captures and three explicit delivery controls per
+version through the receipt CLI, without rerunning pandas. A producer error
+remains unavailable (exit 2), not a fabricated receiver output. The trial
+checks 18 verdicts and leaves both inputs unchanged.
+
 ## Actual native comparison
 
 Run `python -B literal_replace_replay.py` with pandas, NumPy and PyArrow

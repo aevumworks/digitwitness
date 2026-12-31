@@ -28,3 +28,6 @@ examples/arrow-snapshot-captured.json -text
 
 # Native grouped join output is pinned byte-for-byte by the offline trial.
 /grouped-join-*-captured.json -text
+
+# Native literal replacement captures are byte-pinned by the offline trial.
+/literal-replace-*-captured.json -text
