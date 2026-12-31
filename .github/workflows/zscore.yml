@@ -1,0 +1,31 @@
+name: Native standardization receipt
+on:
+  push:
+    paths: ['.github/workflows/zscore.yml','zscore*.py','test_zscore_receipt.py','zscore-*-observed.json','ZSCORE-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/zscore.yml','zscore*.py','test_zscore_receipt.py','zscore-*-observed.json','ZSCORE-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - scipy: '1.17.0'
+            tag: '117'
+          - scipy: '1.18.0'
+            tag: '118'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_zscore_receipt
+      - run: python -m pip install scipy==${{ matrix.scipy }} numpy==2.3.5
+      - run: |
+          python -B zscore_replay.py > actual.json
+          python -c "import json;from zscore_receipt import review; a=json.load(open('actual.json')); b=json.load(open('zscore-${{ matrix.tag }}-observed.json')); assert a['counts']==b['counts'] and a['scipy']==b['scipy']; assert all(review(x['plan'],x['stable'])['matched'] and not review(x['plan'],x['native'])['matched'] for x in a['examples'])"

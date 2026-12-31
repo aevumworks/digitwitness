@@ -1,0 +1,205 @@
+{
+  "counts": {
+    "maxabs_then_native/close": {
+      "all_zero": 0,
+      "cases": 21,
+      "nonfinite": 0,
+      "wrong": 21,
+      "wrong_values": 126
+    },
+    "maxabs_then_native/mixed": {
+      "all_zero": 0,
+      "cases": 21,
+      "nonfinite": 0,
+      "wrong": 0,
+      "wrong_values": 0
+    },
+    "maxabs_then_native/positive": {
+      "all_zero": 0,
+      "cases": 21,
+      "nonfinite": 0,
+      "wrong": 0,
+      "wrong_values": 0
+    },
+    "maxabs_then_native/signed": {
+      "all_zero": 0,
+      "cases": 21,
+      "nonfinite": 0,
+      "wrong": 0,
+      "wrong_values": 0
+    },
+    "maxabs_then_native/symmetric": {
+      "all_zero": 0,
+      "cases": 21,
+      "nonfinite": 0,
+      "wrong": 0,
+      "wrong_values": 0
+    },
+    "native/close": {
+      "all_zero": 3,
+      "cases": 21,
+      "nonfinite": 36,
+      "wrong": 21,
+      "wrong_values": 126
+    },
+    "native/mixed": {
+      "all_zero": 6,
+      "cases": 21,
+      "nonfinite": 18,
+      "wrong": 12,
+      "wrong_values": 72
+    },
+    "native/positive": {
+      "all_zero": 6,
+      "cases": 21,
+      "nonfinite": 18,
+      "wrong": 12,
+      "wrong_values": 72
+    },
+    "native/signed": {
+      "all_zero": 6,
+      "cases": 21,
+      "nonfinite": 18,
+      "wrong": 12,
+      "wrong_values": 72
+    },
+    "native/symmetric": {
+      "all_zero": 6,
+      "cases": 21,
+      "nonfinite": 18,
+      "wrong": 12,
+      "wrong_values": 54
+    },
+    "power2_pivot/close": {
+      "all_zero": 0,
+      "cases": 21,
+      "nonfinite": 0,
+      "wrong": 0,
+      "wrong_values": 0
+    },
+    "power2_pivot/mixed": {
+      "all_zero": 0,
+      "cases": 21,
+      "nonfinite": 0,
+      "wrong": 0,
+      "wrong_values": 0
+    },
+    "power2_pivot/positive": {
+      "all_zero": 0,
+      "cases": 21,
+      "nonfinite": 0,
+      "wrong": 0,
+      "wrong_values": 0
+    },
+    "power2_pivot/signed": {
+      "all_zero": 0,
+      "cases": 21,
+      "nonfinite": 0,
+      "wrong": 0,
+      "wrong_values": 0
+    },
+    "power2_pivot/symmetric": {
+      "all_zero": 0,
+      "cases": 21,
+      "nonfinite": 0,
+      "wrong": 0,
+      "wrong_values": 0
+    }
+  },
+  "examples": [
+    {
+      "expected": [
+        "-0x1.07803c54684f9p+0",
+        "-0x1.9e12a7f25ac64p-1",
+        "-0x1.2d24d73be4ed4p-1",
+        "-0x1.2d24d73be4ed3p-3",
+        "0x1.786e0d0ade288p-1",
+        "0x1.d689904d95b2cp+0"
+      ],
+      "family": "positive",
+      "native": [
+        "-0x0.0p+0",
+        "-0x0.0p+0",
+        "-0x0.0p+0",
+        "-0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "normalized": [
+        "-0x1.07803c54684f8p+0",
+        "-0x1.9e12a7f25ac61p-1",
+        "-0x1.2d24d73be4ed2p-1",
+        "-0x1.2d24d73be4ecdp-3",
+        "0x1.786e0d0ade288p-1",
+        "0x1.d689904d95b2bp+0"
+      ],
+      "plan": {
+        "ddof": 0,
+        "values": [
+          "0x1.6c2d4256ffcc3p+531",
+          "0x1.6c2d4256ffcc3p+532",
+          "0x1.1121f1c13fd92p+533",
+          "0x1.c73892ecbfbf4p+533",
+          "0x1.99b2eaa1dfc5bp+534",
+          "0x1.3ea79a0c1fd2bp+535"
+        ]
+      },
+      "stable": [
+        "-0x1.07803c54684f9p+0",
+        "-0x1.9e12a7f25ac62p-1",
+        "-0x1.2d24d73be4ed4p-1",
+        "-0x1.2d24d73be4ed6p-3",
+        "0x1.786e0d0ade288p-1",
+        "0x1.d689904d95b2bp+0"
+      ]
+    },
+    {
+      "expected": [
+        "-0x1.e1daff85444ddp-1",
+        "-0x1.8497d652b2f47p-1",
+        "-0x1.2754ad20219b1p-1",
+        "-0x1.b3396aebfba12p-3",
+        "0x1.083e4a0f467d4p-1",
+        "0x1.f92bc9d1e8a43p+0"
+      ],
+      "family": "close",
+      "native": [
+        "-0x1.ddf4acfb364c3p-1",
+        "-0x1.80b233d07062dp-1",
+        "-0x1.236fbaa5aa796p-1",
+        "-0x1.a3ab21407a9a5p-3",
+        "0x1.0c1f1c5af8ff1p-1",
+        "0x1.fb1972d894252p+0"
+      ],
+      "normalized": [
+        "-0x1.e3cb816a51669p-1",
+        "-0x1.8688843a105c0p-1",
+        "-0x1.29458709cf518p-1",
+        "-0x1.bafe32a534f1fp-3",
+        "0x1.064c6817b6ed9p-1",
+        "0x1.f83228ccdfa0dp+0"
+      ],
+      "plan": {
+        "ddof": 0,
+        "values": [
+          "0x1.0000000000000p+0",
+          "0x1.0000000000008p+0",
+          "0x1.0000000000010p+0",
+          "0x1.0000000000020p+0",
+          "0x1.0000000000040p+0",
+          "0x1.0000000000080p+0"
+        ]
+      },
+      "stable": [
+        "-0x1.e1daff85444ddp-1",
+        "-0x1.8497d652b2f47p-1",
+        "-0x1.2754ad20219b1p-1",
+        "-0x1.b3396aebfba14p-3",
+        "0x1.083e4a0f467d4p-1",
+        "0x1.f92bc9d1e8a41p+0"
+      ]
+    }
+  ],
+  "numpy": "2.3.5",
+  "scipy": "1.18.0"
+}

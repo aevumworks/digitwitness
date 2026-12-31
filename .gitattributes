@@ -54,3 +54,5 @@ examples/arrow-snapshot-captured.json -text
 /discrete-quantile-*-observed.json -text
 
 /hdf5-index-*-observed.json -text
+
+/zscore-*-observed.json -text
