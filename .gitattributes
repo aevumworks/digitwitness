@@ -68,3 +68,5 @@ examples/arrow-snapshot-captured.json -text
 /streamplot-norm-*-observed.json -text
 
 /masked-stack-area-*-observed.json -text
+
+/pie-label-*-observed.json -text
