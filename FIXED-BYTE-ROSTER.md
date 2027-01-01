@@ -26,3 +26,31 @@ The explicit-column control passes, the dtype-discovery sample is missing
 all four row records. Exit 0 passes, exit 1 differs, exit 2 invalid prior
 evidence. No file modification or native library is needed for review.
 Reproduce with `python fixed_byte_native.py` on either pinned pandas.
+
+## Actual Parquet delivery: require fixed-size binary explicitly
+
+Native Arrow 25.0.1 and 27.0.0 exported 24 invented Parquet files across
+three physical widths (4, 8, 16) and four construction methods. Inferred
+binary from a NumPy fixed-width byte array kept only the prefix before an
+embedded zero in the selected test row. Constructing from a logical
+Python bytes list preserved the interior zero but omitted trailing zero
+padding. These are representations with different declared contracts,
+not a claim that every inferred binary conversion is defective.
+
+The explicit fixed-size binary type applied to the NumPy source or to
+explicitly padded byte records retained the full physical width in all
+12 control files. The 12 inferred files failed the independently pinned
+fixed-width contract. The actual Parquet receipt checks the explicit
+column schema, exact width, stable row IDs and every record's physical
+bytes, without altering the local file.
+
+```sh
+python fixed_byte_parquet.py examples/fixed-byte-parquet/plan.json examples/fixed-byte-parquet/fixed.parquet --plan-sha256 228afb2a835850647cc6a434ac3c31bbcd5368a2b0fca3613c714db1cf823a65
+```
+
+This optional direct-file reader requires PyArrow; the existing JSON
+receipt remains dependency-free. The pinned actual inferred sample is
+rejected. The tool does not establish arbitrary Parquet validity or
+recover information already lost before export. It is meant for
+trusted, bounded local two-column files under an independently approved
+fixed-width contract.

@@ -1,0 +1,185 @@
+{
+  "rows": [
+    {
+      "mode": "numpy-infer",
+      "r1_observed_hex": "42",
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": false,
+        "wrong": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      "schema": "binary",
+      "width": 4
+    },
+    {
+      "mode": "list-infer",
+      "r1_observed_hex": "420043",
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": false,
+        "wrong": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      "schema": "binary",
+      "width": 4
+    },
+    {
+      "mode": "numpy-fixed",
+      "r1_observed_hex": "42004300",
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": true,
+        "wrong": []
+      },
+      "schema": "fixed_size_binary[4]",
+      "width": 4
+    },
+    {
+      "mode": "padded-fixed",
+      "r1_observed_hex": "42004300",
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": true,
+        "wrong": []
+      },
+      "schema": "fixed_size_binary[4]",
+      "width": 4
+    },
+    {
+      "mode": "numpy-infer",
+      "r1_observed_hex": "42",
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": false,
+        "wrong": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      "schema": "binary",
+      "width": 8
+    },
+    {
+      "mode": "list-infer",
+      "r1_observed_hex": "420043",
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": false,
+        "wrong": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      "schema": "binary",
+      "width": 8
+    },
+    {
+      "mode": "numpy-fixed",
+      "r1_observed_hex": "4200430000000000",
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": true,
+        "wrong": []
+      },
+      "schema": "fixed_size_binary[8]",
+      "width": 8
+    },
+    {
+      "mode": "padded-fixed",
+      "r1_observed_hex": "4200430000000000",
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": true,
+        "wrong": []
+      },
+      "schema": "fixed_size_binary[8]",
+      "width": 8
+    },
+    {
+      "mode": "numpy-infer",
+      "r1_observed_hex": "42",
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": false,
+        "wrong": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      "schema": "binary",
+      "width": 16
+    },
+    {
+      "mode": "list-infer",
+      "r1_observed_hex": "420043",
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": false,
+        "wrong": [
+          "r0",
+          "r1",
+          "r2"
+        ]
+      },
+      "schema": "binary",
+      "width": 16
+    },
+    {
+      "mode": "numpy-fixed",
+      "r1_observed_hex": "42004300000000000000000000000000",
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": true,
+        "wrong": []
+      },
+      "schema": "fixed_size_binary[16]",
+      "width": 16
+    },
+    {
+      "mode": "padded-fixed",
+      "r1_observed_hex": "42004300000000000000000000000000",
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "width_matches": true,
+        "wrong": []
+      },
+      "schema": "fixed_size_binary[16]",
+      "width": 16
+    }
+  ],
+  "version": "27.0.0"
+}

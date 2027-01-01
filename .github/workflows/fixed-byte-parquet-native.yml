@@ -1,0 +1,29 @@
+name: Native fixed byte Parquet delivery
+on:
+  push:
+    paths: ['fixed_byte_parquet*.py','test_fixed_byte_parquet.py','fixed-byte-parquet-*-observed.json','examples/fixed-byte-parquet/**','.github/workflows/fixed-byte-parquet-native.yml']
+  pull_request:
+    paths: ['fixed_byte_parquet*.py','test_fixed_byte_parquet.py','fixed-byte-parquet-*-observed.json','examples/fixed-byte-parquet/**','.github/workflows/fixed-byte-parquet-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '25.0.1', tag: '2501'}
+          - {version: '27.0.0', tag: '2700'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pyarrow==${{ matrix.version }}
+      - run: python -B -m unittest test_fixed_byte_parquet
+      - run: |
+          python -B fixed_byte_parquet_native.py > actual.json
+          cmp actual.json fixed-byte-parquet-${{ matrix.tag }}-observed.json
