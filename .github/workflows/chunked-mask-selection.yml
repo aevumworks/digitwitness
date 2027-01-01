@@ -1,0 +1,24 @@
+name: Native bounded mask selection
+on:
+  push:
+    paths: ['studies/mask-selection/bounded_mask_take.py','studies/mask-selection/chunked*.py','studies/mask-selection/chunked-*.json','.github/workflows/chunked-mask-selection.yml']
+  pull_request:
+    paths: ['studies/mask-selection/bounded_mask_take.py','studies/mask-selection/chunked*.py','studies/mask-selection/chunked-*.json','.github/workflows/chunked-mask-selection.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        numpy: ['2.3.5','2.6.0']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==${{ matrix.numpy }}
+      - run: python -B studies/mask-selection/chunked_checks.py

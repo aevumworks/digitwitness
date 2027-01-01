@@ -1,0 +1,377 @@
+{
+  "numpy": "2.3.5",
+  "rows": [
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 53120,
+        "output_bytes": 799360,
+        "selected": 99920
+      },
+      "columns": 1,
+      "density": 0.1,
+      "mask": "random",
+      "selected": 99920,
+      "timings": {
+        "chunk256k": {
+          "ns": 1688868.0,
+          "peak_bytes": 1011980
+        },
+        "chunk64k": {
+          "ns": 1967216.5,
+          "peak_bytes": 856764
+        },
+        "direct": {
+          "ns": 2611886.5,
+          "peak_bytes": 799848
+        },
+        "shared": {
+          "ns": 2118212.5,
+          "peak_bytes": 1599416
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 263736,
+        "output_bytes": 4004272,
+        "selected": 500534
+      },
+      "columns": 1,
+      "density": 0.5,
+      "mask": "random",
+      "selected": 500534,
+      "timings": {
+        "chunk256k": {
+          "ns": 1666090.0,
+          "peak_bytes": 5058556
+        },
+        "chunk64k": {
+          "ns": 1880636.0,
+          "peak_bytes": 4271564
+        },
+        "direct": {
+          "ns": 7323119.0,
+          "peak_bytes": 4004760
+        },
+        "shared": {
+          "ns": 1670181.5,
+          "peak_bytes": 8009240
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 472472,
+        "output_bytes": 7201016,
+        "selected": 900127
+      },
+      "columns": 1,
+      "density": 0.9,
+      "mask": "random",
+      "selected": 900127,
+      "timings": {
+        "chunk256k": {
+          "ns": 1985104.5,
+          "peak_bytes": 9092764
+        },
+        "chunk64k": {
+          "ns": 2117929.5,
+          "peak_bytes": 7677332
+        },
+        "direct": {
+          "ns": 2812127.0,
+          "peak_bytes": 7201504
+        },
+        "shared": {
+          "ns": 1996200.0,
+          "peak_bytes": 14402728
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 524288,
+        "output_bytes": 800000,
+        "selected": 100000
+      },
+      "columns": 1,
+      "density": 0.1,
+      "mask": "block",
+      "selected": 100000,
+      "timings": {
+        "chunk256k": {
+          "ns": 405662.0,
+          "peak_bytes": 1602660
+        },
+        "chunk64k": {
+          "ns": 333438.5,
+          "peak_bytes": 1326948
+        },
+        "direct": {
+          "ns": 574945.5,
+          "peak_bytes": 800488
+        },
+        "shared": {
+          "ns": 237180.0,
+          "peak_bytes": 1600696
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 524288,
+        "output_bytes": 4000000,
+        "selected": 500000
+      },
+      "columns": 1,
+      "density": 0.5,
+      "mask": "block",
+      "selected": 500000,
+      "timings": {
+        "chunk256k": {
+          "ns": 1008668.0,
+          "peak_bytes": 6099812
+        },
+        "chunk64k": {
+          "ns": 968282.0,
+          "peak_bytes": 4527732
+        },
+        "direct": {
+          "ns": 729695.0,
+          "peak_bytes": 4000488
+        },
+        "shared": {
+          "ns": 1018437.0,
+          "peak_bytes": 8000696
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 524288,
+        "output_bytes": 7200000,
+        "selected": 900000
+      },
+      "columns": 1,
+      "density": 0.9,
+      "mask": "block",
+      "selected": 900000,
+      "timings": {
+        "chunk256k": {
+          "ns": 1712199.5,
+          "peak_bytes": 9300116
+        },
+        "chunk64k": {
+          "ns": 1680105.5,
+          "peak_bytes": 7728452
+        },
+        "direct": {
+          "ns": 1006536.5,
+          "peak_bytes": 7200488
+        },
+        "shared": {
+          "ns": 1884686.5,
+          "peak_bytes": 14400696
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 53296,
+        "output_bytes": 2398560,
+        "selected": 99940
+      },
+      "columns": 4,
+      "density": 0.1,
+      "mask": "random",
+      "selected": 99940,
+      "timings": {
+        "chunk256k": {
+          "ns": 3463662.5,
+          "peak_bytes": 2612012
+        },
+        "chunk64k": {
+          "ns": 3446126.0,
+          "peak_bytes": 2461844
+        },
+        "direct": {
+          "ns": 10546402.5,
+          "peak_bytes": 2399368
+        },
+        "shared": {
+          "ns": 3803096.5,
+          "peak_bytes": 3199064
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 263896,
+        "output_bytes": 11998200,
+        "selected": 499925
+      },
+      "columns": 4,
+      "density": 0.5,
+      "mask": "random",
+      "selected": 499925,
+      "timings": {
+        "chunk256k": {
+          "ns": 5071822.0,
+          "peak_bytes": 13051676
+        },
+        "chunk64k": {
+          "ns": 5237101.5,
+          "peak_bytes": 12271076
+        },
+        "direct": {
+          "ns": 29204924.0,
+          "peak_bytes": 11999008
+        },
+        "shared": {
+          "ns": 5402593.5,
+          "peak_bytes": 15998584
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 473240,
+        "output_bytes": 21603192,
+        "selected": 900133
+      },
+      "columns": 4,
+      "density": 0.9,
+      "mask": "random",
+      "selected": 900133,
+      "timings": {
+        "chunk256k": {
+          "ns": 7051046.5,
+          "peak_bytes": 23496524
+        },
+        "chunk64k": {
+          "ns": 9313824.0,
+          "peak_bytes": 22085284
+        },
+        "direct": {
+          "ns": 12143858.5,
+          "peak_bytes": 21604000
+        },
+        "shared": {
+          "ns": 9245496.0,
+          "peak_bytes": 28805240
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 524288,
+        "output_bytes": 2400000,
+        "selected": 100000
+      },
+      "columns": 4,
+      "density": 0.1,
+      "mask": "block",
+      "selected": 100000,
+      "timings": {
+        "chunk256k": {
+          "ns": 543653.5,
+          "peak_bytes": 3203308
+        },
+        "chunk64k": {
+          "ns": 588939.5,
+          "peak_bytes": 2927596
+        },
+        "direct": {
+          "ns": 1830572.0,
+          "peak_bytes": 2400808
+        },
+        "shared": {
+          "ns": 513086.0,
+          "peak_bytes": 3200984
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 524288,
+        "output_bytes": 12000000,
+        "selected": 500000
+      },
+      "columns": 4,
+      "density": 0.5,
+      "mask": "block",
+      "selected": 500000,
+      "timings": {
+        "chunk256k": {
+          "ns": 2742724.0,
+          "peak_bytes": 14100460
+        },
+        "chunk64k": {
+          "ns": 2644554.5,
+          "peak_bytes": 12530540
+        },
+        "direct": {
+          "ns": 2578828.5,
+          "peak_bytes": 12000808
+        },
+        "shared": {
+          "ns": 2969344.5,
+          "peak_bytes": 16000984
+        }
+      }
+    },
+    {
+      "chunk64k": {
+        "chunk_rows": 65536,
+        "index_bytes_bound": 524288,
+        "index_bytes_peak": 524288,
+        "output_bytes": 21600000,
+        "selected": 900000
+      },
+      "columns": 4,
+      "density": 0.9,
+      "mask": "block",
+      "selected": 900000,
+      "timings": {
+        "chunk256k": {
+          "ns": 6143660.5,
+          "peak_bytes": 23701484
+        },
+        "chunk64k": {
+          "ns": 5603479.5,
+          "peak_bytes": 22133420
+        },
+        "direct": {
+          "ns": 4475399.5,
+          "peak_bytes": 21600808
+        },
+        "shared": {
+          "ns": 6067006.5,
+          "peak_bytes": 28800984
+        }
+      }
+    }
+  ]
+}

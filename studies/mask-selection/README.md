@@ -71,3 +71,55 @@ orders. These local medians are not guarantees; rerun on actual hardware
 and workload, including allocation constraints.
 
 Raw follow-up results: [2.3.5](reuse-235.json), [2.6.0](reuse-260.json).
+
+## Bound the shared index memory instead of building a full index
+
+The new small [chunked selector](bounded_mask_take.py) preallocates each
+final output after counting selected rows, visits the mask in bounded
+contiguous blocks, and reuses the one block-local index across all
+approved columns. It writes directly into the corresponding output
+slice using in-range indices. Passing `max_index_bytes` specifies the
+maximum materialized integer index array, not a promise of total
+process memory: output allocation, NumPy temporaries and inputs remain.
+
+```python
+from bounded_mask_take import select
+outputs, receipt = select([x, y], mask, max_index_bytes=512*1024)
+```
+
+Only stable, aligned, native-endian contiguous 1D arrays with supported
+fixed-width numeric dtypes and a contiguous boolean mask are admitted.
+No input is mutated. The caller must keep inputs quiet during the
+operation; this is not an atomic snapshot, arbitrary multidimensional
+selector, object dtype path or in-place assignment. The receipt reports
+actual largest materialized index array, selected count, output bytes
+and chunk size, plus the declared index byte bound.
+
+On each of NumPy 2.3.5 and 2.6.0, 12 native 1M-row experiments compared
+one or four columns, random or block masks, 10/50/90% selections and
+direct indexing, full shared index, 64K- and 256K-row blocks. All
+ordered results matched exact bytes and dtype. Six timed repetitions
+rotate strategy order, including output and index creation.
+Incremental allocations were separately observed with tracemalloc.
+
+| 1M random 50% | Direct | Full shared index | 64K-row blocks |
+|---|---:|---:|---:|
+| NumPy 2.3.5, one col | 7.32 ms / 4.00 MB | 1.67 ms / 8.01 MB | 1.88 ms / 4.27 MB |
+| NumPy 2.3.5, four cols | 29.20 ms / 12.00 MB | 5.40 ms / 16.00 MB | 5.24 ms / 12.27 MB |
+| NumPy 2.6.0, one col | 6.65 ms / 4.00 MB | 1.76 ms / 8.01 MB | 1.98 ms / 4.27 MB |
+| NumPy 2.6.0, four cols | 28.04 ms / 12.00 MB | 5.79 ms / 16.00 MB | 5.08 ms / 12.26 MB |
+
+These medians are one local timing run, not a universal speed promise.
+For the 50% one-column case the actual peak block index was 263,736
+bytes versus about 4 MB full index. Contiguous/dense masks may favor
+direct selection; choose the explicit budget and benchmark your workload.
+
+```sh
+python studies/mask-selection/chunked.py
+python studies/mask-selection/chunked_checks.py
+```
+
+The deterministic native checks cover all supported numeric dtypes,
+empty and partial arrays, three mask patterns, tiny chunk budgets,
+and custom float64 NaN payloads/signed zero; invalid inputs are refused.
+[2.3.5 timing](chunked-235.json) · [2.6.0 timing](chunked-260.json).
