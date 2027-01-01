@@ -61,3 +61,36 @@ python -B hierarchical_csv_native.py
 BOM, embedded CR/LF, commas, quotes and non-ASCII text. Actual CLI controls
 check unavailable pins, invalid output, wrong row order and lost cells.
 The native replays are pinned separately and compare recorded observations.
+
+## Check a real XLSX delivery rather than its intermediate JSON
+
+A successful workbook export can keep all expected rows and hierarchical
+headers even when the CSV parser has already lost data. We ran 96 real
+CSV→XLSX writes across the same two pandas releases and openpyxl 3.1.5,
+with a separate actual workbook reader. Each release has 16 source cases
+for each route (C, Python, explicitly padded C). The C route returned eight
+wrong workbooks and lost 24 nonempty cells per release. Both other routes
+passed all 16 cases per release. The exact logical observation hashes match
+between releases; workbook ZIP bytes are not used for this comparison.
+
+```sh
+python -B hierarchical_xlsx_receipt.py source.csv delivered.xlsx --header-depth 2 --source-sha256 APPROVED_SHA256
+```
+
+This optional openpyxl reader accepts one worksheet with the literal full
+header tuple in each data column, first-column ID, one blank spacer row
+and literal string/null data cells. It refuses formula and numeric cells
+rather than trusting displayed text or cached values. It does not evaluate
+formulas, reconstruct merged/implicit header labels or interpret Excel
+formatting. Other XLSX layouts are unavailable. The approved CSV, delivered
+workbook and source digest are independent; the tool reads both without
+modification. Exit 0 matches, 1 differs, 2 unavailable.
+
+```sh
+python -B -m unittest test_hierarchical_xlsx_receipt
+python -B hierarchical_xlsx_native.py
+```
+
+Native captures are fixed under both pandas releases; actual file controls
+verify a correct workbook, lost content, formulas, numeric conversion and
+bad source pin. No private or externally supplied workbook is used.

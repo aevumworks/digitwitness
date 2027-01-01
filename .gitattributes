@@ -92,3 +92,4 @@ examples/arrow-snapshot-captured.json -text
 
 /hierarchical-csv-*-observed.json -text
 /hierarchical_csv_receipt.py text eol=lf
+/hierarchical-xlsx-*-observed.json -text

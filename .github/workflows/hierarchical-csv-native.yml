@@ -1,9 +1,9 @@
 name: Native hierarchical CSV delivery
 on:
   push:
-    paths: ['hierarchical_csv_receipt.py','hierarchical_csv_native.py','test_hierarchical_csv_receipt.py','hierarchical-csv-*-observed.json','HIERARCHICAL-CSV-RECEIPT.md','.github/workflows/hierarchical-csv-native.yml']
+    paths: ['hierarchical_csv_receipt.py','hierarchical_csv_native.py','test_hierarchical_csv_receipt.py','hierarchical_xlsx_receipt.py','hierarchical_xlsx_native.py','test_hierarchical_xlsx_receipt.py','hierarchical-xlsx-*-observed.json','hierarchical-csv-*-observed.json','HIERARCHICAL-CSV-RECEIPT.md','.github/workflows/hierarchical-csv-native.yml']
   pull_request:
-    paths: ['hierarchical_csv_receipt.py','hierarchical_csv_native.py','test_hierarchical_csv_receipt.py','hierarchical-csv-*-observed.json','HIERARCHICAL-CSV-RECEIPT.md','.github/workflows/hierarchical-csv-native.yml']
+    paths: ['hierarchical_csv_receipt.py','hierarchical_csv_native.py','test_hierarchical_csv_receipt.py','hierarchical_xlsx_receipt.py','hierarchical_xlsx_native.py','test_hierarchical_xlsx_receipt.py','hierarchical-xlsx-*-observed.json','hierarchical-csv-*-observed.json','HIERARCHICAL-CSV-RECEIPT.md','.github/workflows/hierarchical-csv-native.yml']
 permissions:
   contents: read
 jobs:
@@ -24,8 +24,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest -v test_hierarchical_csv_receipt
-      - run: python -m pip install pandas==${{ matrix.pandas }} numpy==2.3.5
+      - run: python -S -B -m unittest -v test_hierarchical_csv_receipt test_hierarchical_xlsx_receipt
+      - run: python -m pip install pandas==${{ matrix.pandas }} numpy==2.3.5 openpyxl==3.1.5
       - run: |
           python -B hierarchical_csv_native.py > actual.json
           cmp actual.json hierarchical-csv-${{ matrix.capture }}-observed.json
+          python -B -m unittest -v test_hierarchical_xlsx_receipt
+          python -B hierarchical_xlsx_native.py > workbook.json
+          cmp workbook.json hierarchical-xlsx-${{ matrix.capture }}-observed.json

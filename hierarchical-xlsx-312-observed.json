@@ -1,0 +1,1 @@
+{"counts": {"c": {"calls": 16, "lost_nonempty_cells": 24, "match": 8, "wrong": 8}, "padded-c": {"calls": 16, "lost_nonempty_cells": 0, "match": 16, "wrong": 0}, "python": {"calls": 16, "lost_nonempty_cells": 0, "match": 16, "wrong": 0}}, "logical_sha256": "fe507c92caaa49713997fe4bb951536a56b96d4db17c7d01e2fcf4b429ad7090", "openpyxl": "3.1.5", "pandas": "3.1.2"}
