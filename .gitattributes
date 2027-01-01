@@ -143,3 +143,5 @@ examples/arrow-snapshot-captured.json -text
 /keyed-join-aggregate-observed.json -text
 
 /raw-mask-delivery-*-observed.json -text
+
+causal-prefix-demo.json -text

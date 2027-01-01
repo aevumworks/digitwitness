@@ -1,0 +1,276 @@
+{
+  "cases": [
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 4,
+      "mode": "causal",
+      "prefix": 1,
+      "status": "match",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": [
+        0,
+        0
+      ],
+      "length": 4,
+      "mode": "unrestricted",
+      "prefix": 1,
+      "status": "changed_prefix",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 4,
+      "mode": "constant",
+      "prefix": 1,
+      "status": "inconclusive",
+      "suffix_sensitive": false
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 4,
+      "mode": "causal",
+      "prefix": 2,
+      "status": "match",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": [
+        0,
+        0
+      ],
+      "length": 4,
+      "mode": "unrestricted",
+      "prefix": 2,
+      "status": "changed_prefix",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 4,
+      "mode": "constant",
+      "prefix": 2,
+      "status": "inconclusive",
+      "suffix_sensitive": false
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 4,
+      "mode": "causal",
+      "prefix": 3,
+      "status": "match",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": [
+        0,
+        0
+      ],
+      "length": 4,
+      "mode": "unrestricted",
+      "prefix": 3,
+      "status": "changed_prefix",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 4,
+      "mode": "constant",
+      "prefix": 3,
+      "status": "inconclusive",
+      "suffix_sensitive": false
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 6,
+      "mode": "causal",
+      "prefix": 1,
+      "status": "match",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": [
+        0,
+        0
+      ],
+      "length": 6,
+      "mode": "unrestricted",
+      "prefix": 1,
+      "status": "changed_prefix",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 6,
+      "mode": "constant",
+      "prefix": 1,
+      "status": "inconclusive",
+      "suffix_sensitive": false
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 6,
+      "mode": "causal",
+      "prefix": 3,
+      "status": "match",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": [
+        0,
+        0
+      ],
+      "length": 6,
+      "mode": "unrestricted",
+      "prefix": 3,
+      "status": "changed_prefix",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 6,
+      "mode": "constant",
+      "prefix": 3,
+      "status": "inconclusive",
+      "suffix_sensitive": false
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 6,
+      "mode": "causal",
+      "prefix": 5,
+      "status": "match",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": [
+        0,
+        0
+      ],
+      "length": 6,
+      "mode": "unrestricted",
+      "prefix": 5,
+      "status": "changed_prefix",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 6,
+      "mode": "constant",
+      "prefix": 5,
+      "status": "inconclusive",
+      "suffix_sensitive": false
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 8,
+      "mode": "causal",
+      "prefix": 1,
+      "status": "match",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": [
+        0,
+        0
+      ],
+      "length": 8,
+      "mode": "unrestricted",
+      "prefix": 1,
+      "status": "changed_prefix",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 8,
+      "mode": "constant",
+      "prefix": 1,
+      "status": "inconclusive",
+      "suffix_sensitive": false
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 8,
+      "mode": "causal",
+      "prefix": 4,
+      "status": "match",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": [
+        0,
+        0
+      ],
+      "length": 8,
+      "mode": "unrestricted",
+      "prefix": 4,
+      "status": "changed_prefix",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 8,
+      "mode": "constant",
+      "prefix": 4,
+      "status": "inconclusive",
+      "suffix_sensitive": false
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 8,
+      "mode": "causal",
+      "prefix": 7,
+      "status": "match",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": [
+        0,
+        0
+      ],
+      "length": 8,
+      "mode": "unrestricted",
+      "prefix": 7,
+      "status": "changed_prefix",
+      "suffix_sensitive": true
+    },
+    {
+      "all_cells_match_independent_average": true,
+      "first_changed": null,
+      "length": 8,
+      "mode": "constant",
+      "prefix": 7,
+      "status": "inconclusive",
+      "suffix_sensitive": false
+    }
+  ],
+  "numpy": "2.6.0",
+  "onnx": "1.23.2"
+}

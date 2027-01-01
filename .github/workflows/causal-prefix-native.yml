@@ -1,0 +1,31 @@
+name: Native causal prefix output controls
+on:
+  push:
+    paths: ['causal_prefix*.py','try_causal_prefix.py','test_causal_prefix_receipt.py','causal-prefix*.json','CAUSAL-PREFIX-RECEIPT.md','.github/workflows/causal-prefix-native.yml']
+  pull_request:
+    paths: ['causal_prefix*.py','try_causal_prefix.py','test_causal_prefix_receipt.py','causal-prefix*.json','CAUSAL-PREFIX-RECEIPT.md','.github/workflows/causal-prefix-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '1.23.2', capture: '123'}
+          - {version: '1.24.0', capture: '124'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_causal_prefix_receipt
+      - run: python -m pip install onnx==${{ matrix.version }} numpy==2.6.0
+      - run: |
+          python -B causal_prefix_native.py > actual.json
+          cmp actual.json causal-prefix-${{ matrix.capture }}-observed.json
+          python -B causal_prefix_native.py --demo > actual-demo.json
+          cmp actual-demo.json causal-prefix-demo.json

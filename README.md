@@ -39,6 +39,7 @@ Try the small offline data kit with `python -S -B try_data_kit.py`: a real captu
 | A serialized duration silently changes units | `python -S -B try_duration_unit.py` | [Duration-unit receipt](DURATION-UNIT-RECEIPT.md) |
 | A safe Arrow cast silently loses numeric precision | `python -S -B -m unittest test_arrow_float_narrowing_receipt` | [Exact float-narrowing receipt](ARROW-FLOAT-NARROWING-RECEIPT.md) |
 | Empty Arrow projection loses logical rows | `python -S -B -m unittest test_arrow_empty_projection_receipt` | [Zero-column IPC cardinality](ARROW-EMPTY-PROJECTION-RECEIPT.md) |
+| Future-only token changes alter a declared causal prefix | `python -S -B try_causal_prefix.py` | [Causal prefix receipt](CAUSAL-PREFIX-RECEIPT.md) |
 | A chart batch hides wrong colors, masked values or rotated labels | `python -S -B try_visual_chart_review.py` | [Combined chart artist gate](VISUAL-CHART-REVIEW.md) |
 | A joined CSV has the right count but wrong source records | `python -S -B csv_left_join_trial.py` | [Two-source CSV join receipt](NULL-LEFT-JOIN-RECEIPT.md#apply-directly-to-two-source-csvs-and-a-delivered-join-csv) |
 | A violin plot includes excluded samples | `python -S -B -m unittest test_masked_violin_receipt` | [Masked violin receipt](MASKED-VIOLIN-RECEIPT.md) |
