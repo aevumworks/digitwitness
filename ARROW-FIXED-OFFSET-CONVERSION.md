@@ -42,7 +42,7 @@ adapter, not a native Arrow patch.
 python -m pip install pyarrow==27.0.0
 python -B fixed_offset_native.py
 python -B fixed_offset_memory_suite.py
-python -B -m unittest test_fixed_offset_conversion
+python -B -m unittest test_fixed_offset_conversion fixed_offset_native_checks
 ```
 
 The [actual observed counts](fixed-offset-memory-observed.json) are

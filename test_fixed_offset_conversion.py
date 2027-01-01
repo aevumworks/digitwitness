@@ -1,10 +1,6 @@
 import datetime as dt,hashlib,json,unittest
 from pathlib import Path
-from fixed_offset_conversion import zone,convert,iter_fixed_offset
-try:
-    import pyarrow as pa
-except ImportError:
-    pa=None
+from fixed_offset_conversion import zone
 
 class TestFixedOffset(unittest.TestCase):
     def test_zone(self):
@@ -22,15 +18,3 @@ class TestFixedOffset(unittest.TestCase):
             if r["mode"]=="native" and r["zone"]!="UTC":
                 self.assertGreater(r["block_delta"],24000)
             else:self.assertLess(abs(r["block_delta"]),1500)
-    @unittest.skipIf(pa is None,"optional PyArrow")
-    def test_native(self):
-        from fixed_offset_native import correctness
-        self.assertEqual(correctness(),{"checked_values":180})
-    @unittest.skipIf(pa is None,"optional PyArrow")
-    def test_bounds(self):
-        a=pa.array([0,None,1],type=pa.timestamp("us",tz="+01:00"))
-        self.assertEqual(list(iter_fixed_offset(a,1)),convert(a))
-        self.assertEqual(convert(a.slice(0,0)),[])
-        for wrong in (pa.array([1]),pa.array([0],type=pa.timestamp("ns",tz="+01:00")),pa.array([0],type=pa.timestamp("s",tz="UTC"))):
-            with self.assertRaises(ValueError):convert(wrong)
-        with self.assertRaises(ValueError):convert(a,0)
