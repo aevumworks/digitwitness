@@ -6,7 +6,25 @@ a small standard-library portable kit now packages six useful entry
 points and their exact dependencies. It is a source build, not a new
 PyPI release or registry publication.
 
+### See what it catches in one command
+
 From a trusted source checkout with Python 3.10+:
+
+```sh
+python -S -B try_data_kit.py
+```
+
+The trial builds a temporary portable kit and runs six real invocations.
+It checks two pinned native Pydantic 2.14.4 JSON captures (two hours
+correctly delivered as 7,200,000 ms versus incorrectly as 7.2 ms),
+then demonstrates the correct and swapped identities of two fictional CSV
+orders and rejects an incorrect source digest. The original captured JSON
+tokens are used as delivered; the native producer is not rerun. Temporary
+files are removed, and every invocation checks that no input changed.
+
+### Use it on your own approved inputs
+
+Build the standalone file:
 
 ```sh
 python -I -S build_data_kit.py --out digitwitness-data-kit.pyz
