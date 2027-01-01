@@ -81,3 +81,32 @@ different omitted components, and transposed input; missing or duplicate
 records are rejected, and input arrays remain unchanged. This verifies
 the component values, not auxiliary-coordinate metadata or physical
 coordinate systems.
+
+## Use exact record-based CSVs directly
+
+The dependency-free file tool accepts two independently pinned source
+tables and either an actual delivered CSV or a new output filename.
+Every source table has a `record` column and two or three labelled
+integer component columns. Component columns may be reordered; omitted
+columns mean explicit zero only under the approved policy. Record IDs
+are preserved literally (including leading zeros, Unicode and commas)
+and aligned by identity, not row ordinal. Blank component cells,
+duplicate records and different source rosters are unavailable. The
+delivered output can reorder rows and columns but must contain all three
+component columns.
+
+Try four actual xarray records, deliberately reordered in the right
+source and verified delivery:
+
+```sh
+python -S -B ordered_cross_csv.py examples/cross-csv-demo/plan.json examples/cross-csv-demo/left.csv examples/cross-csv-demo/right.csv --plan-sha256 c5ade657cac489d30c24d3e79c70217119daa375f8390fb653ab7b7816abea5e --received examples/cross-csv-demo/native.csv
+python -S -B ordered_cross_csv.py examples/cross-csv-demo/plan.json examples/cross-csv-demo/left.csv examples/cross-csv-demo/right.csv --plan-sha256 c5ade657cac489d30c24d3e79c70217119daa375f8390fb653ab7b7816abea5e --received examples/cross-csv-demo/verified.csv
+```
+
+The first exits 1 (four wrong records, twelve wrong components, correct
+record count). The second exits 0. To create an exact new result, replace
+`--received ...` with `--out new.csv`. Its actual staged bytes are
+independently checked and published without overwriting existing files.
+A separate source plan pins both input byte SHA-256 values and the basis.
+The tool requires an ordinary local filesystem supporting hard links
+for new-file publication; read-only mode has no such requirement.

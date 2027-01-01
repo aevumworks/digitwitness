@@ -103,3 +103,6 @@ examples/arrow-snapshot-captured.json -text
 /ordered-cross-*-observed.json -text
 
 /examples/ordered-cross-demo/*.json -text
+
+/examples/cross-csv-demo/*.csv -text whitespace=cr-at-eol
+/examples/cross-csv-demo/plan.json -text

@@ -30,6 +30,21 @@ class NativeChecks(unittest.TestCase):
         self.assertEqual(result.coords['component'].values.tolist(),basis)
         target=[[expected({'basis':basis,'left':left[r],'right':right[r],'missing':'zero'})[c] for c in basis] for r in records]
         self.assertEqual(result.values.tolist(),target)
+        # Compare the actual native batch to an independently pinned CSV
+        # receipt using source rows in different orders.
+        import csv,io,hashlib
+        from ordered_cross_csv import approved,compare,table,export
+        def csv_bytes(mapping,order,columns):
+            buf=io.StringIO(newline='');w=csv.writer(buf,lineterminator='\r\n');w.writerow(['record',*columns])
+            for k in order:w.writerow([k,*[mapping[k][c] for c in columns]])
+            return buf.getvalue().encode()
+        x=csv_bytes(left,records,['lat','lon']);y=csv_bytes(right,reversed_records,['z','lon'])
+        plan={'basis':basis,'missing':'zero','left_sha256':hashlib.sha256(x).hexdigest(),'right_sha256':hashlib.sha256(y).hexdigest()}
+        receipt_rows=approved(plan,x,y)
+        actual={k:dict(zip(basis,row)) for k,row in zip(records,result.values.tolist())}
+        self.assertTrue(compare(receipt_rows,actual)['accepted'])
+        self.assertTrue(compare(receipt_rows,table(export(receipt_rows,basis),basis,True))['accepted'])
+
         with self.assertRaises(ValueError):cross_batch_on_basis(a,b.isel(record=slice(1,None)),'record','component',basis,missing='zero')
         duplicate=b.assign_coords(record=[records[0]]*len(records))
         with self.assertRaises(ValueError):cross_batch_on_basis(a,duplicate,'record','component',basis,missing='zero')
