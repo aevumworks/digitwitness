@@ -1,0 +1,315 @@
+{
+  "counts": {
+    "c": {
+      "calls": 60,
+      "error": 0,
+      "lost_nonempty_cells": 84,
+      "match": 40,
+      "wrong": 20,
+      "wrong_without_warning": 20
+    },
+    "padded-c": {
+      "calls": 60,
+      "error": 0,
+      "lost_nonempty_cells": 0,
+      "match": 60,
+      "wrong": 0,
+      "wrong_without_warning": 0
+    },
+    "python": {
+      "calls": 60,
+      "error": 0,
+      "lost_nonempty_cells": 0,
+      "match": 60,
+      "wrong": 0,
+      "wrong_without_warning": 0
+    }
+  },
+  "examples": [
+    {
+      "expected": {
+        "columns": [
+          [
+            "level-0-0",
+            "level-1-0"
+          ],
+          [
+            "level-0-1",
+            "level-1-1"
+          ]
+        ],
+        "rows": [
+          {
+            "id": "row-0",
+            "values": [
+              "0101",
+              null
+            ]
+          },
+          {
+            "id": "row-1",
+            "values": [
+              "0201",
+              "0202"
+            ]
+          },
+          {
+            "id": "row-2",
+            "values": [
+              "0301",
+              "0302"
+            ]
+          },
+          {
+            "id": "row-3",
+            "values": [
+              "0401",
+              "0402"
+            ]
+          }
+        ]
+      },
+      "observed": {
+        "columns": [
+          [
+            "level-0-0",
+            "level-1-0"
+          ],
+          [
+            "level-0-1",
+            "level-1-1"
+          ]
+        ],
+        "rows": [
+          {
+            "id": "row-0",
+            "values": [
+              "0101",
+              null
+            ]
+          },
+          {
+            "id": "row-1",
+            "values": [
+              "0201",
+              null
+            ]
+          },
+          {
+            "id": "row-2",
+            "values": [
+              "0301",
+              null
+            ]
+          },
+          {
+            "id": "row-3",
+            "values": [
+              "0401",
+              null
+            ]
+          }
+        ]
+      },
+      "route": "c",
+      "source": "id,level-0-0,level-0-1\n,level-1-0,level-1-1\nrow-0,0101\nrow-1,0201,0202\nrow-2,0301,0302\nrow-3,0401,0402\n",
+      "warnings": []
+    },
+    {
+      "expected": {
+        "columns": [
+          [
+            "level-0-0",
+            "level-1-0"
+          ],
+          [
+            "level-0-1",
+            "level-1-1"
+          ]
+        ],
+        "rows": [
+          {
+            "id": "row-0",
+            "values": [
+              "NA",
+              null
+            ]
+          },
+          {
+            "id": "row-1",
+            "values": [
+              "a,b",
+              "0202"
+            ]
+          },
+          {
+            "id": "row-2",
+            "values": [
+              "line\nbreak",
+              "0302"
+            ]
+          },
+          {
+            "id": "row-3",
+            "values": [
+              "007",
+              "0402"
+            ]
+          }
+        ]
+      },
+      "observed": {
+        "columns": [
+          [
+            "level-0-0",
+            "level-1-0"
+          ],
+          [
+            "level-0-1",
+            "level-1-1"
+          ]
+        ],
+        "rows": [
+          {
+            "id": "row-0",
+            "values": [
+              "NA",
+              null
+            ]
+          },
+          {
+            "id": "row-1",
+            "values": [
+              "a,b",
+              null
+            ]
+          },
+          {
+            "id": "row-2",
+            "values": [
+              "line\nbreak",
+              null
+            ]
+          },
+          {
+            "id": "row-3",
+            "values": [
+              "007",
+              null
+            ]
+          }
+        ]
+      },
+      "route": "c",
+      "source": "id,level-0-0,level-0-1\n,level-1-0,level-1-1\nrow-0,NA\nrow-1,\"a,b\",0202\nrow-2,\"line\nbreak\",0302\nrow-3,007,0402\n",
+      "warnings": []
+    },
+    {
+      "expected": {
+        "columns": [
+          [
+            "level-0-0",
+            "level-1-0"
+          ],
+          [
+            "level-0-1",
+            "level-1-1"
+          ],
+          [
+            "level-0-2",
+            "level-1-2"
+          ]
+        ],
+        "rows": [
+          {
+            "id": "row-0",
+            "values": [
+              "0101",
+              "0102",
+              null
+            ]
+          },
+          {
+            "id": "row-1",
+            "values": [
+              "0201",
+              "0202",
+              "0203"
+            ]
+          },
+          {
+            "id": "row-2",
+            "values": [
+              "0301",
+              "0302",
+              "0303"
+            ]
+          },
+          {
+            "id": "row-3",
+            "values": [
+              "0401",
+              "0402",
+              "0403"
+            ]
+          }
+        ]
+      },
+      "observed": {
+        "columns": [
+          [
+            "level-0-0",
+            "level-1-0"
+          ],
+          [
+            "level-0-1",
+            "level-1-1"
+          ],
+          [
+            "level-0-2",
+            "level-1-2"
+          ]
+        ],
+        "rows": [
+          {
+            "id": "row-0",
+            "values": [
+              "0101",
+              "0102",
+              null
+            ]
+          },
+          {
+            "id": "row-1",
+            "values": [
+              "0201",
+              "0202",
+              null
+            ]
+          },
+          {
+            "id": "row-2",
+            "values": [
+              "0301",
+              "0302",
+              null
+            ]
+          },
+          {
+            "id": "row-3",
+            "values": [
+              "0401",
+              "0402",
+              null
+            ]
+          }
+        ]
+      },
+      "route": "c",
+      "source": "id,level-0-0,level-0-1,level-0-2\n,level-1-0,level-1-1,level-1-2\nrow-0,0101,0102\nrow-1,0201,0202,0203\nrow-2,0301,0302,0303\nrow-3,0401,0402,0403\n",
+      "warnings": []
+    }
+  ],
+  "observations_sha256": "e78bb69f9ed74756abe5bf53d5a4e286a48a84abc99a8c48598c09d05d118719",
+  "pandas": "2.2.3"
+}

@@ -89,3 +89,5 @@ examples/arrow-snapshot-captured.json -text
 /csv_left_join_review.py text eol=lf
 /left_join_pair_receipt.py text eol=lf
 /LICENSE text eol=lf
+
+/hierarchical-csv-*-observed.json -text
