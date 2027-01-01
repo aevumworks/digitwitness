@@ -1,0 +1,139 @@
+{
+  "controls": 259,
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "timings": [
+    {
+      "columns": 500,
+      "dtype": "int64",
+      "native": {
+        "median_seconds": 0.088976,
+        "warning_counts": [
+          101,
+          101,
+          101
+        ]
+      },
+      "offset": 200,
+      "one_shot": {
+        "median_seconds": 0.002241,
+        "warning_counts": [
+          0,
+          0,
+          0
+        ]
+      },
+      "rows": 200
+    },
+    {
+      "columns": 1000,
+      "dtype": "int64",
+      "native": {
+        "median_seconds": 0.314706,
+        "warning_counts": [
+          401,
+          401,
+          401
+        ]
+      },
+      "offset": 500,
+      "one_shot": {
+        "median_seconds": 0.009541,
+        "warning_counts": [
+          0,
+          0,
+          0
+        ]
+      },
+      "rows": 200
+    },
+    {
+      "columns": 2000,
+      "dtype": "int64",
+      "native": {
+        "median_seconds": 0.959321,
+        "warning_counts": [
+          901,
+          901,
+          901
+        ]
+      },
+      "offset": 1000,
+      "one_shot": {
+        "median_seconds": 0.010532,
+        "warning_counts": [
+          0,
+          0,
+          0
+        ]
+      },
+      "rows": 200
+    },
+    {
+      "columns": 500,
+      "dtype": "float64",
+      "native": {
+        "median_seconds": 0.077125,
+        "warning_counts": [
+          101,
+          101,
+          101
+        ]
+      },
+      "offset": 200,
+      "one_shot": {
+        "median_seconds": 0.006254,
+        "warning_counts": [
+          0,
+          0,
+          0
+        ]
+      },
+      "rows": 200
+    },
+    {
+      "columns": 1000,
+      "dtype": "float64",
+      "native": {
+        "median_seconds": 0.245428,
+        "warning_counts": [
+          401,
+          401,
+          401
+        ]
+      },
+      "offset": 500,
+      "one_shot": {
+        "median_seconds": 0.006883,
+        "warning_counts": [
+          0,
+          0,
+          0
+        ]
+      },
+      "rows": 200
+    },
+    {
+      "columns": 2000,
+      "dtype": "float64",
+      "native": {
+        "median_seconds": 0.741121,
+        "warning_counts": [
+          901,
+          901,
+          901
+        ]
+      },
+      "offset": 1000,
+      "one_shot": {
+        "median_seconds": 0.008691,
+        "warning_counts": [
+          0,
+          0,
+          0
+        ]
+      },
+      "rows": 200
+    }
+  ]
+}

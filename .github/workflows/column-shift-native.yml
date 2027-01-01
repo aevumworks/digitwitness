@@ -1,0 +1,26 @@
+name: Native horizontal shift equivalence
+on:
+  push:
+    paths: ['studies/column-shift/**','.github/workflows/column-shift-native.yml']
+  pull_request:
+    paths: ['studies/column-shift/**','.github/workflows/column-shift-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {pandas: '2.2.3', numpy: '2.3.5'}
+          - {pandas: '3.1.2', numpy: '2.5.5'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==${{ matrix.pandas }} numpy==${{ matrix.numpy }}
+      - run: python -B studies/column-shift/replay.py
