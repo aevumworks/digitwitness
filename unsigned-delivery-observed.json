@@ -1,0 +1,312 @@
+{
+  "xarray": "2026.12.0",
+  "netCDF4": "1.7.6",
+  "rows": [
+    {
+      "dtype": "int8",
+      "marker": "true",
+      "location": "attrs",
+      "missing": "none",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int8",
+      "marker": "true",
+      "location": "attrs",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int8",
+      "marker": "true",
+      "location": "attrs",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int8",
+      "marker": "true",
+      "location": "encoding",
+      "missing": "none",
+      "issues": [
+        "sign_declaration",
+        "decoded_values"
+      ],
+      "warnings": 0
+    },
+    {
+      "dtype": "int8",
+      "marker": "true",
+      "location": "encoding",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int8",
+      "marker": "true",
+      "location": "encoding",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint8",
+      "marker": "false",
+      "location": "attrs",
+      "missing": "none",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint8",
+      "marker": "false",
+      "location": "attrs",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint8",
+      "marker": "false",
+      "location": "attrs",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint8",
+      "marker": "false",
+      "location": "encoding",
+      "missing": "none",
+      "issues": [
+        "sign_declaration",
+        "decoded_values"
+      ],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint8",
+      "marker": "false",
+      "location": "encoding",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint8",
+      "marker": "false",
+      "location": "encoding",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int16",
+      "marker": "true",
+      "location": "attrs",
+      "missing": "none",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int16",
+      "marker": "true",
+      "location": "attrs",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int16",
+      "marker": "true",
+      "location": "attrs",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int16",
+      "marker": "true",
+      "location": "encoding",
+      "missing": "none",
+      "issues": [
+        "sign_declaration",
+        "decoded_values"
+      ],
+      "warnings": 0
+    },
+    {
+      "dtype": "int16",
+      "marker": "true",
+      "location": "encoding",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int16",
+      "marker": "true",
+      "location": "encoding",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint16",
+      "marker": "false",
+      "location": "attrs",
+      "missing": "none",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint16",
+      "marker": "false",
+      "location": "attrs",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint16",
+      "marker": "false",
+      "location": "attrs",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint16",
+      "marker": "false",
+      "location": "encoding",
+      "missing": "none",
+      "issues": [
+        "sign_declaration",
+        "decoded_values"
+      ],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint16",
+      "marker": "false",
+      "location": "encoding",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint16",
+      "marker": "false",
+      "location": "encoding",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int32",
+      "marker": "true",
+      "location": "attrs",
+      "missing": "none",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int32",
+      "marker": "true",
+      "location": "attrs",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int32",
+      "marker": "true",
+      "location": "attrs",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int32",
+      "marker": "true",
+      "location": "encoding",
+      "missing": "none",
+      "issues": [
+        "sign_declaration",
+        "decoded_values"
+      ],
+      "warnings": 0
+    },
+    {
+      "dtype": "int32",
+      "marker": "true",
+      "location": "encoding",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "int32",
+      "marker": "true",
+      "location": "encoding",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint32",
+      "marker": "false",
+      "location": "attrs",
+      "missing": "none",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint32",
+      "marker": "false",
+      "location": "attrs",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint32",
+      "marker": "false",
+      "location": "attrs",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint32",
+      "marker": "false",
+      "location": "encoding",
+      "missing": "none",
+      "issues": [
+        "sign_declaration",
+        "decoded_values"
+      ],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint32",
+      "marker": "false",
+      "location": "encoding",
+      "missing": "fill",
+      "issues": [],
+      "warnings": 0
+    },
+    {
+      "dtype": "uint32",
+      "marker": "false",
+      "location": "encoding",
+      "missing": "missing",
+      "issues": [],
+      "warnings": 0
+    }
+  ]
+}

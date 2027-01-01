@@ -1,0 +1,22 @@
+name: Native netCDF sign delivery review
+on:
+  push:
+    paths: ['unsigned_delivery*.py','test_unsigned_delivery_receipt.py','unsigned-delivery*.json','UNSIGNED-DELIVERY-RECEIPT.md','.github/workflows/unsigned-delivery-native.yml']
+  pull_request:
+    paths: ['unsigned_delivery*.py','test_unsigned_delivery_receipt.py','unsigned-delivery*.json','UNSIGNED-DELIVERY-RECEIPT.md','.github/workflows/unsigned-delivery-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install xarray==2026.12.0 netCDF4==1.7.6 numpy==2.3.5
+      - run: python -B unsigned_delivery_native.py > actual.json && cmp actual.json unsigned-delivery-observed.json
+      - run: python -S -B -m unittest test_unsigned_delivery_receipt
