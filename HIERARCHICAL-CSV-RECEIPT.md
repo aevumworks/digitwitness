@@ -132,14 +132,18 @@ with `python -B -m unittest hierarchical_xlsx_receipt_checks hierarchical_xlsx_e
 
 ### Literal carriage returns across writer backends
 
-Cross-platform checks exposed a second, independent issue: the openpyxl
-standard-library XML writer can emit a raw carriage return in a text
-cell; XML line-ending normalization then changes it to a line feed. The
-lxml-backed writer already encodes it as a character reference. The
-exporter now preserves literal CR characters only in the freshly generated
-single worksheet's inline text elements before independent readback. The
-rest of the generated ZIP members are unchanged, and existing XLSX files
-are never patched. A literal `&#13;` string is still literal text.
+Cross-platform checks exposed two independent line-ending boundaries:
+the openpyxl standard-library XML writer can emit a raw carriage return,
+which XML parsing normalizes to LF; on Windows its text-file writer can
+also translate an original LF into CRLF. The lxml-backed writer encodes
+literal CR as a character reference. The exporter reconstructs only the
+freshly generated inline cells containing CR or LF from their approved
+source strings, rejecting unexpected generated representations or missing
+cells. All other ZIP members are unchanged, existing workbooks are never
+patched, and the actual workbook is independently read back before delivery.
+A literal `&#13;` string is still literal text.
+
 The same 72 roundtrips and explicit CR/CRLF, XML-looking text and archive
-member controls run under both writer backends. No lxml package is necessary
-for the standard-library writer route.
+member controls run under both writer backends. A separate regression
+simulates Windows text-stream newline translation before readback. No lxml
+package is necessary for the standard-library writer route.

@@ -34,9 +34,9 @@ class ExportTests(unittest.TestCase):
 
     def test_only_generated_sheet_text_changes(self):
         import openpyxl,zipfile
-        from hierarchical_xlsx_export import preserve_generated_cr
+        from hierarchical_xlsx_export import restore_generated_text
         w=openpyxl.Workbook();w.active['A1']='line\rbreak';w.active['A2']='&#13;';buf=io.BytesIO();w.save(buf);w.close()
-        original=buf.getvalue();fixed=preserve_generated_cr(original)
+        original=buf.getvalue();fixed=restore_generated_text(original,{"A1":"line\rbreak"})
         member='xl/worksheets/sheet1.xml'
         with zipfile.ZipFile(io.BytesIO(original)) as old,zipfile.ZipFile(io.BytesIO(fixed)) as new:
             self.assertEqual(old.namelist(),new.namelist())
@@ -47,6 +47,28 @@ class ExportTests(unittest.TestCase):
         decoded=openpyxl.load_workbook(io.BytesIO(fixed));self.assertEqual(decoded.active['A1'].value,'line\rbreak');self.assertEqual(decoded.active['A2'].value,'&#13;');decoded.close()
         if openpyxl.LXML:self.assertEqual(original,fixed)
         else:self.assertNotEqual(original,fixed)
+
+    def test_translated_text_stream(self):
+        import openpyxl,zipfile
+        from hierarchical_xlsx_export import restore_generated_text
+        values={'A1':'a\rb','A2':'a\nb','A3':'a\r\nb','A4':'a\r & < > \nb'}
+        w=openpyxl.Workbook()
+        for cell,value in values.items():w.active[cell]=value
+        buf=io.BytesIO();w.save(buf);w.close()
+        # Simulate the stdlib writer's Windows text-stream representation,
+        # even when this test is executing on Linux or with lxml enabled.
+        target=io.BytesIO();member='xl/worksheets/sheet1.xml'
+        with zipfile.ZipFile(buf) as old,zipfile.ZipFile(target,'w') as new:
+            for entry in old.infolist():
+                raw=old.read(entry)
+                if entry.filename==member:
+                    raw=raw.replace(b'&#13;',b'\r').replace(b'\n',b'\r\n')
+                new.writestr(entry,raw)
+        corrected=restore_generated_text(target.getvalue(),values)
+        workbook=openpyxl.load_workbook(io.BytesIO(corrected))
+        self.assertEqual({c:workbook.active[c].value for c in values},values);workbook.close()
+        with self.assertRaises(ValueError):restore_generated_text(target.getvalue(),{'A1':'wrong\rtext'})
+        with self.assertRaises(ValueError):restore_generated_text(target.getvalue(),{'B1':'missing\ntext'})
 
     def test_pinned_real_workbooks(self):
         from hierarchical_xlsx_receipt import check

@@ -1,20 +1,36 @@
 """Write a new literal hierarchical XLSX and verify actual cells before publication."""
 import argparse,csv,hashlib,io,json,os,tempfile,re,zipfile
 from pathlib import Path
+from xml.sax.saxutils import escape
 from hierarchical_csv_receipt import bounded,project
 from hierarchical_xlsx_receipt import check
 
 
-# Only repair freshly generated literal inline cell text. XML readers
-# normalize literal CR and CRLF; a character reference preserves each CR.
-_INLINE_TEXT=re.compile(rb'(<t(?:\s[^<>]*)?>)([^<]*)(</t>)')
+# Rewrite only line-ending-bearing cells of the freshly generated worksheet.
+# Text writers can translate LF to CRLF before XML parsing even begins.
+# The approved cell value, not ambiguous raw XML line breaks, is authoritative.
+_INLINE_CELL=re.compile(rb'(<c r="([A-Z]+[1-9][0-9]*)" t="inlineStr"><is><t(?:\s[^<>]*)?>)([^<]*)(</t></is></c>)')
 
 
-def preserve_generated_cr(raw):
+def restore_generated_text(raw,line_cells):
+    if not line_cells:return raw
     with zipfile.ZipFile(io.BytesIO(raw)) as source:
         name='xl/worksheets/sheet1.xml'
         xml=source.read(name)
-        corrected=_INLINE_TEXT.sub(lambda m:m[1]+m[2].replace(b'\r',b'&#13;')+m[3],xml)
+        remaining=dict(line_cells)
+        def replace(m):
+            coordinate=m[2].decode('ascii')
+            if coordinate not in remaining:return m[0]
+            value=remaining.pop(coordinate)
+            literal=escape(value).encode('utf-8')
+            # Accept only the two supported writer representations and their
+            # possible platform newline translation, never unrelated text.
+            escaped=literal.replace(b'\r',b'&#13;')
+            candidates={literal,escaped,literal.replace(b'\n',b'\r\n')}
+            if m[3] not in candidates:raise ValueError('unexpected generated text representation')
+            return m[1]+escaped+m[4]
+        corrected=_INLINE_CELL.sub(replace,xml)
+        if remaining:raise ValueError('generated inline text cell missing')
         if corrected==xml:return raw
         output=io.BytesIO()
         with zipfile.ZipFile(output,'w') as target:
@@ -22,19 +38,19 @@ def preserve_generated_cr(raw):
                 target.writestr(entry,corrected if entry.filename==name else source.read(entry))
         return output.getvalue()
 
-
 def encode(source,depth):
     import openpyxl
     from openpyxl.utils.exceptions import IllegalCharacterError
     data=project(source,depth)
     if not data['rows']:raise ValueError('a nonempty data roster is required for this workbook layout')
     id_header=next(csv.reader(io.StringIO(source.decode('utf-8-sig'),newline=''),strict=True))[0]
-    workbook=openpyxl.Workbook();sheet=workbook.active;sheet.title='Data'
+    workbook=openpyxl.Workbook();sheet=workbook.active;sheet.title='Data';line_cells={}
     def assign(row,col,value):
         if value is not None:
             if len(value)>32767:raise ValueError('cell text exceeds Excel limit')
             try:
                 cell=sheet.cell(row,col,value);cell.data_type='s'
+                if '\r' in value or '\n' in value:line_cells[cell.coordinate]=value
             except IllegalCharacterError:raise ValueError('unsupported XML cell character') from None
     try:
         assign(1,1,id_header)
@@ -45,7 +61,7 @@ def encode(source,depth):
             for col,value in enumerate([record['id'],*record['values']],1):assign(row,col,value)
         out=io.BytesIO();workbook.save(out)
     finally:workbook.close()
-    raw=preserve_generated_cr(out.getvalue());receipt=check(source,depth,raw)
+    raw=restore_generated_text(out.getvalue(),line_cells);receipt=check(source,depth,raw)
     if not receipt['accepted']:raise ValueError('actual workbook failed independent cell receipt')
     return raw,receipt
 
