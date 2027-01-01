@@ -97,7 +97,34 @@ def run():
         if len(records)!=6 or any(len(row)!=3 for row in records) or records[2][-1]!="":
             raise ValueError("unexpected rectangular CSV output")
         print("  PASS: independent expected table matches; padded CSV retains explicit empty cell")
-        print("All 9 invocations behaved as expected; checked files were unchanged.")
+        print("Recorded pandas fixed-width byte-column deliveries (no pandas needed):")
+        fixed_cases=0
+        for tag,pin in (("223","c7bca3b0b7e8847e311bde9ecb7e21f408758f94e246212943ed9a99c5d5b569"),
+                        ("312","5bc3e18b0eaeff425ec50bb397dcc4933393af15b99b1369f9e0d6661a2026f4")):
+            captured=(ROOT/f"fixed-byte-{tag}-observed.json").read_bytes()
+            if digest(captured)!=pin:
+                raise ValueError("fixed-width native capture pin mismatch")
+            rows=json.loads(captured)["rows"]
+            if len(rows)!=8:
+                raise ValueError("wrong native matrix")
+            passes=rejects=0
+            for row in rows:
+                approved=write("固定宽度.json",json.dumps(row["plan"]).encode())
+                flags=["--plan-sha256",digest(approved.read_bytes())]
+                for key,code in (("declared_result",0),("selected_result",int(row["mode"]=="assignment"))):
+                    received=write("实际字节.json",json.dumps(row[key]).encode())
+                    report=json.loads(call("fixed-byte",[approved,received,*flags],code))
+                    if report["matched"]!=(code==0):
+                        raise ValueError("wrong byte roster result")
+                    if code and report["missing"]!=sorted(row["plan"]["records"]):
+                        raise ValueError("wrong omitted-column roster")
+                    fixed_cases+=1
+                    passes+=code==0
+                    rejects+=code==1
+            print(f"  pandas {tag}: {passes} matched, {rejects} omitted-column receipts rejected")
+        if fixed_cases!=32:
+            raise ValueError("fixed-width matrix incomplete")
+        print("All 41 invocations behaved as expected; checked files were unchanged.")
     return 0
 
 

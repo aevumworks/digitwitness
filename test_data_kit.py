@@ -54,6 +54,8 @@ class KitTests(unittest.TestCase):
                 ("ordered-table", {"key":"a","columns":[{"name":"a","kind":"string"},{"name":"b","kind":"int64"}],"rows":[["x",3],["y",8]]},
                  {"columns":[{"name":"a","kind":"string"},{"name":"b","kind":"int64"}],"rows":[["x",3],["y",8]]},
                  {"columns":[{"name":"a","kind":"string"},{"name":"b","kind":"int64"}],"rows":[["y",8],["x",3]]},"--plan-sha256"),
+                ("fixed-byte", {"width":4,"records":{"甲":"42004300","乙":"41000000"}},
+                 {"甲":"42004300","乙":"41000000"},{"甲":"41000000","乙":"42004300"},"--plan-sha256"),
             ]
             for command,plan,good,bad,flag in cases:
                 a=write("批准.json",plan);pin=digest(a)

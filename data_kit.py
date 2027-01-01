@@ -11,6 +11,7 @@ COMMANDS = {
     "csv-join-pairs": "csv_left_join_pairs",
     "csv-join-review": "csv_left_join_review",
     "hierarchical-csv": "hierarchical_csv_receipt",
+    "fixed-byte": "fixed_byte_roster",
 }
 
 
