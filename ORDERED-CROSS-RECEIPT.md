@@ -5,7 +5,7 @@ components can flip the sign. The practical risk is silently reversing
 the direction of a geometric or scientific vector. Motivation:
 [xarray #12170](https://github.com/pydata/xarray/issues/12170).
 
-Actual xarray 2026.9.0 and 2026.12.0 experiments cover all six orders of
+Actual xarray 2026.9.0 and 2026.12.0 experiments (both with pandas 3.1.2 and NumPy 2.3.5) cover all six orders of
 three labels, full-vector controls, and each missing component in one
 operand. Under the **explicit** interpretation that an omitted component
 is zero, 18 of 42 native calls per version give the wrong direction,
@@ -17,7 +17,7 @@ Optional native adapter:
 
 ```python
 from ordered_cross_receipt import cross_on_basis
-result = cross_on_basis(left, right, "component", ["lon","lat","z"])
+result = cross_on_basis(left, right, "component", ["lon","lat","z"], missing="zero")
 ```
 
 Only one-dimensional, distinct labeled integer vectors within the stated
@@ -40,3 +40,20 @@ Observed JSON is a component-to-integer mapping. Exit 0 exact, 1 different,
 2 unavailable. No inputs are modified. Both native captures include
 exact observed components, and the local suite checks 300 orthogonality
 and orientation identities.
+
+## Try the actual native counterexample without installing xarray
+
+From the repository root (Python 3.10+ only):
+
+```sh
+python -S -B ordered_cross_receipt.py examples/ordered-cross-demo/plan.json examples/ordered-cross-demo/native.json --plan-sha256 29fc44ae22e8827365e9285659ac9812cbbc66935eee088608284c1f6312149c
+python -S -B ordered_cross_receipt.py examples/ordered-cross-demo/plan.json examples/ordered-cross-demo/verified.json --plan-sha256 29fc44ae22e8827365e9285659ac9812cbbc66935eee088608284c1f6312149c
+```
+
+These pinned files are from actual xarray 2026.12.0 calls: the first
+returns 1 and reports three incorrect components, the verified output
+returns 0. The source-basis adapter separately tests reordered inputs,
+both operands missing different components, and rejects ambiguous labels
+or missing-value policies other than explicit zero. The original
+arrays remain unchanged. Both native builds use the supported pandas
+3.1.2 dependency (xarray 2026.12.0 requires pandas >=2.3).

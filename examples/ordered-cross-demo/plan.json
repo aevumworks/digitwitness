@@ -1,0 +1,1 @@
+{"basis": ["lon", "lat", "z"], "left": {"lat": 2, "lon": 1}, "missing": "zero", "right": {"lat": 5, "lon": 4, "z": 6}}

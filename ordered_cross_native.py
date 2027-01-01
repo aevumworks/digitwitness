@@ -4,6 +4,8 @@ from ordered_cross_receipt import review,cross_on_basis
 
 def run():
     import xarray as xr
+    import pandas as pd
+    import numpy as np
     rows=[]
     for order in itertools.permutations(('lon','lat','z')):
         basis=list(order)
@@ -18,9 +20,9 @@ def run():
             left,right=data(a),data(b)
             actual=xr.cross(left,right,dim='component').sel(component=basis)
             direct=dict(zip(basis,[int(v) for v in actual.values.tolist()]))
-            fixed=cross_on_basis(left,right,'component',basis);control=dict(zip(basis,[int(v) for v in fixed.values.tolist()]))
+            fixed=cross_on_basis(left,right,'component',basis,missing='zero');control=dict(zip(basis,[int(v) for v in fixed.values.tolist()]))
             receipt=review(plan,direct);corrected=review(plan,control)
             if not corrected['accepted']:raise ValueError('corrected basis mismatch')
             rows.append(dict(basis=basis,removed_from=side,removed=removed,observed=direct,receipt=receipt,corrected=corrected['accepted']))
-    return dict(xarray=xr.__version__,rows=rows)
+    return dict(xarray=xr.__version__,pandas=pd.__version__,numpy=np.__version__,rows=rows)
 if __name__=='__main__':print(json.dumps(run(),sort_keys=True,indent=2))

@@ -24,15 +24,15 @@ def review(plan,observed):
     return {'accepted':observed==wanted,'expected':wanted,'different_components':differences,
             'missing_components':[k for k in wanted if k not in observed],'extra_components':sorted(set(observed)-set(wanted))}
 
-def cross_on_basis(left,right,dim,basis):
+def cross_on_basis(left,right,dim,basis,*,missing):
     """Use xarray on the declared basis, with explicit zero-fill for omitted components."""
     import xarray as xr
     def project(v):
-        if not isinstance(v,xr.DataArray) or v.dims!=(dim,) or dim not in v.coords or v.dtype.kind not in ('i','u'):raise ValueError('explicit one-dimensional integer component vector required')
+        if not isinstance(v,xr.DataArray) or v.dims!=(dim,) or dim not in v.coords or v.coords[dim].dims!=(dim,) or v.dtype.kind not in ('i','u'):raise ValueError('explicit one-dimensional integer component vector required')
         names=v.coords[dim].values.tolist()
         if any(type(n) is not str for n in names) or len(set(names))!=len(names):raise ValueError('ambiguous component labels')
         return dict(zip(names,[int(n) for n in v.values.tolist()]))
-    plan={'basis':basis,'left':project(left),'right':project(right),'missing':'zero'}
+    plan={'basis':basis,'left':project(left),'right':project(right),'missing':missing}
     validate(plan)
     # Convert to signed int64 before the actual vector operation; bounds
     # validated above guarantee exact products and differences fit int64.
