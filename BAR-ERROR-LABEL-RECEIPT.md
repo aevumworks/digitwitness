@@ -51,3 +51,17 @@ python -B bar_error_label_native.py
 
 Both native captures are byte-pinned. The local stdlib suite adds
 200 seeded coordinate rosters and actual file CLI controls.
+
+## Optional native anchor correction
+
+For supported Matplotlib edge labels, the optional in-memory adapter uses
+explicit source geometry rather than assigning sparse error segments by
+ordinal. Call `repair_anchors(container, annotations, plan)` from
+`bar_error_label_adapter` after `ax.bar_label(container)`. It validates
+actual rectangles, selected error segments and unique data-coordinate
+annotation owners before changing any label anchor. Reordered annotation
+sequences are accepted by their cross-coordinate. It does not change bar
+values, error geometry or label text. Stale plans and ambiguous owners
+are rejected without changing the anchors. The same 96 native experiments
+now exercise this adapter, and the independent anchor receipts stay
+identical. The adapter is not a general layout engine.

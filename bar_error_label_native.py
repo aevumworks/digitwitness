@@ -1,6 +1,7 @@
 """Measure native bar-label anchor ownership with sparse error bars."""
 import itertools,json
 from bar_error_label_receipt import expected_anchors,review
+from bar_error_label_adapter import repair_anchors
 
 def run():
     import matplotlib
@@ -25,7 +26,8 @@ def run():
             r=review(plan,observed);expected=expected_anchors(plan)
             # Explicit source-derived anchor assignment; keep bar and label text intact.
             labels=[a.get_text() for a in annotations]
-            for a,xy in zip(annotations,expected):a.xy=tuple(xy)
+            adapter=repair_anchors(bars,list(reversed(annotations)),plan)
+            if adapter['before']!=r:raise ValueError('adapter before receipt differs')
             corrected=review(plan,[[float(v) for v in a.xy] for a in annotations])
             if labels!=[a.get_text() for a in annotations] or not corrected['accepted']:raise ValueError('anchor control changed label text')
             rows.append(dict(orientation=orient,n=n,selection=list(selection),signed=signed,
