@@ -1,0 +1,756 @@
+{
+  "pyarrow": "25.0.1",
+  "native_calls": 180,
+  "counts": {
+    "batch_then_select": {
+      "error": 0,
+      "match": 30,
+      "mismatch": 0
+    },
+    "dataset_read": {
+      "error": 0,
+      "match": 30,
+      "mismatch": 0
+    },
+    "file_read": {
+      "error": 0,
+      "match": 22,
+      "mismatch": 8
+    },
+    "full_then_select": {
+      "error": 0,
+      "match": 30,
+      "mismatch": 0
+    },
+    "iter_batches": {
+      "error": 0,
+      "match": 22,
+      "mismatch": 8
+    },
+    "row_group": {
+      "error": 0,
+      "match": 22,
+      "mismatch": 8
+    }
+  },
+  "full_replay_sha256": "44e605440d70e027afaaccae30f7924d4a22ea066d279f4d7da76c906432f454",
+  "mismatches": [
+    {
+      "layout": "collision",
+      "requested": [
+        "a.b"
+      ],
+      "route": "file_read",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64>"
+        ]
+      ]
+    },
+    {
+      "layout": "collision",
+      "requested": [
+        "a.b"
+      ],
+      "route": "row_group",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64>"
+        ]
+      ]
+    },
+    {
+      "layout": "collision",
+      "requested": [
+        "a.b"
+      ],
+      "route": "iter_batches",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64>"
+        ]
+      ]
+    },
+    {
+      "layout": "collision",
+      "requested": [
+        "a.b",
+        "z"
+      ],
+      "route": "file_read",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "z",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64>"
+        ],
+        [
+          "z",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "collision",
+      "requested": [
+        "a.b",
+        "z"
+      ],
+      "route": "row_group",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "z",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64>"
+        ],
+        [
+          "z",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "collision",
+      "requested": [
+        "a.b",
+        "z"
+      ],
+      "route": "iter_batches",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "z",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64>"
+        ],
+        [
+          "z",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "collision_reversed",
+      "requested": [
+        "a.b"
+      ],
+      "route": "file_read",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a",
+          "struct<b: int64>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "collision_reversed",
+      "requested": [
+        "a.b"
+      ],
+      "route": "row_group",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a",
+          "struct<b: int64>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "collision_reversed",
+      "requested": [
+        "a.b"
+      ],
+      "route": "iter_batches",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a",
+          "struct<b: int64>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "collision_reversed",
+      "requested": [
+        "z",
+        "a.b",
+        "a"
+      ],
+      "route": "file_read",
+      "expected_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64, c: int64>"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64, c: int64>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "collision_reversed",
+      "requested": [
+        "z",
+        "a.b",
+        "a"
+      ],
+      "route": "row_group",
+      "expected_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64, c: int64>"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64, c: int64>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "collision_reversed",
+      "requested": [
+        "z",
+        "a.b",
+        "a"
+      ],
+      "route": "iter_batches",
+      "expected_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64, c: int64>"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: int64, c: int64>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "a.b.c"
+      ],
+      "route": "file_read",
+      "expected_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "a.b.c"
+      ],
+      "route": "row_group",
+      "expected_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "a.b.c"
+      ],
+      "route": "iter_batches",
+      "expected_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "a.b"
+      ],
+      "route": "file_read",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "a.b"
+      ],
+      "route": "row_group",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "a.b"
+      ],
+      "route": "iter_batches",
+      "expected_fields": [
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "z",
+        "a.b",
+        "a",
+        "a.b.c"
+      ],
+      "route": "file_read",
+      "expected_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b.c",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a.b.c",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "z",
+        "a.b",
+        "a",
+        "a.b.c"
+      ],
+      "route": "row_group",
+      "expected_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b.c",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a.b.c",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "z",
+        "a.b",
+        "a",
+        "a.b.c"
+      ],
+      "route": "iter_batches",
+      "expected_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b.c",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "z",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ],
+        [
+          "a.b.c",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "a.b.c",
+        "a.b"
+      ],
+      "route": "file_read",
+      "expected_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "a.b.c",
+        "a.b"
+      ],
+      "route": "row_group",
+      "expected_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    },
+    {
+      "layout": "deep_collision",
+      "requested": [
+        "a.b.c",
+        "a.b"
+      ],
+      "route": "iter_batches",
+      "expected_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ],
+      "actual_fields": [
+        [
+          "a.b.c",
+          "int64"
+        ],
+        [
+          "a",
+          "struct<b: struct<c: int64>>"
+        ],
+        [
+          "a.b",
+          "int64"
+        ]
+      ]
+    }
+  ]
+}

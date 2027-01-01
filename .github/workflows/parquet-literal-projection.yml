@@ -1,0 +1,25 @@
+name: Native literal Parquet column identity
+on:
+  push:
+    paths: ['.github/workflows/parquet-literal-projection.yml','parquet_literal*.py','test_parquet_literal_projection.py','parquet-literal-2501-observed.json','PARQUET-LITERAL-PROJECTION.md']
+  pull_request:
+    paths: ['.github/workflows/parquet-literal-projection.yml','parquet_literal*.py','test_parquet_literal_projection.py','parquet-literal-2501-observed.json','PARQUET-LITERAL-PROJECTION.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_parquet_literal_projection
+      - run: python -m pip install pyarrow==25.0.1
+      - run: |
+          python -B -m unittest test_parquet_literal_projection
+          python -B parquet_literal_replay.py > actual.json
+          python -c "import hashlib,json; assert hashlib.sha256(open('actual.json','rb').read()).hexdigest() == json.load(open('parquet-literal-2501-observed.json'))['full_replay_sha256']"
