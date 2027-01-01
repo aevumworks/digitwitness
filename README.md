@@ -44,6 +44,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 | Standardization silently returns zero or inaccurate scores | `python -S -B -m unittest test_zscore_receipt` | [Standardization receipt](ZSCORE-RECEIPT.md) |
 | Nested compound field update fails or changes sibling fields | `python -S -B -m unittest test_compound_field_receipt` | [Compound field receipt](COMPOUND-FIELD-RECEIPT.md) |
 | HDF5 read/write reorders selected indices | `python -S -B -m unittest test_hdf5_index_receipt` | [HDF5 selection receipt](HDF5-INDEX-RECEIPT.md) |
+| A percentile report repeats expensive sorting or omits a result ID | `python -S -B -m unittest test_discrete_quantile_receipt` | [Named batch quantile receipt](DISCRETE-QUANTILE-RECEIPT.md#review-a-whole-percentile-report-with-one-sort) |
 | Discrete quantile returns wrong ordered rank | `python -S -B -m unittest test_discrete_quantile_receipt` | [Discrete quantile receipt](DISCRETE-QUANTILE-RECEIPT.md) |
 | A later same-named column binds to old inputs | `python -S -B -m unittest test_rebound_column_receipt` | [Rebound column membership](REBOUND-COLUMN-RECEIPT.md) |
 | Missing polar bars become zero or shift angle | `python -S -B -m unittest test_polar_bar_receipt` | [Polar bar identity](POLAR-BAR-RECEIPT.md) |

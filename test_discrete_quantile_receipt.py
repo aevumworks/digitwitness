@@ -50,3 +50,57 @@ class DiscreteQuantileTests(unittest.TestCase):
             self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,1)
             p.write_bytes(raw+b" ")
             self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
+
+    def test_batch_independent_oracle(self):
+        from discrete_quantile_receipt import expected_batch
+        from decimal import Decimal,ROUND_CEILING
+        import itertools
+        queries=[dict(id=f"{o}:{f}",order=o,fraction=f) for o in ("asc","desc")
+                 for f in ("0","0.000000000000000001","0.25","0.250000000000000001",
+                           "0.5","0.75","0.999999999999999999","1")]
+        for n in range(5):
+            for xs in itertools.product([None,-2**63,2**63-1,3,0],repeat=n):
+                wants=expected_batch({"values":list(xs),"queries":queries})
+                for q in queries:
+                    s=sorted((x for x in xs if x is not None),reverse=q["order"]=="desc")
+                    at=max(0,int((Decimal(q["fraction"])*len(s)).to_integral_value(rounding=ROUND_CEILING))-1)
+                    self.assertEqual(wants[q["id"]],s[at] if s else None)
+
+    def test_batch_roster_and_exact_results(self):
+        from discrete_quantile_receipt import expected_batch,review_batch
+        q=[dict(id="ascending",fraction="0.5",order="asc"),dict(id="下降",fraction="0.5",order="desc")]
+        p={"values":[1,3,7,9,None],"queries":q}
+        obs={"下降":{"status":"ok","value":7},"ascending":{"status":"ok","value":3}}
+        self.assertTrue(review_batch(p,obs)["matched"])
+        wrong={**obs,"下降":{"status":"error","value":None}}
+        self.assertEqual(review_batch(p,wrong)["results"][1]["reason"],"execution_error")
+        self.assertFalse(review_batch(p,wrong)["matched"])
+        missing=review_batch(p,{"ascending":obs["ascending"],"other":obs["下降"]})
+        self.assertEqual(missing["results"][1]["reason"],"missing_result")
+        self.assertEqual(missing["unexpected"],["other"])
+        self.assertFalse(missing["matched"])
+        self.assertTrue(review_batch({"values":[None],"queries":q},
+                                    {i["id"]:{"status":"ok","value":None} for i in q})["matched"])
+        for plan in ({**p,"queries":[]},{**p,"queries":[q[0],q[0]]},
+                     {**p,"queries":[{**q[0],"id":""}]},
+                     {**p,"queries":[{**q[0],"fraction":"1e-3"}]},
+                     {**p,"values":[True]},{**p,"values":[2**63]}):
+            with self.assertRaises(ValueError):expected_batch(plan)
+
+    def test_batch_cli_pinned(self):
+        p={"values":[1,3,7,9],"queries":[{"id":"A","fraction":"0.5","order":"asc"},
+                                             {"id":"B","fraction":"0.5","order":"desc"}]}
+        with tempfile.TemporaryDirectory() as d:
+            a,b=Path(d)/"plan.json",Path(d)/"seen.json"
+            raw=json.dumps(p).encode();a.write_bytes(raw)
+            cmd=[sys.executable,"-S","-B",str(ROOT/"discrete_quantile_receipt.py"),str(a),str(b),
+                 "--batch","--plan-sha256",hashlib.sha256(raw).hexdigest()]
+            for observed,code in [
+                ({"A":{"status":"ok","value":3},"B":{"status":"ok","value":7}},0),
+                ({"A":{"status":"ok","value":7},"B":{"status":"ok","value":3}},1),
+                ({"A":{"status":"ok","value":3}},1)]:
+                b.write_text(json.dumps(observed))
+                r=subprocess.run(cmd,capture_output=True,text=True)
+                self.assertEqual(r.returncode,code,r.stderr)
+            b.write_text('{"A":{"status":"ok","value":3},"A":{"status":"ok","value":3}}')
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
