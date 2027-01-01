@@ -97,3 +97,5 @@ examples/arrow-snapshot-captured.json -text
 /examples/hierarchical-xlsx/*.xlsx -text
 
 /bar-error-label-*-observed.json -text
+
+/examples/bar-error-label-comparison.svg -text
