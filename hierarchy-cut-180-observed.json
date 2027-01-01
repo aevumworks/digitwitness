@@ -1,0 +1,1825 @@
+{
+  "sklearn": "1.8.0",
+  "rows": [
+    {
+      "fixture": "chain-0",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-0",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-0",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-0",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-0",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 3,
+      "observed_count": 2
+    },
+    {
+      "fixture": "unconstrained-0",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-0",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-0",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-0",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "unconstrained-0",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-1",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-1",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-1",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-1",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-1",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "unconstrained-1",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-1",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-1",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-1",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "unconstrained-1",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-2",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-2",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-2",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-2",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-2",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-2",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-2",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-2",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-2",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-2",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "chain-3",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-3",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-3",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-3",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-3",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 5,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-3",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-3",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-3",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-3",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-3",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "chain-4",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-4",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-4",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-4",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-4",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "unconstrained-4",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "unconstrained-4",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "unconstrained-4",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-4",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-4",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-5",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-5",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-5",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-5",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "chain-5",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "unconstrained-5",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-5",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-5",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-5",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "unconstrained-5",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-6",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-6",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-6",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-6",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-6",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 4,
+      "observed_count": 3
+    },
+    {
+      "fixture": "unconstrained-6",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-6",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-6",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-6",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-6",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "chain-7",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-7",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-7",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-7",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-7",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 5,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-7",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-7",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-7",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-7",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-7",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "chain-8",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-8",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-8",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-8",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-8",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "unconstrained-8",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-8",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-8",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-8",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-8",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-9",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-9",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-9",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-9",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-9",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "unconstrained-9",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "unconstrained-9",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "unconstrained-9",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-9",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-9",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "chain-10",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-10",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-10",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-10",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-10",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "unconstrained-10",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-10",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-10",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-10",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "unconstrained-10",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "chain-11",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-11",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-11",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-11",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-11",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "unconstrained-11",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-11",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-11",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-11",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-11",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "chain-12",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-12",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-12",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-12",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-12",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 3,
+      "observed_count": 2
+    },
+    {
+      "fixture": "unconstrained-12",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-12",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-12",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-12",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-12",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-13",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-13",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-13",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-13",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-13",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 5,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-13",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-13",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-13",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-13",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-13",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "chain-14",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-14",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-14",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-14",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-14",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "unconstrained-14",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "unconstrained-14",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "unconstrained-14",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-14",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-14",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-15",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-15",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-15",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-15",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "chain-15",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "unconstrained-15",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-15",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-15",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-15",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "unconstrained-15",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "chain-16",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-16",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-16",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-16",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-16",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "unconstrained-16",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-16",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-16",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-16",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-16",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "chain-17",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-17",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-17",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-17",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-17",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 4,
+      "observed_count": 3
+    },
+    {
+      "fixture": "unconstrained-17",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-17",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-17",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-17",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-17",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "chain-18",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-18",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-18",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-18",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "chain-18",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "unconstrained-18",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-18",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-18",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-18",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "unconstrained-18",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-19",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-19",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-19",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "chain-19",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-19",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 5,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-19",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "unconstrained-19",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 9,
+      "observed_count": 9
+    },
+    {
+      "fixture": "unconstrained-19",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-19",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-19",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-20",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-20",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-20",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "chain-20",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "chain-20",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "unconstrained-20",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-20",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-20",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-20",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-20",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-21",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-21",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-21",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-21",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "chain-21",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 5,
+      "observed_count": 3
+    },
+    {
+      "fixture": "unconstrained-21",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-21",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 5,
+      "observed_count": 5
+    },
+    {
+      "fixture": "unconstrained-21",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-21",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-21",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "chain-22",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-22",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-22",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-22",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "chain-22",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 3,
+      "observed_count": 2
+    },
+    {
+      "fixture": "unconstrained-22",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-22",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-22",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 6,
+      "observed_count": 6
+    },
+    {
+      "fixture": "unconstrained-22",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-22",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "chain-23",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-23",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-23",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-23",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "chain-23",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "unconstrained-23",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-23",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 8,
+      "observed_count": 8
+    },
+    {
+      "fixture": "unconstrained-23",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 7,
+      "observed_count": 7
+    },
+    {
+      "fixture": "unconstrained-23",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 4,
+      "observed_count": 4
+    },
+    {
+      "fixture": "unconstrained-23",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 2,
+      "observed_count": 2
+    },
+    {
+      "fixture": "three-point-1",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "three-point-1",
+      "threshold": 1.0,
+      "matches": false,
+      "expected_count": 3,
+      "observed_count": 2
+    },
+    {
+      "fixture": "three-point-1",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "three-point-1",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "three-point-1",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "three-point-2",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "three-point-2",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "three-point-2",
+      "threshold": 2.0,
+      "matches": false,
+      "expected_count": 3,
+      "observed_count": 2
+    },
+    {
+      "fixture": "three-point-2",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "three-point-2",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "three-point-4",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "three-point-4",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "three-point-4",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "three-point-4",
+      "threshold": 4.0,
+      "matches": false,
+      "expected_count": 3,
+      "observed_count": 2
+    },
+    {
+      "fixture": "three-point-4",
+      "threshold": 8.0,
+      "matches": true,
+      "expected_count": 1,
+      "observed_count": 1
+    },
+    {
+      "fixture": "three-point-8",
+      "threshold": 0.5,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "three-point-8",
+      "threshold": 1.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "three-point-8",
+      "threshold": 2.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "three-point-8",
+      "threshold": 4.0,
+      "matches": true,
+      "expected_count": 3,
+      "observed_count": 3
+    },
+    {
+      "fixture": "three-point-8",
+      "threshold": 8.0,
+      "matches": false,
+      "expected_count": 3,
+      "observed_count": 2
+    }
+  ]
+}
