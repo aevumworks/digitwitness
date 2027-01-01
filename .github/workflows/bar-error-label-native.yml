@@ -1,0 +1,29 @@
+name: Native error-bar label ownership
+on:
+  push:
+    paths: ['.github/workflows/bar-error-label-native.yml','bar_error_label_receipt.py','bar_error_label_native.py','test_bar_error_label_receipt.py','bar-error-label-*-observed.json','BAR-ERROR-LABEL-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/bar-error-label-native.yml','bar_error_label_receipt.py','bar_error_label_native.py','test_bar_error_label_receipt.py','bar-error-label-*-observed.json','BAR-ERROR-LABEL-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '3.10.8', tag: '3108'}
+          - {version: '3.11.2', tag: '3112'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -O -m unittest test_bar_error_label_receipt
+      - run: python -m pip install numpy==2.3.5 matplotlib==${{ matrix.version }}
+      - run: |
+          python -B bar_error_label_native.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('bar-error-label-${{ matrix.tag }}-observed.json'))"

@@ -1,0 +1,1101 @@
+{
+  "matplotlib": "3.10.8",
+  "rows": [
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          2
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          2
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          7
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          7
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          5,
+          8
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "vertical",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          5,
+          8
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          2
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 3,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          2
+        ],
+        "expected_labels": 3,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 3
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 7,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "expected_labels": 7,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 7
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": true,
+        "different_positions": [],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        0,
+        1
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        0,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          7
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          7
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        1,
+        2
+      ],
+      "signed": true
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          5,
+          8
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": false
+    },
+    {
+      "corrected": true,
+      "error_segments_match": true,
+      "n": 9,
+      "orientation": "horizontal",
+      "receipt": {
+        "accepted": false,
+        "different_positions": [
+          0,
+          1,
+          2,
+          5,
+          8
+        ],
+        "expected_labels": 9,
+        "extra": 0,
+        "missing": 0,
+        "observed_labels": 9
+      },
+      "selection": [
+        2,
+        3
+      ],
+      "signed": true
+    }
+  ]
+}
