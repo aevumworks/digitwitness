@@ -34,18 +34,20 @@ assert assign([-1e308, 0.0, 1e308], 2) == [0, 1, 1]
 
 ## Actual native comparison
 
-Pandas 2.2.3 and NumPy 2.3.5, 36 native numerical cases (nine fictional
+Pandas 2.2.3 and 3.0.0 with NumPy 2.3.5, 36 native numerical cases per version (nine fictional
 value rosters and four bin counts). Pandas inferred `cut` returned
 normally in 11 cases; three of those silently omitted finite inputs.
-The other 25 cases raised errors. NumPy inferred histogram returned
+The other 25 cases raised errors in each version. NumPy inferred histogram returned
 nine times (all nine histograms matched the independent left-closed
-exact counts), and raised errors 27 times. The exact classifier assigns
+exact counts), and raised errors 27 times. Both tested Pandas versions recorded identical observations in every case. The exact classifier assigns
 all values in 32 nonconstant domains and declines the four constant
 domains. These are selected boundary cases, not population failure
 rates; pandas labels are not judged against the different endpoint rule.
 
-[Native capture](equal-width-binary64-observed.json), SHA-256
+[Pandas 2.2.3 native capture](equal-width-binary64-observed.json), SHA-256
 `f51d61c79fec5433a0f7e1b304155466ff196f59057843c0292f62a7ffdf964b`.
+[Pandas 3.0.0 native capture](equal-width-binary64-pandas3-observed.json), SHA-256
+`83d59d78953d2aa82d452b7c5df01d74b80d0cfff6b07b5e581a5b8d5632281b`.
 A second independent `fractions.Fraction` oracle tests 23,400 labels
 from seeded mixed exponent rosters and six bin counts; every label
 matched the integer implementation.
@@ -54,6 +56,7 @@ matched the integer implementation.
 python -S -B -m unittest test_equal_width_binary64
 python -m pip install numpy==2.3.5 pandas==2.2.3
 python -B equal_width_binary64_replay.py
+# In a separate environment with pandas==3.0.0, run the same replay.
 ```
 
 ## Local throughput control

@@ -50,6 +50,9 @@ class ExactBinsTests(unittest.TestCase):
         path=Path(__file__).with_name("equal-width-binary64-observed.json")
         report=json.loads(path.read_text())
         self.assertEqual((report["pandas"],report["numpy"]),("2.2.3","2.3.5"))
+        later=json.loads(Path(__file__).with_name("equal-width-binary64-pandas3-observed.json").read_text())
+        self.assertEqual((later["pandas"],later["numpy"]),("3.0.0","2.3.5"))
+        self.assertEqual(later["rows"],report["rows"])
         rows=report["rows"]
         self.assertEqual(len(rows),36)
         self.assertEqual(sum(r["exact"] is not None for r in rows),32)

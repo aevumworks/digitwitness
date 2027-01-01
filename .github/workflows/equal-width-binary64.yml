@@ -1,15 +1,22 @@
 name: Native finite binary64 bin assignment
 on:
   push:
-    paths: ['equal_width_binary64*.py','test_equal_width_binary64.py','equal-width-binary64-observed.json','EQUAL-WIDTH-BINARY64.md','.github/workflows/equal-width-binary64.yml']
+    paths: ['equal_width_binary64*.py','test_equal_width_binary64.py','equal-width-binary64*-observed.json','EQUAL-WIDTH-BINARY64.md','.github/workflows/equal-width-binary64.yml']
   pull_request:
-    paths: ['equal_width_binary64*.py','test_equal_width_binary64.py','equal-width-binary64-observed.json','EQUAL-WIDTH-BINARY64.md','.github/workflows/equal-width-binary64.yml']
+    paths: ['equal_width_binary64*.py','test_equal_width_binary64.py','equal-width-binary64*-observed.json','EQUAL-WIDTH-BINARY64.md','.github/workflows/equal-width-binary64.yml']
 permissions:
   contents: read
 jobs:
   native:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - pandas: '2.2.3'
+            capture: equal-width-binary64-observed.json
+          - pandas: '3.0.0'
+            capture: equal-width-binary64-pandas3-observed.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -S -B -m unittest test_equal_width_binary64
-      - run: python -m pip install numpy==2.3.5 pandas==2.2.3
+      - run: python -m pip install numpy==2.3.5 pandas==${{ matrix.pandas }}
       - run: |
           python -B equal_width_binary64_replay.py > actual.json
-          cmp actual.json equal-width-binary64-observed.json
+          cmp actual.json ${{ matrix.capture }}
