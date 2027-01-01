@@ -106,3 +106,5 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 [Ordered vector cross products](ORDERED-CROSS-RECEIPT.md) · compare exact named components against an explicitly ordered basis, with two xarray replays.
 
 - [Logit probability extent](LOGIT-EXTENT-RECEIPT.md): preserve finite tail samples and explicitly report zero/one endpoints; 56 native draw comparisons.
+
+- [Ragged Float64 list receipt](RAGGED-FLOAT-RECEIPT.md): audit ordered per-row cardinality and exact cell values in JSON or Parquet, even when native assertions accept repeated values.

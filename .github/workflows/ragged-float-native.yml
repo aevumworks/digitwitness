@@ -1,0 +1,34 @@
+name: Native exact ragged Float64 roster
+on:
+  push:
+    paths: ['ragged_float_*.py','test_ragged_float_receipt.py','ragged-float-*-observed.json','RAGGED-FLOAT-RECEIPT.md','.github/workflows/ragged-float-native.yml']
+  pull_request:
+    paths: ['ragged_float_*.py','test_ragged_float_receipt.py','ragged-float-*-observed.json','RAGGED-FLOAT-RECEIPT.md','.github/workflows/ragged-float-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.44.2'
+            capture: '1442'
+          - version: '2.2.0'
+            capture: '220'
+    env:
+      POLARS_MAX_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_ragged_float_receipt
+      - run: python -m pip install polars==${{ matrix.version }} pyarrow==25.0.1
+      - run: |
+          python -B ragged_float_native.py > actual.json
+          cmp actual.json ragged-float-${{ matrix.capture }}-observed.json
+          python -B ragged_float_file_replay.py
