@@ -1,0 +1,29 @@
+name: Native scalar left-join integer sum
+on:
+  push:
+    paths: ['scalar_join_sum_receipt.py','test_scalar_join_sum_receipt.py','duckdb_scalar_join_sum_replay.py','duckdb-scalar-join-*-observed.json','.github/workflows/duckdb-scalar-join-sum.yml']
+  pull_request:
+    paths: ['scalar_join_sum_receipt.py','test_scalar_join_sum_receipt.py','duckdb_scalar_join_sum_replay.py','duckdb-scalar-join-*-observed.json','.github/workflows/duckdb-scalar-join-sum.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '1.5.6',tag: '156'}
+          - {version: '2.0.1',tag: '201'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install duckdb==${{ matrix.version }}
+      - run: python -S -B -m unittest test_scalar_join_sum_receipt
+      - run: |
+          python -B duckdb_scalar_join_sum_replay.py > actual.json
+          cmp actual.json duckdb-scalar-join-${{ matrix.tag }}-observed.json
