@@ -1,0 +1,6 @@
+id,quantity,reference
+,literal,code
+row1,001
+row2,NA,042
+row3,"a,b","line
+break"

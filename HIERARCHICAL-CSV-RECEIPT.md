@@ -87,10 +87,45 @@ workbook and source digest are independent; the tool reads both without
 modification. Exit 0 matches, 1 differs, 2 unavailable.
 
 ```sh
-python -B -m unittest test_hierarchical_xlsx_receipt
+python -B -m unittest test_hierarchical_xlsx_receipt hierarchical_xlsx_receipt_checks
 python -B hierarchical_xlsx_native.py
 ```
 
 Native captures are fixed under both pandas releases; actual file controls
 verify a correct workbook, lost content, formulas, numeric conversion and
 bad source pin. No private or externally supplied workbook is used.
+
+## Produce a verified hierarchical workbook
+
+Two real included XLSX files start from the same synthetic source. The native
+C-engine parse and export lost two later nonempty cells; the separately
+written workbook retains all literal values. Try the reader on
+`examples/hierarchical-xlsx/native-c.xlsx` or `verified.xlsx` with the source
+`examples/hierarchical-xlsx/approved.csv` and the digest below.
+
+The companion writer projects the approved source using the standard-library
+CSV parser and writes literal cells explicitly as Excel strings (even
+formula-looking text, leading zeros and `NA`), using no pandas inference or
+merged header cells. Missing cells remain blank under the declared contract.
+It independently reads the actual encoded XLSX and only publishes if all row,
+column and cell identities agree. The destination must be new and on a
+filesystem supporting hard links; input and existing output files are never
+overwritten. Unsupported XML characters or Excel cell length are unavailable,
+not silently rewritten. No styles, arbitrary workbook layout or formulas
+are preserved.
+
+```sh
+python -B hierarchical_xlsx_export.py examples/hierarchical-xlsx/approved.csv --header-depth 2 --source-sha256 ee6c043c5ec312e931a9f4953497c1ba20c10f4a629a4d67dec2ebf56d8a7f7d --out delivered.xlsx
+python -B hierarchical_xlsx_receipt.py examples/hierarchical-xlsx/approved.csv delivered.xlsx --header-depth 2 --source-sha256 ee6c043c5ec312e931a9f4953497c1ba20c10f4a629a4d67dec2ebf56d8a7f7d
+```
+
+72 seeded actual workbook roundtrips span one to four header levels, repeated
+upper labels, leading zero strings, multilingual content, CR/LF, quoted
+commas, and formula-looking literal strings. Actual new-file CLI controls
+independently read the formula-looking value as a string cell and verify
+no overwrite or bad source pin publication. This is a bounded literal-data
+workflow, not a general spreadsheet transformation engine.
+
+The dependency-free discovery suite checks the captured summary; real workbook
+reader and writer controls run in the dedicated openpyxl CI jobs (or locally
+with `python -B -m unittest hierarchical_xlsx_receipt_checks hierarchical_xlsx_export_checks`).
