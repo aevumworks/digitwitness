@@ -57,3 +57,27 @@ both operands missing different components, and rejects ambiguous labels
 or missing-value policies other than explicit zero. The original
 arrays remain unchanged. Both native builds use the supported pandas
 3.1.2 dependency (xarray 2026.12.0 requires pandas >=2.3).
+
+## Batch records without silent label alignment loss
+
+For a labelled two-dimensional table of records and vector components,
+use the same explicit basis and policy in one native operation:
+
+```python
+from ordered_cross_receipt import cross_batch_on_basis
+result = cross_batch_on_basis(left, right, "record", "component",
+                              ["lon", "lat", "z"], missing="zero")
+```
+
+Input record labels must be unique strings and both record rosters must
+match; the right operand is explicitly reindexed to the left record
+order. Component dimensions can be transposed or independently reordered.
+Inputs must be bounded integer arrays so all cross products fit signed
+64-bit arithmetic. The adapter compares the actual batched native
+result against an independent vectorized determinant calculation.
+The native suite checks 512 synthetic records per xarray build against
+individual exact Python component oracles, with reversed record order,
+different omitted components, and transposed input; missing or duplicate
+records are rejected, and input arrays remain unchanged. This verifies
+the component values, not auxiliary-coordinate metadata or physical
+coordinate systems.

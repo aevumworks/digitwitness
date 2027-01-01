@@ -14,4 +14,24 @@ class NativeChecks(unittest.TestCase):
         for bad in (xr.DataArray([1,2],dims='c',coords={'c':['lon','lon']}),xr.DataArray([1,2],dims='c'),xr.DataArray([1.,2.],dims='c',coords={'c':['lon','lat']}),xr.DataArray([1,2],dims='c',coords={'c':['lon','w']}),xr.DataArray([1,10**12],dims='c',coords={'c':['lon','lat']})):
             with self.assertRaises(ValueError):cross_on_basis(bad,b,'c',basis,missing='zero')
         with self.assertRaises(ValueError):cross_on_basis(a,b,'c',basis,missing='unknown')
+    def test_batch_record_alignment_and_independent_integer_oracle(self):
+        import random
+        import xarray as xr
+        from ordered_cross_receipt import cross_batch_on_basis,expected
+        rng=random.Random(7712);basis=['lon','lat','z'];records=[f'r{i:04d}' for i in range(512)]
+        left={r:{'lat':rng.randint(-1000,1000),'lon':rng.randint(-1000,1000)} for r in records}
+        right={r:{'z':rng.randint(-1000,1000),'lon':rng.randint(-1000,1000)} for r in records}
+        a=xr.DataArray([[left[r][c] for r in records] for c in ['lat','lon']],dims=('component','record'),coords={'record':records,'component':['lat','lon']})
+        reversed_records=records[::-1]
+        b=xr.DataArray([[right[r][c] for c in ['z','lon']] for r in reversed_records],dims=('record','component'),coords={'record':reversed_records,'component':['z','lon']})
+        oa,ob=a.copy(deep=True),b.copy(deep=True)
+        result=cross_batch_on_basis(a,b,'record','component',basis,missing='zero')
+        self.assertEqual(result.coords['record'].values.tolist(),records)
+        self.assertEqual(result.coords['component'].values.tolist(),basis)
+        target=[[expected({'basis':basis,'left':left[r],'right':right[r],'missing':'zero'})[c] for c in basis] for r in records]
+        self.assertEqual(result.values.tolist(),target)
+        with self.assertRaises(ValueError):cross_batch_on_basis(a,b.isel(record=slice(1,None)),'record','component',basis,missing='zero')
+        duplicate=b.assign_coords(record=[records[0]]*len(records))
+        with self.assertRaises(ValueError):cross_batch_on_basis(a,duplicate,'record','component',basis,missing='zero')
+        xr.testing.assert_identical(a,oa);xr.testing.assert_identical(b,ob)
 if __name__=='__main__':unittest.main()

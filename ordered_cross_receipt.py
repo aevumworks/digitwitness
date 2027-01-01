@@ -62,4 +62,46 @@ def main():
         r=review(json.loads(raw,object_pairs_hook=unique),json.loads(bounded(a.output),object_pairs_hook=unique))
     except (OSError,ValueError,TypeError,RecursionError):print(json.dumps({'status':'unavailable'}));return 2
     print(json.dumps(r,sort_keys=True));return int(not r['accepted'])
+def cross_batch_on_basis(left,right,record_dim,dim,basis,*,missing):
+    """Align explicit record labels and compute exact integer crosses in one batch."""
+    import numpy as np
+    import xarray as xr
+    if type(record_dim) is not str or type(dim) is not str or record_dim==dim:
+        raise ValueError('distinct record and component dimensions required')
+    # The scalar contract is also the basis/zero-fill policy authority.
+    if type(basis) is not list or len(basis)!=3 or any(type(v) is not str for v in basis):
+        raise ValueError('three ordered labels required')
+    validate({'basis':basis,'left':dict.fromkeys(basis,0),'right':dict.fromkeys(basis,0),'missing':missing})
+    def inspect(v):
+        if not isinstance(v,xr.DataArray) or len(v.dims)!=2 or set(v.dims)!={record_dim,dim} or v.dtype.kind not in ('i','u'):
+            raise ValueError('two-dimensional integer record/component array required')
+        if not 1<=v.sizes[record_dim]<=100000 or v.sizes[dim] not in (2,3):
+            raise ValueError('bounded record/component extent')
+        labels=[]
+        for d in (record_dim,dim):
+            if d not in v.coords or v.coords[d].dims!=(d,):raise ValueError('explicit labels required')
+            names=v.coords[d].values.tolist()
+            if any(type(n) is not str or not n or len(n)>128 for n in names) or len(set(names))!=len(names):
+                raise ValueError('unique string labels required')
+            labels.append(names)
+        records,components=labels
+        if not set(components)<=set(basis):raise ValueError('unknown component label')
+        values=v.values
+        if np.any(values>10**9) or (v.dtype.kind=='i' and np.any(values<-(10**9))):
+            raise ValueError('integer value outside exact arithmetic scope')
+        return records
+    records=inspect(left);right_records=inspect(right)
+    if set(records)!=set(right_records):raise ValueError('record rosters differ')
+    a,b=(v.astype('int64').reindex({record_dim:records,dim:basis},fill_value=0).transpose(record_dim,dim) for v in (left,right))
+    if a.coords[record_dim].values.tolist()!=records or b.coords[record_dim].values.tolist()!=records:
+        raise ValueError('record alignment differs')
+    av,bv=a.values,b.values
+    oracle=np.stack((av[:,1]*bv[:,2]-av[:,2]*bv[:,1],
+                     av[:,2]*bv[:,0]-av[:,0]*bv[:,2],
+                     av[:,0]*bv[:,1]-av[:,1]*bv[:,0]),axis=1)
+    result=xr.cross(a,b,dim=dim).transpose(record_dim,dim)
+    if result.coords[record_dim].values.tolist()!=records or result.coords[dim].values.tolist()!=basis or not np.array_equal(result.values,oracle):
+        raise ValueError('native result differs from independently computed cross roster')
+    return result
+
 if __name__=='__main__':raise SystemExit(main())
