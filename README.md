@@ -75,6 +75,8 @@ For example, the actual NPY trial compares 10,000 synthetic integer IDs against 
 
 ## More research and tools
 
+- **JSONL schema sampling:** [late-column and row identity receipt](JSON-SCHEMA-ROSTER.md), 48 native calls on two DuckDB releases.
+
 - **Multi-header CSV delivery:** [literal cell identity and short-row padding](HIERARCHICAL-CSV-RECEIPT.md), 360 native parses on two pandas versions.
 
 - **JSON number handoff:** [exact nested scalar-array receipt](JSON-ENUM-RECEIPT.md), including tool-schema enum declarations.

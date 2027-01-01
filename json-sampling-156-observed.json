@@ -1,0 +1,503 @@
+{
+  "cases": [
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 2,
+      "id_roster_matches": true,
+      "late_id": 1,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "default",
+      "receipt": {
+        "delivered_rows": 6,
+        "expected_rows": 6,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 6,
+      "rows_per_file": 3,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 2,
+      "id_roster_matches": true,
+      "late_id": 1,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "limited",
+      "receipt": {
+        "delivered_rows": 6,
+        "expected_rows": 6,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 6,
+      "rows_per_file": 3,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 2,
+      "id_roster_matches": true,
+      "late_id": 1,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "complete",
+      "receipt": {
+        "delivered_rows": 6,
+        "expected_rows": 6,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 6,
+      "rows_per_file": 3,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 2,
+      "id_roster_matches": true,
+      "late_id": 1,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "explicit",
+      "receipt": {
+        "delivered_rows": 6,
+        "expected_rows": 6,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 6,
+      "rows_per_file": 3,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 32,
+      "id_roster_matches": true,
+      "late_id": 31,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "default",
+      "receipt": {
+        "delivered_rows": 32,
+        "expected_rows": 32,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 32,
+      "rows_per_file": 1,
+      "status": "returned"
+    },
+    {
+      "files": 32,
+      "late_id": 31,
+      "matching": false,
+      "mode": "limited",
+      "rows_per_file": 1,
+      "status": "InvalidInputException"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 32,
+      "id_roster_matches": true,
+      "late_id": 31,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "complete",
+      "receipt": {
+        "delivered_rows": 32,
+        "expected_rows": 32,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 32,
+      "rows_per_file": 1,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 32,
+      "id_roster_matches": true,
+      "late_id": 31,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "explicit",
+      "receipt": {
+        "delivered_rows": 32,
+        "expected_rows": 32,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 32,
+      "rows_per_file": 1,
+      "status": "returned"
+    },
+    {
+      "files": 33,
+      "late_id": 32,
+      "matching": false,
+      "mode": "default",
+      "rows_per_file": 1,
+      "status": "InvalidInputException"
+    },
+    {
+      "files": 33,
+      "late_id": 32,
+      "matching": false,
+      "mode": "limited",
+      "rows_per_file": 1,
+      "status": "InvalidInputException"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 33,
+      "id_roster_matches": true,
+      "late_id": 32,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "complete",
+      "receipt": {
+        "delivered_rows": 33,
+        "expected_rows": 33,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 33,
+      "rows_per_file": 1,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 33,
+      "id_roster_matches": true,
+      "late_id": 32,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "explicit",
+      "receipt": {
+        "delivered_rows": 33,
+        "expected_rows": 33,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 33,
+      "rows_per_file": 1,
+      "status": "returned"
+    },
+    {
+      "files": 40,
+      "late_id": 39,
+      "matching": false,
+      "mode": "default",
+      "rows_per_file": 1,
+      "status": "InvalidInputException"
+    },
+    {
+      "files": 40,
+      "late_id": 39,
+      "matching": false,
+      "mode": "limited",
+      "rows_per_file": 1,
+      "status": "InvalidInputException"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 40,
+      "id_roster_matches": true,
+      "late_id": 39,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "complete",
+      "receipt": {
+        "delivered_rows": 40,
+        "expected_rows": 40,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 40,
+      "rows_per_file": 1,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 40,
+      "id_roster_matches": true,
+      "late_id": 39,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "explicit",
+      "receipt": {
+        "delivered_rows": 40,
+        "expected_rows": 40,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 40,
+      "rows_per_file": 1,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 2,
+      "id_roster_matches": true,
+      "late_id": 59,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "default",
+      "receipt": {
+        "delivered_rows": 60,
+        "expected_rows": 60,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 60,
+      "rows_per_file": 30,
+      "status": "returned"
+    },
+    {
+      "files": 2,
+      "late_id": 59,
+      "matching": false,
+      "mode": "limited",
+      "rows_per_file": 30,
+      "status": "InvalidInputException"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 2,
+      "id_roster_matches": true,
+      "late_id": 59,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "complete",
+      "receipt": {
+        "delivered_rows": 60,
+        "expected_rows": 60,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 60,
+      "rows_per_file": 30,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 2,
+      "id_roster_matches": true,
+      "late_id": 59,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "explicit",
+      "receipt": {
+        "delivered_rows": 60,
+        "expected_rows": 60,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 60,
+      "rows_per_file": 30,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 2,
+      "id_roster_matches": true,
+      "late_id": 23,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "default",
+      "receipt": {
+        "delivered_rows": 24,
+        "expected_rows": 24,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 24,
+      "rows_per_file": 12,
+      "status": "returned"
+    },
+    {
+      "files": 2,
+      "late_id": 23,
+      "matching": false,
+      "mode": "limited",
+      "rows_per_file": 12,
+      "status": "InvalidInputException"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 2,
+      "id_roster_matches": true,
+      "late_id": 23,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "complete",
+      "receipt": {
+        "delivered_rows": 24,
+        "expected_rows": 24,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 24,
+      "rows_per_file": 12,
+      "status": "returned"
+    },
+    {
+      "columns": [
+        "id",
+        "label",
+        "extra"
+      ],
+      "files": 2,
+      "id_roster_matches": true,
+      "late_id": 23,
+      "late_value": "late-value",
+      "matching": true,
+      "mode": "explicit",
+      "receipt": {
+        "delivered_rows": 24,
+        "expected_rows": 24,
+        "extra_columns": [],
+        "extra_rows": 0,
+        "matched": true,
+        "missing_columns": [],
+        "missing_rows": 0,
+        "wrong_rows": 0
+      },
+      "row_count": 24,
+      "rows_per_file": 12,
+      "status": "returned"
+    }
+  ],
+  "duckdb": "1.5.6"
+}

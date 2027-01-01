@@ -131,3 +131,5 @@ examples/arrow-snapshot-captured.json -text
 /fixed-byte-parquet-*-observed.json -text
 /examples/fixed-byte-parquet/*.json -text
 /examples/fixed-byte-parquet/*.parquet -text
+
+/json-sampling-*-observed.json -text
