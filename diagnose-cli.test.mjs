@@ -7,8 +7,10 @@ const cwd = new URL('.', import.meta.url);
 const sample = 'examples/rounded-integer.json';
 const json = readFileSync(new URL(sample, cwd), 'utf8');
 function run(args, input = '') {
-  return spawnSync(process.execPath, ['diagnose-cli.mjs', ...args],
+  const result = spawnSync(process.execPath, ['diagnose-cli.mjs', ...args],
                    {cwd, input, encoding: 'utf8', timeout: 5000});
+  assert.ifError(result.error);
+  return result;
 }
 
 test('README file example and stdin report the same first divergence', () => {
