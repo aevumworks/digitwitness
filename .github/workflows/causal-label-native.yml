@@ -1,0 +1,25 @@
+name: Native causal label ownership
+on:
+  push:
+    paths: ['causal_label*.py','test_causal_label_receipt.py','causal-label-observed.json','CAUSAL-LABEL-RECEIPT.md','.github/workflows/causal-label-native.yml']
+  pull_request:
+    paths: ['causal_label*.py','test_causal_label_receipt.py','causal-label-observed.json','CAUSAL-LABEL-RECEIPT.md','.github/workflows/causal-label-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install transformers==5.27.1 tokenizers==0.23.3 numpy==2.6.0
+      - run: python -B causal_label_native.py > actual.json && cmp actual.json causal-label-observed.json
+      - run: python -S -B -m unittest test_causal_label_receipt
