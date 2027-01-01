@@ -1,0 +1,47 @@
+{
+  "cases": 96,
+  "control_mismatches": 0,
+  "default_mismatches": 96,
+  "example": {
+    "control": {
+      "matched": true,
+      "mismatches": []
+    },
+    "default": {
+      "matched": false,
+      "mismatches": [
+        {
+          "actual": 2,
+          "column": "b",
+          "expected": 1,
+          "row": 0
+        },
+        {
+          "actual": -6,
+          "column": "b",
+          "expected": -7,
+          "row": 1
+        },
+        {
+          "actual": 9,
+          "column": "b",
+          "expected": 8,
+          "row": 3
+        }
+      ]
+    },
+    "engine": "auto",
+    "names": [
+      "a",
+      "b",
+      "c"
+    ],
+    "offset": 1,
+    "order": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  "sha256": "8c8cdca965f0558a50aadf80e49b2135257b34baad970268aef38f241ea4ce2c"
+}

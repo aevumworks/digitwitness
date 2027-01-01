@@ -127,3 +127,7 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 ## Named-column projection
 
 [Inclusive named-column slice receipt](COLUMN-SLICE-RECEIPT.md) audits exact CSV header order; 384 native Polars selections per version expose missing reverse-slice endpoints, while explicit ordered selection preserves values.
+
+## Simultaneous column stages
+
+[Snapshot-stage receipt](SNAPSHOT-STAGE-RECEIPT.md) compares actual delivered integer/null rows against independent simultaneous expressions; two native Polars versions show overwritten-input behavior.
