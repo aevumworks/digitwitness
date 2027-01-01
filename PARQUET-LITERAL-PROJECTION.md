@@ -55,7 +55,7 @@ not a guarantee across arbitrary schemas or versions.
 ```sh
 python -m pip install pyarrow==25.0.1
 python -B parquet_literal_replay.py > replay.json
-python -B -m unittest test_parquet_literal_projection
+python -B -m unittest test_parquet_literal_projection parquet_literal_native_checks
 ```
 
 Compare the replay SHA-256 against the captured summary on the same

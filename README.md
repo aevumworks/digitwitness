@@ -26,7 +26,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 | Group metadata leaves null counts unknown | `python -S -B -m unittest test_null_count_interval_receipt` | [Null-count interval receipt](NULL-COUNT-INTERVAL-RECEIPT.md) |
 | WKB geometry bytes match but CRS metadata changes | `python -B geoparquet_crs_native.py` (optional PyArrow/pandas) | [GeoParquet CRS receipt](GEOPARQUET-CRS-RECEIPT.md) |
 | Logarithmic axis boundaries jump by a full power | `python -S -B -m unittest test_log_power_receipt` | [Exact log-power receipt](LOG-POWER-RECEIPT.md) |
-| Literal dotted Parquet names collide with nested field paths | `python -B -m unittest test_parquet_literal_projection` (optional PyArrow) | [Literal column projection](PARQUET-LITERAL-PROJECTION.md) |
+| Literal dotted Parquet names collide with nested field paths | `python -B -m unittest parquet_literal_native_checks` (requires PyArrow) | [Literal column projection](PARQUET-LITERAL-PROJECTION.md) |
 | A Parquet table keeps its row count but gains an unapproved column or changes row order | `python -S -B -m unittest test_ordered_table_receipt` | [Ordered table receipt](ORDERED-TABLE-RECEIPT.md) |
 | Appended rows have the right total but wrong amounts per ID | `python -S -B -m unittest test_appender_row_receipt` | [Appender row receipt](APPENDER-ROW-RECEIPT.md) |
 | Directed route and quoted cost disagree | `python -S -B -m unittest test_directed_route_receipt` | [Directed route receipt](DIRECTED-ROUTE-RECEIPT.md) |

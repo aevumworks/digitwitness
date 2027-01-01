@@ -20,6 +20,6 @@ jobs:
       - run: python -S -B -m unittest test_parquet_literal_projection
       - run: python -m pip install pyarrow==25.0.1
       - run: |
-          python -B -m unittest test_parquet_literal_projection
+          python -B -m unittest test_parquet_literal_projection parquet_literal_native_checks
           python -B parquet_literal_replay.py > actual.json
           python -c "import hashlib,json; assert hashlib.sha256(open('actual.json','rb').read()).hexdigest() == json.load(open('parquet-literal-2501-observed.json'))['full_replay_sha256']"
