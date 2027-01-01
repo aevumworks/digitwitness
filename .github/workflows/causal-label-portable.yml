@@ -1,0 +1,24 @@
+name: Portable causal label trial
+on:
+  push:
+    paths: ['build_causal_label_trial.py','causal_label_receipt.py','causal-label-observed.json','test_causal_label_trial.py','examples/causal-label/**','CAUSAL-LABEL-RECEIPT.md','.github/workflows/causal-label-portable.yml']
+  pull_request:
+    paths: ['build_causal_label_trial.py','causal_label_receipt.py','causal-label-observed.json','test_causal_label_trial.py','examples/causal-label/**','CAUSAL-LABEL-RECEIPT.md','.github/workflows/causal-label-portable.yml']
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10','3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -S -B -m unittest test_causal_label_trial

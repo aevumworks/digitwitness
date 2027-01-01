@@ -38,3 +38,24 @@ and never changes source data or trains a model.
 [Real NumPy collator captures](causal-label-observed.json).
 Replay with the pinned Python packages above and
 `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python causal_label_native.py`.
+
+## Portable trial, no installation
+
+[Download causal-label.pyz](examples/causal-label/causal-label.pyz).
+Python 3.10+ only; no NumPy, Transformers, model weights or API.
+
+```sh
+python -S -B causal-label.pyz --demo
+python -S -B causal-label.pyz approved-batch.json
+```
+
+The demo is built from one previously captured native batch and its
+independent position-mask control. It shows 3 lost EOS targets and
+2 unexpectedly supervised prompt positions for the native output,
+then zero inconsistencies for the control. The demo exits zero only
+when both expected verdicts occur. The normal CLI exits 1 for a
+mismatching input batch and 2 for invalid inputs. It reports evidence
+rather than modifying labels, and never trains or executes a model.
+The source-only deterministic package SHA-256 is
+`d0c79ed2a92fad06a1e4e2a5b79219e05b06564c8380cd68e98f3f10e820ad16`.
+Rebuild with `python build_causal_label_trial.py out.pyz`.

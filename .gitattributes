@@ -158,3 +158,7 @@ predicate-filter-demo.json -text
 
 /polars-having-1442-observed.json -text
 /polars-having-220-observed.json -text
+
+/causal_label_receipt.py text eol=lf
+/LICENSE text eol=lf
+/examples/causal-label/causal-label.pyz -text
