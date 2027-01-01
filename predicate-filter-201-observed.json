@@ -1,0 +1,794 @@
+{
+  "cases": [
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 1)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "8c97a0926b44e0b4e7f408322d58656a2a9b2905069c007aeb7b637faad27aae"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 1), false)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "8c97a0926b44e0b4e7f408322d58656a2a9b2905069c007aeb7b637faad27aae"
+      },
+      "selected": 2048,
+      "storage": "table",
+      "target": 1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 1)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "8c97a0926b44e0b4e7f408322d58656a2a9b2905069c007aeb7b637faad27aae"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = 1)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "8c97a0926b44e0b4e7f408322d58656a2a9b2905069c007aeb7b637faad27aae"
+      },
+      "selected": 2048,
+      "storage": "table",
+      "target": 1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 2)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "b13901d39e9c356ceaae47ffcabbf385a1f4acfaaf6b1c3de6a0581940ef5e50"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 2), false)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "b13901d39e9c356ceaae47ffcabbf385a1f4acfaaf6b1c3de6a0581940ef5e50"
+      },
+      "selected": 2048,
+      "storage": "table",
+      "target": 2
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 2)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "b13901d39e9c356ceaae47ffcabbf385a1f4acfaaf6b1c3de6a0581940ef5e50"
+      },
+      "excluded": 1,
+      "kind": "nullif_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 1)) THEN (NULL::INTEGER) ELSE x END = 2)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "b13901d39e9c356ceaae47ffcabbf385a1f4acfaaf6b1c3de6a0581940ef5e50"
+      },
+      "selected": 2048,
+      "storage": "table",
+      "target": 2
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 7)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "f9a0723048064e8630ea4395ea507db09137bd20cefdb542615244d0342ac4c6"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 7), false)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "f9a0723048064e8630ea4395ea507db09137bd20cefdb542615244d0342ac4c6"
+      },
+      "selected": 2048,
+      "storage": "table",
+      "target": 7
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 7)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "f9a0723048064e8630ea4395ea507db09137bd20cefdb542615244d0342ac4c6"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = 7)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "f9a0723048064e8630ea4395ea507db09137bd20cefdb542615244d0342ac4c6"
+      },
+      "selected": 2048,
+      "storage": "table",
+      "target": 7
+    },
+    {
+      "equality": {
+        "filter_plan": [],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selected": 0,
+      "storage": "table",
+      "target": -1
+    },
+    {
+      "equality": {
+        "filter_plan": [],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = -1)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selected": 0,
+      "storage": "table",
+      "target": -1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 1)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "8c97a0926b44e0b4e7f408322d58656a2a9b2905069c007aeb7b637faad27aae"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 1), false)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "8c97a0926b44e0b4e7f408322d58656a2a9b2905069c007aeb7b637faad27aae"
+      },
+      "selected": 2048,
+      "storage": "parquet",
+      "target": 1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 1)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "8c97a0926b44e0b4e7f408322d58656a2a9b2905069c007aeb7b637faad27aae"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = 1)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "8c97a0926b44e0b4e7f408322d58656a2a9b2905069c007aeb7b637faad27aae"
+      },
+      "selected": 2048,
+      "storage": "parquet",
+      "target": 1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 2)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "b13901d39e9c356ceaae47ffcabbf385a1f4acfaaf6b1c3de6a0581940ef5e50"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 2), false)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "b13901d39e9c356ceaae47ffcabbf385a1f4acfaaf6b1c3de6a0581940ef5e50"
+      },
+      "selected": 2048,
+      "storage": "parquet",
+      "target": 2
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 2)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "b13901d39e9c356ceaae47ffcabbf385a1f4acfaaf6b1c3de6a0581940ef5e50"
+      },
+      "excluded": 1,
+      "kind": "nullif_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 1)) THEN (NULL::INTEGER) ELSE x END = 2)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "b13901d39e9c356ceaae47ffcabbf385a1f4acfaaf6b1c3de6a0581940ef5e50"
+      },
+      "selected": 2048,
+      "storage": "parquet",
+      "target": 2
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 7)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "f9a0723048064e8630ea4395ea507db09137bd20cefdb542615244d0342ac4c6"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 7), false)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "f9a0723048064e8630ea4395ea507db09137bd20cefdb542615244d0342ac4c6"
+      },
+      "selected": 2048,
+      "storage": "parquet",
+      "target": 7
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 7)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "f9a0723048064e8630ea4395ea507db09137bd20cefdb542615244d0342ac4c6"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = 7)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "f9a0723048064e8630ea4395ea507db09137bd20cefdb542615244d0342ac4c6"
+      },
+      "selected": 2048,
+      "storage": "parquet",
+      "target": 7
+    },
+    {
+      "equality": {
+        "filter_plan": [],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selected": 0,
+      "storage": "parquet",
+      "target": -1
+    },
+    {
+      "equality": {
+        "filter_plan": [],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": false,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = -1)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selected": 0,
+      "storage": "parquet",
+      "target": -1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 1)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "3b853000269b650abfa5719816e47febfca7d3191ac2a3f11f1f17af051a4a1e"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 1), false)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "3b853000269b650abfa5719816e47febfca7d3191ac2a3f11f1f17af051a4a1e"
+      },
+      "selected": 1928,
+      "storage": "table",
+      "target": 1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 1)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "3b853000269b650abfa5719816e47febfca7d3191ac2a3f11f1f17af051a4a1e"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = 1)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "3b853000269b650abfa5719816e47febfca7d3191ac2a3f11f1f17af051a4a1e"
+      },
+      "selected": 1928,
+      "storage": "table",
+      "target": 1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 2)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "1266716ad1c61ea1f96cc26aab96e1603e85b868e0ac7942c5d4982cca5093ff"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 2), false)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "1266716ad1c61ea1f96cc26aab96e1603e85b868e0ac7942c5d4982cca5093ff"
+      },
+      "selected": 1927,
+      "storage": "table",
+      "target": 2
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 2)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "1266716ad1c61ea1f96cc26aab96e1603e85b868e0ac7942c5d4982cca5093ff"
+      },
+      "excluded": 1,
+      "kind": "nullif_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 1)) THEN (NULL::INTEGER) ELSE x END = 2)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "1266716ad1c61ea1f96cc26aab96e1603e85b868e0ac7942c5d4982cca5093ff"
+      },
+      "selected": 1927,
+      "storage": "table",
+      "target": 2
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 7)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "bf6830ed6bbd3b4608e4588ef902da66461257573b7249f456b12db7fc9c9ee0"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 7), false)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "bf6830ed6bbd3b4608e4588ef902da66461257573b7249f456b12db7fc9c9ee0"
+      },
+      "selected": 1928,
+      "storage": "table",
+      "target": 7
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 7)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "bf6830ed6bbd3b4608e4588ef902da66461257573b7249f456b12db7fc9c9ee0"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = 7)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "bf6830ed6bbd3b4608e4588ef902da66461257573b7249f456b12db7fc9c9ee0"
+      },
+      "selected": 1928,
+      "storage": "table",
+      "target": 7
+    },
+    {
+      "equality": {
+        "filter_plan": [],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE(constant_or_null(false, x, -1), false)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selected": 0,
+      "storage": "table",
+      "target": -1
+    },
+    {
+      "equality": {
+        "filter_plan": [],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = -1)",
+            "operator": "SEQ_SCAN"
+          }
+        ],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selected": 0,
+      "storage": "table",
+      "target": -1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 1)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "3b853000269b650abfa5719816e47febfca7d3191ac2a3f11f1f17af051a4a1e"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 1), false)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "3b853000269b650abfa5719816e47febfca7d3191ac2a3f11f1f17af051a4a1e"
+      },
+      "selected": 1928,
+      "storage": "parquet",
+      "target": 1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 1)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "3b853000269b650abfa5719816e47febfca7d3191ac2a3f11f1f17af051a4a1e"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = 1)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "3b853000269b650abfa5719816e47febfca7d3191ac2a3f11f1f17af051a4a1e"
+      },
+      "selected": 1928,
+      "storage": "parquet",
+      "target": 1
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 2)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "1266716ad1c61ea1f96cc26aab96e1603e85b868e0ac7942c5d4982cca5093ff"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 2), false)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "1266716ad1c61ea1f96cc26aab96e1603e85b868e0ac7942c5d4982cca5093ff"
+      },
+      "selected": 1927,
+      "storage": "parquet",
+      "target": 2
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 2)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "1266716ad1c61ea1f96cc26aab96e1603e85b868e0ac7942c5d4982cca5093ff"
+      },
+      "excluded": 1,
+      "kind": "nullif_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 1)) THEN (NULL::INTEGER) ELSE x END = 2)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "1266716ad1c61ea1f96cc26aab96e1603e85b868e0ac7942c5d4982cca5093ff"
+      },
+      "selected": 1927,
+      "storage": "parquet",
+      "target": 2
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 7)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "bf6830ed6bbd3b4608e4588ef902da66461257573b7249f456b12db7fc9c9ee0"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE((x = 7), false)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "bf6830ed6bbd3b4608e4588ef902da66461257573b7249f456b12db7fc9c9ee0"
+      },
+      "selected": 1928,
+      "storage": "parquet",
+      "target": 7
+    },
+    {
+      "equality": {
+        "filter_plan": [
+          {
+            "filter": "(x = 7)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "bf6830ed6bbd3b4608e4588ef902da66461257573b7249f456b12db7fc9c9ee0"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = 7)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "bf6830ed6bbd3b4608e4588ef902da66461257573b7249f456b12db7fc9c9ee0"
+      },
+      "selected": 1928,
+      "storage": "parquet",
+      "target": 7
+    },
+    {
+      "equality": {
+        "filter_plan": [],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "excluded": null,
+      "kind": "coalesce_false_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "COALESCE(constant_or_null(false, x, -1), false)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selected": 0,
+      "storage": "parquet",
+      "target": -1
+    },
+    {
+      "equality": {
+        "filter_plan": [],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "excluded": 2,
+      "kind": "nullif_eq",
+      "nullable": true,
+      "original": {
+        "filter_plan": [
+          {
+            "filter": "(CASE  WHEN ((x = 2)) THEN (NULL::INTEGER) ELSE x END = -1)",
+            "operator": "READ_PARQUET"
+          }
+        ],
+        "roster_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selected": 0,
+      "storage": "parquet",
+      "target": -1
+    }
+  ],
+  "duckdb": "2.0.1",
+  "projection_control": [
+    false,
+    null,
+    null,
+    false
+  ],
+  "rows_per_table": 16384
+}

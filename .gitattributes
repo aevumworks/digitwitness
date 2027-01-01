@@ -147,3 +147,5 @@ examples/arrow-snapshot-captured.json -text
 causal-prefix-demo.json -text
 
 padding-output-demo.json -text
+
+predicate-filter-demo.json -text

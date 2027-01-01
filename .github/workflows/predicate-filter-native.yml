@@ -1,0 +1,31 @@
+name: Native SQL filter identity
+on:
+  push:
+    paths: ['predicate_filter_receipt.py','test_predicate_filter_receipt.py','try_predicate_filter.py','duckdb_filter_predicate_native.py','predicate-filter*.json','PREDICATE-FILTER-RECEIPT.md','.github/workflows/predicate-filter-native.yml']
+  pull_request:
+    paths: ['predicate_filter_receipt.py','test_predicate_filter_receipt.py','try_predicate_filter.py','duckdb_filter_predicate_native.py','predicate-filter*.json','PREDICATE-FILTER-RECEIPT.md','.github/workflows/predicate-filter-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '1.5.6', capture: '156'}
+          - {version: '2.0.1', capture: '201'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_predicate_filter_receipt
+      - run: python -m pip install duckdb==${{ matrix.version }}
+      - run: |
+          python -B duckdb_filter_predicate_native.py > actual.json
+          cmp actual.json predicate-filter-${{ matrix.capture }}-observed.json
+          python -B duckdb_filter_predicate_native.py --demo > actual-demo.json
+          cmp actual-demo.json predicate-filter-demo.json
