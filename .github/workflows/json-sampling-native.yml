@@ -1,9 +1,9 @@
 name: Native JSONL schema roster
 on:
   push:
-    paths: ['json_schema_roster.py','json_sampling_native.py','test_json_schema_roster.py','json-sampling-*-observed.json','.github/workflows/json-sampling-native.yml']
+    paths: ['json_schema_roster.py','json_schema_demo_build.py','verify_json_schema_demo.py','test_json_schema_demo.py','examples/json-schema-demo/**','json_sampling_native.py','test_json_schema_roster.py','json-sampling-*-observed.json','.github/workflows/json-sampling-native.yml']
   pull_request:
-    paths: ['json_schema_roster.py','json_sampling_native.py','test_json_schema_roster.py','json-sampling-*-observed.json','.github/workflows/json-sampling-native.yml']
+    paths: ['json_schema_roster.py','json_schema_demo_build.py','verify_json_schema_demo.py','test_json_schema_demo.py','examples/json-schema-demo/**','json_sampling_native.py','test_json_schema_roster.py','json-sampling-*-observed.json','.github/workflows/json-sampling-native.yml']
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install duckdb==${{ matrix.version }}
-      - run: python -S -B -m unittest test_json_schema_roster
+      - run: python -S -B -m unittest test_json_schema_roster test_json_schema_demo
       - run: |
           python -B json_sampling_native.py > actual.json
           cmp actual.json json-sampling-${{ matrix.tag }}-observed.json
+      - if: matrix.tag == '201'
+        run: |
+          python -B json_schema_demo_build.py rebuilt.zip
+          python -S -B -c "import zipfile; a=zipfile.ZipFile('rebuilt.zip'); b=zipfile.ZipFile('examples/json-schema-demo/actual-json-schema.zip'); assert a.namelist()==b.namelist() and all(a.read(n)==b.read(n) for n in a.namelist())"

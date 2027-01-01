@@ -41,3 +41,17 @@ No source or output writes. The receipt reports missing and extra columns
 and wrong/missing/extra row counts. The input files must be trusted ordinary
 local files, and the plan must be independently prepared, not reconstructed
 from the delivered table.
+
+
+## Try the actual file delivery without DuckDB
+
+[Download the compact example ZIP](examples/json-schema-demo/actual-json-schema.zip)
+and extract it. Run `python -S -B verify_json_schema_demo.py` inside the
+extracted folder. The package contains 33 original fictional JSONL files,
+an independently pinned plan, the three actual DuckDB 2.0.1 table captures,
+the reader-only checker and license. The sampled output returns 33/33 rows
+but is rejected for missing `extra`; both complete and explicit-schema
+deliveries pass. No installed DuckDB, file edits or network needed for
+receipt replay. Archive SHA-256:
+`efa227b621fcd6aee9270a0ac5b916fdb2f567ab7370e1a72d6ca8f2bba997b5`.
+The native builder can recreate all archive member bytes from DuckDB 2.0.1.
