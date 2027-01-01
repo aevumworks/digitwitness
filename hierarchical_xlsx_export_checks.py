@@ -53,7 +53,7 @@ class ExportTests(unittest.TestCase):
         from hierarchical_xlsx_export import restore_generated_text
         values={'A1':'a\rb','A2':'a\nb','A3':'a\r\nb','A4':'a\r & < > \nb'}
         w=openpyxl.Workbook()
-        for cell,value in values.items():w.active[cell]=value
+        for cell in values:w.active[cell]='FIXTURE_'+cell
         buf=io.BytesIO();w.save(buf);w.close()
         # Simulate the stdlib writer's Windows text-stream representation,
         # even when this test is executing on Linux or with lxml enabled.
@@ -62,7 +62,14 @@ class ExportTests(unittest.TestCase):
             for entry in old.infolist():
                 raw=old.read(entry)
                 if entry.filename==member:
-                    raw=raw.replace(b'&#13;',b'\r').replace(b'\n',b'\r\n')
+                    # Use newline-free placeholders to avoid translating
+                    # an already translated Windows writer output twice.
+                    fragments={'A1':b'a\rb','A2':b'a\r\nb',
+                               'A3':b'a\r\r\nb','A4':b'a\r &amp; &lt; &gt; \r\nb'}
+                    for coordinate,fragment in fragments.items():
+                        marker=('FIXTURE_'+coordinate).encode('ascii')
+                        self.assertEqual(raw.count(marker),1)
+                        raw=raw.replace(marker,fragment)
                 new.writestr(entry,raw)
         corrected=restore_generated_text(target.getvalue(),values)
         workbook=openpyxl.load_workbook(io.BytesIO(corrected))
