@@ -107,4 +107,4 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 
 - [Logit probability extent](LOGIT-EXTENT-RECEIPT.md): preserve finite tail samples and explicitly report zero/one endpoints; 56 native draw comparisons.
 
-- [Ragged Float64 list receipt](RAGGED-FLOAT-RECEIPT.md): audit ordered per-row cardinality and exact cell values in JSON or Parquet, even when native assertions accept repeated values.
+- [Ragged Float64 list receipt](RAGGED-FLOAT-RECEIPT.md): [15 kB extract-and-run kit](examples/ragged-float-demo-kit.zip) checks six pinned sample deliveries without installation. Optional direct Parquet mode audits exact list lengths and cell values.

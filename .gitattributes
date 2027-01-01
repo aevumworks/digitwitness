@@ -108,3 +108,12 @@ examples/arrow-snapshot-captured.json -text
 /examples/cross-csv-demo/plan.json -text
 
 /ordered-cross-csv-pressure.json -text
+
+# Fixed-source ragged-list kit and evidence.
+/try_ragged_float.py text eol=lf
+/ragged_float_receipt.py text eol=lf
+/ragged_float_parquet.py text eol=lf
+/ragged-float-*-observed.json -text
+/examples/ragged-float-demo/*.json -text
+/examples/ragged-float-demo/*.parquet -text
+/examples/ragged-float-demo-kit.zip -text

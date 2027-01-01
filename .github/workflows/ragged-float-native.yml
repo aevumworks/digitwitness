@@ -1,9 +1,9 @@
 name: Native exact ragged Float64 roster
 on:
   push:
-    paths: ['ragged_float_*.py','test_ragged_float_receipt.py','ragged-float-*-observed.json','RAGGED-FLOAT-RECEIPT.md','.github/workflows/ragged-float-native.yml']
+    paths: ['ragged_float_*.py','try_ragged_float.py','test_try_ragged_float.py','build_ragged_float_kit.py','test_ragged_float_kit.py','verify_ragged_float_demo.py','examples/ragged-float-demo/**','examples/ragged-float-demo-kit.zip','test_ragged_float_receipt.py','ragged-float-*-observed.json','RAGGED-FLOAT-RECEIPT.md','.github/workflows/ragged-float-native.yml']
   pull_request:
-    paths: ['ragged_float_*.py','test_ragged_float_receipt.py','ragged-float-*-observed.json','RAGGED-FLOAT-RECEIPT.md','.github/workflows/ragged-float-native.yml']
+    paths: ['ragged_float_*.py','try_ragged_float.py','test_try_ragged_float.py','build_ragged_float_kit.py','test_ragged_float_kit.py','verify_ragged_float_demo.py','examples/ragged-float-demo/**','examples/ragged-float-demo-kit.zip','test_ragged_float_receipt.py','ragged-float-*-observed.json','RAGGED-FLOAT-RECEIPT.md','.github/workflows/ragged-float-native.yml']
 permissions:
   contents: read
 jobs:
@@ -26,9 +26,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_ragged_float_receipt
+      - run: python -S -B -m unittest test_ragged_float_receipt test_try_ragged_float test_ragged_float_kit
       - run: python -m pip install polars==${{ matrix.version }} pyarrow==25.0.1
       - run: |
           python -B ragged_float_native.py > actual.json
           cmp actual.json ragged-float-${{ matrix.capture }}-observed.json
           python -B ragged_float_file_replay.py
+          python -B verify_ragged_float_demo.py

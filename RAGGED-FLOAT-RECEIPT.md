@@ -40,3 +40,23 @@ python -B ragged_float_file_replay.py
 ```
 
 [1.44.2 capture](ragged-float-1442-observed.json) · [2.2.0 capture](ragged-float-220-observed.json).
+
+## A 15 kB extract-and-run demo
+
+[Download the fixed-source kit](examples/ragged-float-demo-kit.zip) and
+extract it to a new directory. No installation is required to replay the
+pinned independent JSON capture. It verifies the distributed JSON and
+Parquet bytes but does not decode Parquet in this mode.
+
+```sh
+python -S -B try_ragged_float.py
+```
+
+Expect one matched and five mismatched deliveries (exit 1): repeated
+sample, changed sample, null row, empty row and missing row. With PyArrow
+installed, `python -B try_ragged_float.py --parquet` reads the same actual
+files and produces identical findings. Both Polars releases also read the
+distributed exact/repeated-sample pair and accepted it as equal; the
+receipt caught the extra element. Rebuilding the ZIP reproduces its
+exact bytes (SHA-256
+`1a7a14c3922934cebb8238c92e7eacb02390a46af25101b80f61189917d3e291`).
