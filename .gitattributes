@@ -77,3 +77,15 @@ examples/arrow-snapshot-captured.json -text
 
 /duration-unit-*-captured.json -text
 /duration-unit-trial-observed.json -text
+
+# Exact bytes embedded in the local data kit.
+/data_kit.py text eol=lf
+/equal_width_binary64.py text eol=lf
+/duration_unit_receipt.py text eol=lf
+/decimal_round_receipt.py text eol=lf
+/ordered_table_receipt.py text eol=lf
+/scalar_table_search.py text eol=lf
+/csv_left_join_pairs.py text eol=lf
+/csv_left_join_review.py text eol=lf
+/left_join_pair_receipt.py text eol=lf
+/LICENSE text eol=lf

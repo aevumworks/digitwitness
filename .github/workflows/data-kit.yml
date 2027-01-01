@@ -1,0 +1,23 @@
+name: Portable data kit acceptance
+on:
+  push:
+    paths: ['data_kit.py','build_data_kit.py','test_data_kit.py','DATA-KIT.md','.gitattributes','equal_width_binary64.py','duration_unit_receipt.py','decimal_round_receipt.py','ordered_table_receipt.py','scalar_table_search.py','csv_left_join_pairs.py','csv_left_join_review.py','left_join_pair_receipt.py','LICENSE','.github/workflows/data-kit.yml']
+  pull_request:
+    paths: ['data_kit.py','build_data_kit.py','test_data_kit.py','DATA-KIT.md','.gitattributes','equal_width_binary64.py','duration_unit_receipt.py','decimal_round_receipt.py','ordered_table_receipt.py','scalar_table_search.py','csv_left_join_pairs.py','csv_left_join_review.py','left_join_pair_receipt.py','LICENSE','.github/workflows/data-kit.yml']
+permissions:
+  contents: read
+jobs:
+  kit:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest -v test_data_kit

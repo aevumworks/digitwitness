@@ -16,6 +16,8 @@ python -S -B try_group_delivery.py
 
 The fictional trial shows why matching group sums can hide incorrect member assignment. A wrong-membership report passes an aggregate-only check, then fails the independent membership check. The source files are unchanged.
 
+[Build a small offline data kit](DATA-KIT.md) for six frequently used receipt commands; no installation or API key. Other native experiments remain available in source.
+
 ## Choose the failure you need to investigate
 
 | Problem | Run from the repository | Apply to your data |
