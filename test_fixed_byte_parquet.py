@@ -1,9 +1,7 @@
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 import unittest
-from fixed_byte_parquet import inspect
 
 HERE=Path(__file__).resolve().parent
 EX=HERE/"examples/fixed-byte-parquet"
@@ -20,13 +18,7 @@ class FixedByteParquetTests(unittest.TestCase):
                 elif row["mode"]=="list-infer":self.assertEqual(row["r1_observed_hex"],"420043")
                 else:self.assertTrue(row["r1_observed_hex"].startswith("42004300"))
 
-    @unittest.skipUnless(importlib.util.find_spec("pyarrow"),"optional pyarrow")
-    def test_actual_files(self):
-        raw=(EX/"plan.json").read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(),"228afb2a835850647cc6a434ac3c31bbcd5368a2b0fca3613c714db1cf823a65")
-        plan=json.loads(raw)
-        self.assertTrue(inspect(plan,EX/"fixed.parquet")["matched"])
-        wrong=inspect(plan,EX/"inferred.parquet")
-        self.assertFalse(wrong["matched"])
-        self.assertFalse(wrong["width_matches"])
-        self.assertIn("r1",wrong["wrong"])
+    def test_pinned_file_evidence(self):
+        self.assertEqual(hashlib.sha256((EX/'plan.json').read_bytes()).hexdigest(),'228afb2a835850647cc6a434ac3c31bbcd5368a2b0fca3613c714db1cf823a65')
+        self.assertEqual(hashlib.sha256((EX/'fixed.parquet').read_bytes()).hexdigest(),'84a36abf1ae8895de279f3e938589c4886ff773b606bd994e50e25ce82adc3ca')
+        self.assertEqual(hashlib.sha256((EX/'inferred.parquet').read_bytes()).hexdigest(),'06d524781e84aaec183baf3eff7d0959adfc0dc329737bb78f19ec214d619d8e')

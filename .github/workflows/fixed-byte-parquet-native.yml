@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5 pyarrow==${{ matrix.version }}
-      - run: python -B -m unittest test_fixed_byte_parquet
+      - run: python -B -c "import unittest; r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromNames(['test_fixed_byte_parquet','fixed_byte_parquet_native_checks'])); assert r.wasSuccessful() and r.testsRun==4 and not r.skipped"
       - run: |
           python -B fixed_byte_parquet_native.py > actual.json
           cmp actual.json fixed-byte-parquet-${{ matrix.tag }}-observed.json
