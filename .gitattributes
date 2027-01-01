@@ -141,3 +141,5 @@ examples/arrow-snapshot-captured.json -text
 /duckdb-scalar-join-*-observed.json -text
 
 /keyed-join-aggregate-observed.json -text
+
+/raw-mask-delivery-*-observed.json -text

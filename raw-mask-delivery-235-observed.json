@@ -1,0 +1,71 @@
+{
+  "bad": {
+    "block_rows": 65536,
+    "columns": [
+      {
+        "expected_sha256": "2016f96dca1dd0771277fa9ddc1d80568a165a3d42b3f4ca7244df9a0edb3298",
+        "first_difference_row": 3,
+        "received": "column0",
+        "received_sha256": null,
+        "selected_rows": 499357,
+        "status": "differs"
+      },
+      {
+        "expected_sha256": "435f11a172522ff498fc4c9a17bc3e1d22d9a96aa3963350054c4b10a229df24",
+        "first_difference_row": 0,
+        "received": "column1",
+        "received_sha256": null,
+        "selected_rows": 499357,
+        "status": "differs"
+      },
+      {
+        "expected_sha256": "7eaa58de271f305c9ee11b44dae09a5fe8f06fe60a24422d8dbf030d69e8918b",
+        "first_difference_row": 0,
+        "received": "column2",
+        "received_sha256": null,
+        "selected_rows": 499357,
+        "status": "differs"
+      }
+    ],
+    "matched": false
+  },
+  "good": {
+    "block_rows": 65536,
+    "columns": [
+      {
+        "expected_sha256": "2016f96dca1dd0771277fa9ddc1d80568a165a3d42b3f4ca7244df9a0edb3298",
+        "first_difference_row": null,
+        "received": "column0",
+        "received_sha256": "2016f96dca1dd0771277fa9ddc1d80568a165a3d42b3f4ca7244df9a0edb3298",
+        "selected_rows": 499357,
+        "status": "match"
+      },
+      {
+        "expected_sha256": "435f11a172522ff498fc4c9a17bc3e1d22d9a96aa3963350054c4b10a229df24",
+        "first_difference_row": null,
+        "received": "column1",
+        "received_sha256": "435f11a172522ff498fc4c9a17bc3e1d22d9a96aa3963350054c4b10a229df24",
+        "selected_rows": 499357,
+        "status": "match"
+      },
+      {
+        "expected_sha256": "7eaa58de271f305c9ee11b44dae09a5fe8f06fe60a24422d8dbf030d69e8918b",
+        "first_difference_row": null,
+        "received": "column2",
+        "received_sha256": "7eaa58de271f305c9ee11b44dae09a5fe8f06fe60a24422d8dbf030d69e8918b",
+        "selected_rows": 499357,
+        "status": "match"
+      }
+    ],
+    "matched": true
+  },
+  "numpy": "2.3.5",
+  "rows": 1000000,
+  "selector": {
+    "chunk_rows": 65536,
+    "index_bytes_bound": 524288,
+    "index_bytes_peak": 262568,
+    "output_bytes": 9987140,
+    "selected": 499357
+  }
+}
