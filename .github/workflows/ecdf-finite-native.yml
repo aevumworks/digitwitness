@@ -1,0 +1,22 @@
+name: Native finite-population ECDF review
+on:
+  push:
+    paths: ['ecdf_finite*.py','test_ecdf_finite_receipt.py','ecdf-finite*.json','ECDF-FINITE-RECEIPT.md','.github/workflows/ecdf-finite-native.yml']
+  pull_request:
+    paths: ['ecdf_finite*.py','test_ecdf_finite_receipt.py','ecdf-finite*.json','ECDF-FINITE-RECEIPT.md','.github/workflows/ecdf-finite-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install plotly==7.3.0 pandas==2.2.3 numpy==2.3.5 narwhals==2.31.0
+      - run: python -B ecdf_finite_native.py > actual.json && cmp actual.json ecdf-finite-observed.json
+      - run: python -S -B -m unittest test_ecdf_finite_receipt
