@@ -1,0 +1,733 @@
+{
+  "numpy": "2.3.5",
+  "rows": [
+    {
+      "value": -256,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -256,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -256,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -256,
+      "width": 1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -256,
+      "width": 2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -256,
+      "width": 7,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -256,
+      "width": 8,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -256,
+      "width": 9,
+      "expected": "100000000",
+      "native": "100000000",
+      "matches": true
+    },
+    {
+      "value": -255,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -255,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -255,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -255,
+      "width": 1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -255,
+      "width": 2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -255,
+      "width": 7,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -255,
+      "width": 8,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -255,
+      "width": 9,
+      "expected": "100000001",
+      "native": "100000001",
+      "matches": true
+    },
+    {
+      "value": -128,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -128,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -128,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -128,
+      "width": 1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -128,
+      "width": 2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -128,
+      "width": 7,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -128,
+      "width": 8,
+      "expected": "10000000",
+      "native": "10000000",
+      "matches": true
+    },
+    {
+      "value": -128,
+      "width": 9,
+      "expected": "110000000",
+      "native": "110000000",
+      "matches": true
+    },
+    {
+      "value": -127,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -127,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -127,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -127,
+      "width": 1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -127,
+      "width": 2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -127,
+      "width": 7,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -127,
+      "width": 8,
+      "expected": "10000001",
+      "native": "10000001",
+      "matches": true
+    },
+    {
+      "value": -127,
+      "width": 9,
+      "expected": "110000001",
+      "native": "110000001",
+      "matches": true
+    },
+    {
+      "value": -2,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -2,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -2,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -2,
+      "width": 1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -2,
+      "width": 2,
+      "expected": "10",
+      "native": "10",
+      "matches": true
+    },
+    {
+      "value": -2,
+      "width": 7,
+      "expected": "1111110",
+      "native": "1111110",
+      "matches": true
+    },
+    {
+      "value": -2,
+      "width": 8,
+      "expected": "11111110",
+      "native": "11111110",
+      "matches": true
+    },
+    {
+      "value": -2,
+      "width": 9,
+      "expected": "111111110",
+      "native": "111111110",
+      "matches": true
+    },
+    {
+      "value": -1,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -1,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -1,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": -1,
+      "width": 1,
+      "expected": "1",
+      "native": "1",
+      "matches": true
+    },
+    {
+      "value": -1,
+      "width": 2,
+      "expected": "11",
+      "native": "11",
+      "matches": true
+    },
+    {
+      "value": -1,
+      "width": 7,
+      "expected": "1111111",
+      "native": "1111111",
+      "matches": true
+    },
+    {
+      "value": -1,
+      "width": 8,
+      "expected": "11111111",
+      "native": "11111111",
+      "matches": true
+    },
+    {
+      "value": -1,
+      "width": 9,
+      "expected": "111111111",
+      "native": "111111111",
+      "matches": true
+    },
+    {
+      "value": 0,
+      "width": -2,
+      "expected": null,
+      "native": "",
+      "matches": false
+    },
+    {
+      "value": 0,
+      "width": -1,
+      "expected": null,
+      "native": "",
+      "matches": false
+    },
+    {
+      "value": 0,
+      "width": 0,
+      "expected": null,
+      "native": "0",
+      "matches": false
+    },
+    {
+      "value": 0,
+      "width": 1,
+      "expected": "0",
+      "native": "0",
+      "matches": true
+    },
+    {
+      "value": 0,
+      "width": 2,
+      "expected": "00",
+      "native": "00",
+      "matches": true
+    },
+    {
+      "value": 0,
+      "width": 7,
+      "expected": "0000000",
+      "native": "0000000",
+      "matches": true
+    },
+    {
+      "value": 0,
+      "width": 8,
+      "expected": "00000000",
+      "native": "00000000",
+      "matches": true
+    },
+    {
+      "value": 0,
+      "width": 9,
+      "expected": "000000000",
+      "native": "000000000",
+      "matches": true
+    },
+    {
+      "value": 1,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 1,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 1,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 1,
+      "width": 1,
+      "expected": "1",
+      "native": "1",
+      "matches": true
+    },
+    {
+      "value": 1,
+      "width": 2,
+      "expected": "01",
+      "native": "01",
+      "matches": true
+    },
+    {
+      "value": 1,
+      "width": 7,
+      "expected": "0000001",
+      "native": "0000001",
+      "matches": true
+    },
+    {
+      "value": 1,
+      "width": 8,
+      "expected": "00000001",
+      "native": "00000001",
+      "matches": true
+    },
+    {
+      "value": 1,
+      "width": 9,
+      "expected": "000000001",
+      "native": "000000001",
+      "matches": true
+    },
+    {
+      "value": 2,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 2,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 2,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 2,
+      "width": 1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 2,
+      "width": 2,
+      "expected": "10",
+      "native": "10",
+      "matches": true
+    },
+    {
+      "value": 2,
+      "width": 7,
+      "expected": "0000010",
+      "native": "0000010",
+      "matches": true
+    },
+    {
+      "value": 2,
+      "width": 8,
+      "expected": "00000010",
+      "native": "00000010",
+      "matches": true
+    },
+    {
+      "value": 2,
+      "width": 9,
+      "expected": "000000010",
+      "native": "000000010",
+      "matches": true
+    },
+    {
+      "value": 127,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 127,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 127,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 127,
+      "width": 1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 127,
+      "width": 2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 127,
+      "width": 7,
+      "expected": "1111111",
+      "native": "1111111",
+      "matches": true
+    },
+    {
+      "value": 127,
+      "width": 8,
+      "expected": "01111111",
+      "native": "01111111",
+      "matches": true
+    },
+    {
+      "value": 127,
+      "width": 9,
+      "expected": "001111111",
+      "native": "001111111",
+      "matches": true
+    },
+    {
+      "value": 128,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 128,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 128,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 128,
+      "width": 1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 128,
+      "width": 2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 128,
+      "width": 7,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 128,
+      "width": 8,
+      "expected": "10000000",
+      "native": "10000000",
+      "matches": true
+    },
+    {
+      "value": 128,
+      "width": 9,
+      "expected": "010000000",
+      "native": "010000000",
+      "matches": true
+    },
+    {
+      "value": 255,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 255,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 255,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 255,
+      "width": 1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 255,
+      "width": 2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 255,
+      "width": 7,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 255,
+      "width": 8,
+      "expected": "11111111",
+      "native": "11111111",
+      "matches": true
+    },
+    {
+      "value": 255,
+      "width": 9,
+      "expected": "011111111",
+      "native": "011111111",
+      "matches": true
+    },
+    {
+      "value": 256,
+      "width": -2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 256,
+      "width": -1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 256,
+      "width": 0,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 256,
+      "width": 1,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 256,
+      "width": 2,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 256,
+      "width": 7,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 256,
+      "width": 8,
+      "expected": null,
+      "native": null,
+      "matches": true
+    },
+    {
+      "value": 256,
+      "width": 9,
+      "expected": "100000000",
+      "native": "100000000",
+      "matches": true
+    }
+  ]
+}
