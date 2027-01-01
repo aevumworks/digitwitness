@@ -129,3 +129,17 @@ workflow, not a general spreadsheet transformation engine.
 The dependency-free discovery suite checks the captured summary; real workbook
 reader and writer controls run in the dedicated openpyxl CI jobs (or locally
 with `python -B -m unittest hierarchical_xlsx_receipt_checks hierarchical_xlsx_export_checks`).
+
+### Literal carriage returns across writer backends
+
+Cross-platform checks exposed a second, independent issue: the openpyxl
+standard-library XML writer can emit a raw carriage return in a text
+cell; XML line-ending normalization then changes it to a line feed. The
+lxml-backed writer already encodes it as a character reference. The
+exporter now preserves literal CR characters only in the freshly generated
+single worksheet's inline text elements before independent readback. The
+rest of the generated ZIP members are unchanged, and existing XLSX files
+are never patched. A literal `&#13;` string is still literal text.
+The same 72 roundtrips and explicit CR/CRLF, XML-looking text and archive
+member controls run under both writer backends. No lxml package is necessary
+for the standard-library writer route.

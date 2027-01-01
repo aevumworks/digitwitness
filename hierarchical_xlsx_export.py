@@ -1,8 +1,26 @@
 """Write a new literal hierarchical XLSX and verify actual cells before publication."""
-import argparse,csv,hashlib,io,json,os,tempfile
+import argparse,csv,hashlib,io,json,os,tempfile,re,zipfile
 from pathlib import Path
 from hierarchical_csv_receipt import bounded,project
 from hierarchical_xlsx_receipt import check
+
+
+# Only repair freshly generated literal inline cell text. XML readers
+# normalize literal CR and CRLF; a character reference preserves each CR.
+_INLINE_TEXT=re.compile(rb'(<t(?:\s[^<>]*)?>)([^<]*)(</t>)')
+
+
+def preserve_generated_cr(raw):
+    with zipfile.ZipFile(io.BytesIO(raw)) as source:
+        name='xl/worksheets/sheet1.xml'
+        xml=source.read(name)
+        corrected=_INLINE_TEXT.sub(lambda m:m[1]+m[2].replace(b'\r',b'&#13;')+m[3],xml)
+        if corrected==xml:return raw
+        output=io.BytesIO()
+        with zipfile.ZipFile(output,'w') as target:
+            for entry in source.infolist():
+                target.writestr(entry,corrected if entry.filename==name else source.read(entry))
+        return output.getvalue()
 
 
 def encode(source,depth):
@@ -27,7 +45,7 @@ def encode(source,depth):
             for col,value in enumerate([record['id'],*record['values']],1):assign(row,col,value)
         out=io.BytesIO();workbook.save(out)
     finally:workbook.close()
-    raw=out.getvalue();receipt=check(source,depth,raw)
+    raw=preserve_generated_cr(out.getvalue());receipt=check(source,depth,raw)
     if not receipt['accepted']:raise ValueError('actual workbook failed independent cell receipt')
     return raw,receipt
 

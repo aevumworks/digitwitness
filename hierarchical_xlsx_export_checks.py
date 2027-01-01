@@ -20,6 +20,34 @@ class ExportTests(unittest.TestCase):
             raw,report=encode(buf.getvalue().encode('utf-8-sig'),depth)
             self.assertTrue(report['accepted']);self.assertEqual(observed_excel(raw,depth,width),{'columns':cols,'rows':wanted})
 
+    def test_literal_carriage_returns_and_xml_text(self):
+        from hierarchical_xlsx_export import encode
+        from hierarchical_xlsx_receipt import observed_excel
+        # The literal reference-looking text must remain literal text.
+        names=['a\rb','a\nb','a\r\nb','&#13;','_x000D_','<t>',' x\r ']
+        buf=io.StringIO(newline='');w=csv.writer(buf,lineterminator='\r\n')
+        w.writerow(['id','field']);w.writerow(['','value'])
+        for i,name in enumerate(names):w.writerow([f'r{i}',name])
+        raw,receipt=encode(buf.getvalue().encode(),2)
+        self.assertTrue(receipt['accepted'])
+        self.assertEqual([row['values'][0] for row in observed_excel(raw,2,1)['rows']],names)
+
+    def test_only_generated_sheet_text_changes(self):
+        import openpyxl,zipfile
+        from hierarchical_xlsx_export import preserve_generated_cr
+        w=openpyxl.Workbook();w.active['A1']='line\rbreak';w.active['A2']='&#13;';buf=io.BytesIO();w.save(buf);w.close()
+        original=buf.getvalue();fixed=preserve_generated_cr(original)
+        member='xl/worksheets/sheet1.xml'
+        with zipfile.ZipFile(io.BytesIO(original)) as old,zipfile.ZipFile(io.BytesIO(fixed)) as new:
+            self.assertEqual(old.namelist(),new.namelist())
+            for name in old.namelist():
+                if name!=member:self.assertEqual(old.read(name),new.read(name))
+            self.assertIn(b'line&#13;break',new.read(member))
+            self.assertIn(b'&amp;#13;',new.read(member))
+        decoded=openpyxl.load_workbook(io.BytesIO(fixed));self.assertEqual(decoded.active['A1'].value,'line\rbreak');self.assertEqual(decoded.active['A2'].value,'&#13;');decoded.close()
+        if openpyxl.LXML:self.assertEqual(original,fixed)
+        else:self.assertNotEqual(original,fixed)
+
     def test_pinned_real_workbooks(self):
         from hierarchical_xlsx_receipt import check
         from hierarchical_xlsx_export import encode
