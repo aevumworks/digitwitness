@@ -39,6 +39,7 @@ Try the small offline data kit with `python -S -B try_data_kit.py`: a real captu
 | Identical graph values produce different shortest paths | `python -S -B -m unittest test_shortest_path_receipt` | [Shortest-path receipt](SHORTEST-PATH-RECEIPT.md) |
 | A serialized duration silently changes units | `python -S -B try_duration_unit.py` | [Duration-unit receipt](DURATION-UNIT-RECEIPT.md) |
 | A safe Arrow cast silently loses numeric precision | `python -S -B -m unittest test_arrow_float_narrowing_receipt` | [Exact float-narrowing receipt](ARROW-FLOAT-NARROWING-RECEIPT.md) |
+| Repeated fixed-offset timestamp conversion retains allocation blocks | `python -B fixed_offset_memory_suite.py` (requires PyArrow) | [Fixed-offset conversion](ARROW-FIXED-OFFSET-CONVERSION.md) |
 | Empty Arrow projection loses logical rows | `python -S -B -m unittest test_arrow_empty_projection_receipt` | [Zero-column IPC cardinality](ARROW-EMPTY-PROJECTION-RECEIPT.md) |
 | Padded-batch active token outputs differ from standalone | `python -S -B try_padding_output.py` | [Padded output receipt](PADDING-OUTPUT-RECEIPT.md) |
 | Future-only token changes alter a declared causal prefix | `python -S -B try_causal_prefix.py` | [Causal prefix receipt](CAUSAL-PREFIX-RECEIPT.md) |

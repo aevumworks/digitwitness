@@ -1,0 +1,100 @@
+[
+  {
+    "block_delta": 30041,
+    "mode": "native",
+    "values": 30000,
+    "version": "25.0.1",
+    "zone": "+01:00"
+  },
+  {
+    "block_delta": 226,
+    "mode": "adapter",
+    "values": 30000,
+    "version": "25.0.1",
+    "zone": "+01:00"
+  },
+  {
+    "block_delta": 30040,
+    "mode": "native",
+    "values": 30000,
+    "version": "25.0.1",
+    "zone": "-03:30"
+  },
+  {
+    "block_delta": 270,
+    "mode": "adapter",
+    "values": 30000,
+    "version": "25.0.1",
+    "zone": "-03:30"
+  },
+  {
+    "block_delta": 30027,
+    "mode": "native",
+    "values": 30000,
+    "version": "25.0.1",
+    "zone": "+00:00"
+  },
+  {
+    "block_delta": 244,
+    "mode": "adapter",
+    "values": 30000,
+    "version": "25.0.1",
+    "zone": "+00:00"
+  },
+  {
+    "block_delta": 2,
+    "mode": "native",
+    "values": 30000,
+    "version": "25.0.1",
+    "zone": "UTC"
+  },
+  {
+    "block_delta": 30096,
+    "mode": "native",
+    "values": 30000,
+    "version": "27.0.0",
+    "zone": "+01:00"
+  },
+  {
+    "block_delta": 320,
+    "mode": "adapter",
+    "values": 30000,
+    "version": "27.0.0",
+    "zone": "+01:00"
+  },
+  {
+    "block_delta": 30054,
+    "mode": "native",
+    "values": 30000,
+    "version": "27.0.0",
+    "zone": "-03:30"
+  },
+  {
+    "block_delta": 265,
+    "mode": "adapter",
+    "values": 30000,
+    "version": "27.0.0",
+    "zone": "-03:30"
+  },
+  {
+    "block_delta": 30050,
+    "mode": "native",
+    "values": 30000,
+    "version": "27.0.0",
+    "zone": "+00:00"
+  },
+  {
+    "block_delta": 420,
+    "mode": "adapter",
+    "values": 30000,
+    "version": "27.0.0",
+    "zone": "+00:00"
+  },
+  {
+    "block_delta": 39,
+    "mode": "native",
+    "values": 30000,
+    "version": "27.0.0",
+    "zone": "UTC"
+  }
+]
