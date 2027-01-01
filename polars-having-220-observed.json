@@ -1,0 +1,664 @@
+[
+  {
+    "cutoff": 0,
+    "layout": "sorted",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          0,
+          1000,
+          499500
+        ],
+        [
+          1,
+          1000,
+          1499500
+        ],
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          3499500
+        ],
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 0,
+    "layout": "sorted",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          0,
+          1000,
+          499500
+        ],
+        [
+          1,
+          1000,
+          1499500
+        ],
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          3499500
+        ],
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 2,
+    "layout": "sorted",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          3499500
+        ],
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 2,
+    "layout": "sorted",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 3,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          3499500
+        ],
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 4,
+    "layout": "sorted",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 4,
+    "layout": "sorted",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 1,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 5,
+    "layout": "sorted",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 5,
+    "layout": "sorted",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 0,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 0,
+    "layout": "mixed",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          0,
+          1000,
+          2497500
+        ],
+        [
+          1,
+          1000,
+          2498500
+        ],
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          2500500
+        ],
+        [
+          4,
+          1000,
+          2501500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 0,
+    "layout": "mixed",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          0,
+          1000,
+          2497500
+        ],
+        [
+          1,
+          1000,
+          2498500
+        ],
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          2500500
+        ],
+        [
+          4,
+          1000,
+          2501500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 2,
+    "layout": "mixed",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          2500500
+        ],
+        [
+          4,
+          1000,
+          2501500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 2,
+    "layout": "mixed",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          2500500
+        ],
+        [
+          4,
+          1000,
+          2501500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 4,
+    "layout": "mixed",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          4,
+          1000,
+          2501500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 4,
+    "layout": "mixed",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          4,
+          1000,
+          2501500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 5,
+    "layout": "mixed",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 5,
+    "layout": "mixed",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 0,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 0,
+    "layout": "nullable",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          1,
+          1000,
+          1499500
+        ],
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          3499500
+        ],
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 0,
+    "layout": "nullable",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          1,
+          1000,
+          1499500
+        ],
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          3499500
+        ],
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 2,
+    "layout": "nullable",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          3499500
+        ],
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 2,
+    "layout": "nullable",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 4,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          2,
+          1000,
+          2499500
+        ],
+        [
+          3,
+          1000,
+          3499500
+        ],
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 4,
+    "layout": "nullable",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 4,
+    "layout": "nullable",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 2,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [
+        [
+          4,
+          1000,
+          4499500
+        ]
+      ],
+      "status": "returned"
+    },
+    "style": "where"
+  },
+  {
+    "cutoff": 5,
+    "layout": "nullable",
+    "matches": true,
+    "pruning": {
+      "basis": "deferred_cached_reads",
+      "read": 5,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [],
+      "status": "returned"
+    },
+    "style": "having"
+  },
+  {
+    "cutoff": 5,
+    "layout": "nullable",
+    "matches": true,
+    "pruning": {
+      "basis": "predicate_pushdown",
+      "read": 1,
+      "status": "observed",
+      "total": 5
+    },
+    "result": {
+      "rows": [],
+      "status": "returned"
+    },
+    "style": "where"
+  }
+]

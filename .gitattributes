@@ -155,3 +155,6 @@ predicate-filter-demo.json -text
 /fixed-offset-rss-observed.json -text
 
 /polars-epoch-observed.json -text
+
+/polars-having-1442-observed.json -text
+/polars-having-220-observed.json -text

@@ -2064,3 +2064,5 @@ to the actual discrepancies. These are local function measurements,
 not whole-process RSS or a general NumPy performance guarantee.
 
 [Exact epoch projection](POLARS-EPOCH-PROJECTION.md): independently preserve epoch seconds and nonnegative IDs before a native-unit narrowing.
+
+[Parquet group-key pruning receipt](POLARS-HAVING-PRUNING.md): verify actual reader diagnostics separately from exact group aggregates.

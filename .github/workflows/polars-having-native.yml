@@ -1,0 +1,29 @@
+name: Native Parquet group-key pruning
+on:
+  push:
+    paths: ['parquet_pruning_receipt.py','polars_having_native.py','test_parquet_pruning_receipt.py','polars-having-*-observed.json','POLARS-HAVING-PRUNING.md','.github/workflows/polars-having-native.yml']
+  pull_request:
+    paths: ['parquet_pruning_receipt.py','polars_having_native.py','test_parquet_pruning_receipt.py','polars-having-*-observed.json','POLARS-HAVING-PRUNING.md','.github/workflows/polars-having-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {polars: '1.44.2', fixture: '1442'}
+          - {polars: '2.2.0', fixture: '220'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_parquet_pruning_receipt
+      - run: python -m pip install polars==${{ matrix.polars }}
+      - run: |
+          python -B polars_having_native.py > actual.json
+          cmp actual.json polars-having-${{ matrix.fixture }}-observed.json
