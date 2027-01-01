@@ -22,6 +22,7 @@ Try the small offline data kit with `python -S -B try_data_kit.py`: a real captu
 
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
+| Joined totals match globally but belong to the wrong group | `python -S -B -m unittest test_keyed_join_aggregate_receipt` | [Join aggregate receipt](KEYED-JOIN-AGGREGATE-RECEIPT.md) |
 | A scalar left-join SUM fails despite valid integer inputs | `python -S -B -m unittest test_scalar_join_sum_receipt` | [Exact scalar SUM](SCALAR-JOIN-SUM-RECEIPT.md) |
 | The same returned enum label belongs to a different application domain | `python -S -B -m unittest test_enum_domain_receipt` | [Enum domain receipt](ENUM-DOMAIN-RECEIPT.md) |
 | Recurring events move or overlap while keeping their original occurrence ID | `python -S -B -m unittest test_occurrence_receipt` | [Calendar occurrence identity](OCCURRENCE-RECEIPT.md) |

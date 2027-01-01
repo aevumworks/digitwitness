@@ -139,3 +139,5 @@ examples/arrow-snapshot-captured.json -text
 /verify_json_schema_demo.py text eol=lf
 
 /duckdb-scalar-join-*-observed.json -text
+
+/keyed-join-aggregate-observed.json -text
