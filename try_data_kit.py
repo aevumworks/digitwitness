@@ -1,4 +1,6 @@
 """Try the portable data kit on captured numeric output and literal CSVs."""
+import csv
+import io
 import hashlib
 import json
 from pathlib import Path
@@ -77,7 +79,25 @@ def run():
         invalid[1] = "0" * 64
         call("csv-join-review", [left, right, observed, *invalid], 2)
         print("  UNAVAILABLE: source digest mismatch; no acceptance without approved bytes")
-        print("All 6 invocations behaved as expected; checked files were unchanged.")
+        captured=(ROOT/"hierarchical-csv-312-observed.json").read_bytes()
+        if digest(captured)!="2b88115b385082f989e8ac0861c5e9241edeedca3c4bd1a0d573caf4529a13b7":
+            raise ValueError("hierarchical capture pin mismatch")
+        case=json.loads(captured)["examples"][0]
+        source=write("hierarchy.csv",case["source"].encode())
+        flags=[source,"--header-depth","2","--source-sha256",digest(source.read_bytes())]
+        received=write("hierarchy.json",json.dumps(case["observed"]).encode())
+        observed_report=json.loads(call("hierarchical-csv",[*flags,"--observed",received],1))
+        if observed_report["lost_nonempty_cells"]!=3:
+            raise ValueError("unexpected native lost-cell count")
+        print("  REJECT: recorded pandas C-engine output silently lost 3 nonempty cells")
+        received.write_bytes(json.dumps(case["expected"]).encode())
+        call("hierarchical-csv",[*flags,"--observed",received],0)
+        padded=call("hierarchical-csv",[*flags,"--emit-padded"],0)
+        records=list(csv.reader(io.StringIO(padded.decode(),newline="")))
+        if len(records)!=6 or any(len(row)!=3 for row in records) or records[2][-1]!="":
+            raise ValueError("unexpected rectangular CSV output")
+        print("  PASS: independent expected table matches; padded CSV retains explicit empty cell")
+        print("All 9 invocations behaved as expected; checked files were unchanged.")
     return 0
 
 

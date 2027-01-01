@@ -91,3 +91,4 @@ examples/arrow-snapshot-captured.json -text
 /LICENSE text eol=lf
 
 /hierarchical-csv-*-observed.json -text
+/hierarchical_csv_receipt.py text eol=lf

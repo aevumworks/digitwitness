@@ -10,6 +10,7 @@ COMMANDS = {
     "ordered-table": "ordered_table_receipt",
     "csv-join-pairs": "csv_left_join_pairs",
     "csv-join-review": "csv_left_join_review",
+    "hierarchical-csv": "hierarchical_csv_receipt",
 }
 
 

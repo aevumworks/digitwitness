@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parent
 FILES = (
     "data_kit.py","equal_width_binary64.py","duration_unit_receipt.py",
     "decimal_round_receipt.py","ordered_table_receipt.py","scalar_table_search.py",
-    "csv_left_join_pairs.py","csv_left_join_review.py","left_join_pair_receipt.py","LICENSE",
+    "csv_left_join_pairs.py","csv_left_join_review.py","left_join_pair_receipt.py",
+    "hierarchical_csv_receipt.py","LICENSE",
 )
 ENTRY = b"from data_kit import main\nraise SystemExit(main())\n"
 

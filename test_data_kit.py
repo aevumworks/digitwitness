@@ -79,6 +79,20 @@ class KitTests(unittest.TestCase):
             badflags=[*flags];badflags[1]="0"*64
             parity("csv-join-pairs",[str(left),str(right),*badflags],2)
             parity("csv-join-review",[str(left),str(right),str(out),*badflags],2)
+            multi=work/"多列头.csv"
+            original=b"id,a,b\n,c,d\nx,001\ny,NA,003\n"
+            multi.write_bytes(original)
+            flags=[str(multi),"--header-depth","2","--source-sha256",digest(multi)]
+            good={"columns":[["a","c"],["b","d"]],"rows":[{"id":"x","values":["001",None]},{"id":"y","values":["NA","003"]}]}
+            observed=write("multi.json",good)
+            parity("hierarchical-csv",[*flags,"--observed",observed],0)
+            good["rows"][1]["values"][1]=None
+            observed=write("multi.json",good)
+            parity("hierarchical-csv",[*flags,"--observed",observed],1)
+            self.assertEqual(parity("hierarchical-csv",[*flags,"--emit-padded"],0),b"id,a,b\r\n,c,d\r\nx,001,\r\ny,NA,003\r\n")
+            invalid=flags[:-1]+["0"*64]
+            self.assertEqual(parity("hierarchical-csv",[*invalid,"--emit-padded"],2),b"")
+            self.assertEqual(multi.read_bytes(),original)
             self.assertEqual(invoke([str(kit),"not-bundled"],[]).returncode,2)
             self.assertIn(b"csv-join-review",invoke([str(kit),"--help"],[]).stdout)
 
