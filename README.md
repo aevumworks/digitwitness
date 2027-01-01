@@ -38,6 +38,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 | A chart batch hides wrong colors, masked values or rotated labels | `python -S -B try_visual_chart_review.py` | [Combined chart artist gate](VISUAL-CHART-REVIEW.md) |
 | A joined CSV has the right count but wrong source records | `python -S -B csv_left_join_trial.py` | [Two-source CSV join receipt](NULL-LEFT-JOIN-RECEIPT.md#apply-directly-to-two-source-csvs-and-a-delivered-join-csv) |
 | A violin plot includes excluded samples | `python -S -B -m unittest test_masked_violin_receipt` | [Masked violin receipt](MASKED-VIOLIN-RECEIPT.md) |
+| Finite binary64 range makes histogram binning fail | `python -S -B -m unittest test_equal_width_binary64` | [Exact equal-width bins](EQUAL-WIDTH-BINARY64.md) |
 | Histogram counts match but stacked bars move or invert | `python -S -B try_stacked_histogram.py` | [Stacked histogram geometry receipt](STACKED-HISTOGRAM-RECEIPT.md) |
 | Streamgraph thickness matches but baseline shifts | `python -S -B -m unittest test_weighted_wiggle_receipt` | [Weighted-wiggle band receipt](WEIGHTED-WIGGLE-RECEIPT.md) |
 | In-place array output has the right identity but wrong values | `python -S -B -m unittest test_concat_snapshot_receipt` | [Snapshot output receipt](CONCAT-SNAPSHOT-RECEIPT.md) |
