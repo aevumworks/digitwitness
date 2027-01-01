@@ -1,0 +1,36 @@
+name: Native full-rank OLS endpoint review
+on:
+  push:
+    paths: ['ols_endpoint*.py','test_ols_endpoint_receipt.py','ols-endpoint*.json','OLS-ENDPOINT-RECEIPT.md','.github/workflows/ols-endpoint-native.yml']
+  pull_request:
+    paths: ['ols_endpoint*.py','test_ols_endpoint_receipt.py','ols-endpoint*.json','OLS-ENDPOINT-RECEIPT.md','.github/workflows/ols-endpoint-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        include:
+          - version: '1.8.0'
+            capture: '180'
+          - version: '1.10.0'
+            capture: '1100'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install scikit-learn==${{ matrix.version }} numpy==2.3.5 scipy==1.17.0 joblib==1.5.3 threadpoolctl==3.6.0
+      - run: python -B ols_endpoint_native.py > actual.json && cmp actual.json ols-endpoint-${{ matrix.capture }}-observed.json
+      - run: |
+          python -S -B -m unittest test_ols_endpoint_receipt
+          rc=0
+          python -S -B ols_endpoint_receipt.py ols-endpoint-example.json > receipt.json || rc=$?
+          test "$rc" = 1
