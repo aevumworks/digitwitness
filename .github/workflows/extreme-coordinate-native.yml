@@ -1,0 +1,29 @@
+name: Native global extreme coordinate
+on:
+  push:
+    paths: ['extreme_coordinate_*.py','test_extreme_coordinate_receipt.py','examples/extreme-coordinate/**','extreme-coordinate-*-summary.json','.github/workflows/extreme-coordinate-native.yml']
+  pull_request:
+    paths: ['extreme_coordinate_*.py','test_extreme_coordinate_receipt.py','examples/extreme-coordinate/**','extreme-coordinate-*-summary.json','.github/workflows/extreme-coordinate-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '2026.9.0', tag: '2609'}
+          - {version: '2026.12.0', tag: '2612'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_extreme_coordinate_receipt
+      - run: python -m pip install numpy==2.3.5 pandas==3.1.2 xarray==${{ matrix.version }}
+      - run: |
+          python -B extreme_coordinate_native.py actual.json > summary.json
+          cmp summary.json extreme-coordinate-${{ matrix.tag }}-summary.json

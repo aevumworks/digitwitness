@@ -1,0 +1,123 @@
+{
+  "0-all-0-min": null,
+  "0-none-1-min": {
+    "coordinates": [
+      {
+        "dimension": "row",
+        "label": "\u5317",
+        "position": 0
+      },
+      {
+        "dimension": "col",
+        "label": 10,
+        "position": 1
+      }
+    ],
+    "value": 1.0
+  },
+  "1-partial-1-max": {
+    "coordinates": [
+      {
+        "dimension": "col",
+        "label": 20,
+        "position": 2
+      },
+      {
+        "dimension": "row",
+        "label": "\u5317",
+        "position": 0
+      }
+    ],
+    "value": 8.0
+  },
+  "boundary-max-12-1.0": {
+    "coordinates": [
+      {
+        "dimension": "row",
+        "label": "\u5317",
+        "position": 0
+      },
+      {
+        "dimension": "col",
+        "label": 30,
+        "position": 0
+      }
+    ],
+    "value": 1.0
+  },
+  "boundary-max-13-nan": {
+    "coordinates": [
+      {
+        "dimension": "row",
+        "label": "\u5317",
+        "position": 0
+      },
+      {
+        "dimension": "col",
+        "label": 10,
+        "position": 1
+      }
+    ],
+    "value": "-inf"
+  },
+  "boundary-max-44-9223372036854775806": {
+    "coordinates": [
+      {
+        "dimension": "row",
+        "label": "\u5317",
+        "position": 0
+      },
+      {
+        "dimension": "col",
+        "label": 10,
+        "position": 1
+      }
+    ],
+    "value": 9223372036854775807
+  },
+  "boundary-min-12-1.0": {
+    "coordinates": [
+      {
+        "dimension": "row",
+        "label": "\u5317",
+        "position": 0
+      },
+      {
+        "dimension": "col",
+        "label": 30,
+        "position": 0
+      }
+    ],
+    "value": 1.0
+  },
+  "boundary-min-12-nan": {
+    "coordinates": [
+      {
+        "dimension": "row",
+        "label": "\u5317",
+        "position": 0
+      },
+      {
+        "dimension": "col",
+        "label": 10,
+        "position": 1
+      }
+    ],
+    "value": "+inf"
+  },
+  "boundary-min-44-9223372036854775807": {
+    "coordinates": [
+      {
+        "dimension": "row",
+        "label": "\u5317",
+        "position": 0
+      },
+      {
+        "dimension": "col",
+        "label": 10,
+        "position": 1
+      }
+    ],
+    "value": 9223372036854775806
+  }
+}

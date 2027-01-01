@@ -1,0 +1,218 @@
+{
+  "0-all-0-min": {
+    "dimensions": [
+      {
+        "labels": [
+          "\u5317",
+          "\u5357"
+        ],
+        "name": "row"
+      },
+      {
+        "labels": [
+          30,
+          10,
+          20
+        ],
+        "name": "col"
+      }
+    ],
+    "mode": "min",
+    "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "0-none-1-min": {
+    "dimensions": [
+      {
+        "labels": [
+          "\u5317",
+          "\u5317"
+        ],
+        "name": "row"
+      },
+      {
+        "labels": [
+          30,
+          10,
+          20
+        ],
+        "name": "col"
+      }
+    ],
+    "mode": "min",
+    "values": [
+      3.0,
+      1.0,
+      8.0,
+      8.0,
+      1.0,
+      4.0
+    ]
+  },
+  "1-partial-1-max": {
+    "dimensions": [
+      {
+        "labels": [
+          30,
+          10,
+          20
+        ],
+        "name": "col"
+      },
+      {
+        "labels": [
+          "\u5317",
+          "\u5317"
+        ],
+        "name": "row"
+      }
+    ],
+    "mode": "max",
+    "values": [
+      3.0,
+      null,
+      null,
+      1.0,
+      8.0,
+      4.0
+    ]
+  },
+  "boundary-max-12-1.0": {
+    "dimensions": [
+      {
+        "labels": [
+          "\u5317"
+        ],
+        "name": "row"
+      },
+      {
+        "labels": [
+          30,
+          10
+        ],
+        "name": "col"
+      }
+    ],
+    "mode": "max",
+    "values": [
+      1.0,
+      1.0
+    ]
+  },
+  "boundary-max-13-nan": {
+    "dimensions": [
+      {
+        "labels": [
+          "\u5317"
+        ],
+        "name": "row"
+      },
+      {
+        "labels": [
+          30,
+          10
+        ],
+        "name": "col"
+      }
+    ],
+    "mode": "max",
+    "values": [
+      null,
+      "-inf"
+    ]
+  },
+  "boundary-max-44-9223372036854775806": {
+    "dimensions": [
+      {
+        "labels": [
+          "\u5317"
+        ],
+        "name": "row"
+      },
+      {
+        "labels": [
+          30,
+          10
+        ],
+        "name": "col"
+      }
+    ],
+    "mode": "max",
+    "values": [
+      9223372036854775806,
+      9223372036854775807
+    ]
+  },
+  "boundary-min-12-1.0": {
+    "dimensions": [
+      {
+        "labels": [
+          "\u5317"
+        ],
+        "name": "row"
+      },
+      {
+        "labels": [
+          30,
+          10
+        ],
+        "name": "col"
+      }
+    ],
+    "mode": "min",
+    "values": [
+      1.0,
+      1.0
+    ]
+  },
+  "boundary-min-12-nan": {
+    "dimensions": [
+      {
+        "labels": [
+          "\u5317"
+        ],
+        "name": "row"
+      },
+      {
+        "labels": [
+          30,
+          10
+        ],
+        "name": "col"
+      }
+    ],
+    "mode": "min",
+    "values": [
+      null,
+      "+inf"
+    ]
+  },
+  "boundary-min-44-9223372036854775807": {
+    "dimensions": [
+      {
+        "labels": [
+          "\u5317"
+        ],
+        "name": "row"
+      },
+      {
+        "labels": [
+          30,
+          10
+        ],
+        "name": "col"
+      }
+    ],
+    "mode": "min",
+    "values": [
+      9223372036854775807,
+      9223372036854775806
+    ]
+  }
+}

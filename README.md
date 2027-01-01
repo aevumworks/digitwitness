@@ -110,3 +110,5 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 - [Ragged Float64 list receipt](RAGGED-FLOAT-RECEIPT.md): [15 kB extract-and-run kit](examples/ragged-float-demo-kit.zip) checks six pinned sample deliveries without installation. Optional direct Parquet mode audits exact list lengths and cell values.
 
 - [Exact absolute tolerance](ABSOLUTE-TOLERANCE-RECEIPT.md): compare finite integers and binary64 values near 2^53 without rounding the difference; test actual decisions against a pinned roster.
+
+- [Global numeric extrema receipt](EXTREME-COORDINATE-RECEIPT.md): preserve numeric value and coordinate position when labels repeat, including signed-infinity and missing-value boundaries.
