@@ -1,0 +1,726 @@
+{
+  "cases": [
+    {
+      "first_changed": [
+        null,
+        null
+      ],
+      "matched": true,
+      "mode": "correct",
+      "side": "left",
+      "statuses": [
+        "match",
+        "match"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 2,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 1,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "ignored",
+      "side": "left",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 2,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 1,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "id-derived",
+      "side": "left",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 2,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 1,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "swapped",
+      "side": "left",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        null,
+        null
+      ],
+      "matched": true,
+      "mode": "correct",
+      "side": "right",
+      "statuses": [
+        "match",
+        "match"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "ignored",
+      "side": "right",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "id-derived",
+      "side": "right",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "swapped",
+      "side": "right",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        null,
+        null
+      ],
+      "matched": true,
+      "mode": "correct",
+      "side": "sparse",
+      "statuses": [
+        "match",
+        "match"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "ignored",
+      "side": "sparse",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "id-derived",
+      "side": "sparse",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "swapped",
+      "side": "sparse",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 4
+    },
+    {
+      "first_changed": [
+        null,
+        null
+      ],
+      "matched": true,
+      "mode": "correct",
+      "side": "left",
+      "statuses": [
+        "match",
+        "match"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 4,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 3,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "ignored",
+      "side": "left",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 4,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 3,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "id-derived",
+      "side": "left",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 4,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 3,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "swapped",
+      "side": "left",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        null,
+        null
+      ],
+      "matched": true,
+      "mode": "correct",
+      "side": "right",
+      "statuses": [
+        "match",
+        "match"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "ignored",
+      "side": "right",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "id-derived",
+      "side": "right",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "swapped",
+      "side": "right",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        null,
+        null
+      ],
+      "matched": true,
+      "mode": "correct",
+      "side": "sparse",
+      "statuses": [
+        "match",
+        "match"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "ignored",
+      "side": "sparse",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "id-derived",
+      "side": "sparse",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "swapped",
+      "side": "sparse",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 6
+    },
+    {
+      "first_changed": [
+        null,
+        null
+      ],
+      "matched": true,
+      "mode": "correct",
+      "side": "left",
+      "statuses": [
+        "match",
+        "match"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 6,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 5,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "ignored",
+      "side": "left",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 6,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 5,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "id-derived",
+      "side": "left",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 6,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 5,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "swapped",
+      "side": "left",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        null,
+        null
+      ],
+      "matched": true,
+      "mode": "correct",
+      "side": "right",
+      "statuses": [
+        "match",
+        "match"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "ignored",
+      "side": "right",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "id-derived",
+      "side": "right",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "swapped",
+      "side": "right",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        null,
+        null
+      ],
+      "matched": true,
+      "mode": "correct",
+      "side": "sparse",
+      "statuses": [
+        "match",
+        "match"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "ignored",
+      "side": "sparse",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "id-derived",
+      "side": "sparse",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 8
+    },
+    {
+      "first_changed": [
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        },
+        {
+          "active_ordinal": 0,
+          "batch_position": 0,
+          "feature": 0
+        }
+      ],
+      "matched": false,
+      "mode": "swapped",
+      "side": "sparse",
+      "statuses": [
+        "different",
+        "different"
+      ],
+      "width": 8
+    }
+  ],
+  "numpy": "2.6.0",
+  "onnx": "1.24.0"
+}

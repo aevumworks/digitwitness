@@ -1,0 +1,31 @@
+name: Native padded batch output acceptance
+on:
+  push:
+    paths: ['padding_output*.py','try_padding_output.py','test_padding_output_receipt.py','padding-output*.json','PADDING-OUTPUT-RECEIPT.md','.github/workflows/padding-output-native.yml','causal_prefix_receipt.py']
+  pull_request:
+    paths: ['padding_output*.py','try_padding_output.py','test_padding_output_receipt.py','padding-output*.json','PADDING-OUTPUT-RECEIPT.md','.github/workflows/padding-output-native.yml','causal_prefix_receipt.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '1.23.2', capture: '123'}
+          - {version: '1.24.0', capture: '124'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_padding_output_receipt
+      - run: python -m pip install onnx==${{ matrix.version }} numpy==2.6.0
+      - run: |
+          python -B padding_output_native.py > actual.json
+          cmp actual.json padding-output-${{ matrix.capture }}-observed.json
+          python -B padding_output_native.py --demo > actual-demo.json
+          cmp actual-demo.json padding-output-demo.json
