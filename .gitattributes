@@ -123,3 +123,6 @@ examples/arrow-snapshot-captured.json -text
 
 /examples/extreme-coordinate/*.json -text
 /extreme-coordinate-*-summary.json -text
+
+/fixed-byte-*-observed.json -text
+/examples/fixed-byte/*.json -text

@@ -1,0 +1,225 @@
+{
+  "rows": [
+    {
+      "declared_pass": true,
+      "declared_result": {
+        "r0": "41",
+        "r1": "01",
+        "r2": "ff",
+        "r3": "00"
+      },
+      "dtype": "object",
+      "mode": "constructor",
+      "plan": {
+        "records": {
+          "r0": "41",
+          "r1": "01",
+          "r2": "ff",
+          "r3": "00"
+        },
+        "width": 1
+      },
+      "selected": [
+        "binary"
+      ],
+      "selected_pass": true,
+      "selected_result": {
+        "r0": "41",
+        "r1": "01",
+        "r2": "ff",
+        "r3": "00"
+      },
+      "width": 1
+    },
+    {
+      "declared_pass": true,
+      "declared_result": {
+        "r0": "41",
+        "r1": "01",
+        "r2": "ff",
+        "r3": "00"
+      },
+      "dtype": "|S1",
+      "mode": "assignment",
+      "plan": {
+        "records": {
+          "r0": "41",
+          "r1": "01",
+          "r2": "ff",
+          "r3": "00"
+        },
+        "width": 1
+      },
+      "selected": [],
+      "selected_pass": false,
+      "selected_result": {},
+      "width": 1
+    },
+    {
+      "declared_pass": true,
+      "declared_result": {
+        "r0": "41000000",
+        "r1": "42004300",
+        "r2": "ffffffff",
+        "r3": "00000000"
+      },
+      "dtype": "object",
+      "mode": "constructor",
+      "plan": {
+        "records": {
+          "r0": "41000000",
+          "r1": "42004300",
+          "r2": "ffffffff",
+          "r3": "00000000"
+        },
+        "width": 4
+      },
+      "selected": [
+        "binary"
+      ],
+      "selected_pass": true,
+      "selected_result": {
+        "r0": "41000000",
+        "r1": "42004300",
+        "r2": "ffffffff",
+        "r3": "00000000"
+      },
+      "width": 4
+    },
+    {
+      "declared_pass": true,
+      "declared_result": {
+        "r0": "41000000",
+        "r1": "42004300",
+        "r2": "ffffffff",
+        "r3": "00000000"
+      },
+      "dtype": "|S4",
+      "mode": "assignment",
+      "plan": {
+        "records": {
+          "r0": "41000000",
+          "r1": "42004300",
+          "r2": "ffffffff",
+          "r3": "00000000"
+        },
+        "width": 4
+      },
+      "selected": [],
+      "selected_pass": false,
+      "selected_result": {},
+      "width": 4
+    },
+    {
+      "declared_pass": true,
+      "declared_result": {
+        "r0": "4100000000000000",
+        "r1": "4200430000000000",
+        "r2": "ffffffffffffffff",
+        "r3": "0000000000000000"
+      },
+      "dtype": "object",
+      "mode": "constructor",
+      "plan": {
+        "records": {
+          "r0": "4100000000000000",
+          "r1": "4200430000000000",
+          "r2": "ffffffffffffffff",
+          "r3": "0000000000000000"
+        },
+        "width": 8
+      },
+      "selected": [
+        "binary"
+      ],
+      "selected_pass": true,
+      "selected_result": {
+        "r0": "4100000000000000",
+        "r1": "4200430000000000",
+        "r2": "ffffffffffffffff",
+        "r3": "0000000000000000"
+      },
+      "width": 8
+    },
+    {
+      "declared_pass": true,
+      "declared_result": {
+        "r0": "4100000000000000",
+        "r1": "4200430000000000",
+        "r2": "ffffffffffffffff",
+        "r3": "0000000000000000"
+      },
+      "dtype": "|S8",
+      "mode": "assignment",
+      "plan": {
+        "records": {
+          "r0": "4100000000000000",
+          "r1": "4200430000000000",
+          "r2": "ffffffffffffffff",
+          "r3": "0000000000000000"
+        },
+        "width": 8
+      },
+      "selected": [],
+      "selected_pass": false,
+      "selected_result": {},
+      "width": 8
+    },
+    {
+      "declared_pass": true,
+      "declared_result": {
+        "r0": "41000000000000000000000000000000",
+        "r1": "42004300000000000000000000000000",
+        "r2": "ffffffffffffffffffffffffffffffff",
+        "r3": "00000000000000000000000000000000"
+      },
+      "dtype": "object",
+      "mode": "constructor",
+      "plan": {
+        "records": {
+          "r0": "41000000000000000000000000000000",
+          "r1": "42004300000000000000000000000000",
+          "r2": "ffffffffffffffffffffffffffffffff",
+          "r3": "00000000000000000000000000000000"
+        },
+        "width": 16
+      },
+      "selected": [
+        "binary"
+      ],
+      "selected_pass": true,
+      "selected_result": {
+        "r0": "41000000000000000000000000000000",
+        "r1": "42004300000000000000000000000000",
+        "r2": "ffffffffffffffffffffffffffffffff",
+        "r3": "00000000000000000000000000000000"
+      },
+      "width": 16
+    },
+    {
+      "declared_pass": true,
+      "declared_result": {
+        "r0": "41000000000000000000000000000000",
+        "r1": "42004300000000000000000000000000",
+        "r2": "ffffffffffffffffffffffffffffffff",
+        "r3": "00000000000000000000000000000000"
+      },
+      "dtype": "|S16",
+      "mode": "assignment",
+      "plan": {
+        "records": {
+          "r0": "41000000000000000000000000000000",
+          "r1": "42004300000000000000000000000000",
+          "r2": "ffffffffffffffffffffffffffffffff",
+          "r3": "00000000000000000000000000000000"
+        },
+        "width": 16
+      },
+      "selected": [],
+      "selected_pass": false,
+      "selected_result": {},
+      "width": 16
+    }
+  ],
+  "version": "3.1.2"
+}
