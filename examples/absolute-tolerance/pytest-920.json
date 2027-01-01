@@ -1,0 +1,14 @@
+[
+  {
+    "id": "one-unit-away-zero-tolerance",
+    "accepted": true
+  },
+  {
+    "id": "three-units-at-tolerance",
+    "accepted": false
+  },
+  {
+    "id": "exact-equality",
+    "accepted": true
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "one-unit-away-zero-tolerance",
+    "expected": 9007199254740992.0,
+    "actual": 9007199254740993,
+    "absolute": 0
+  },
+  {
+    "id": "three-units-at-tolerance",
+    "expected": 9007199254740992.0,
+    "actual": 9007199254740995,
+    "absolute": 3
+  },
+  {
+    "id": "exact-equality",
+    "expected": 9007199254740992,
+    "actual": 9007199254740992,
+    "absolute": 0
+  }
+]

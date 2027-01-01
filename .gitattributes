@@ -117,3 +117,6 @@ examples/arrow-snapshot-captured.json -text
 /examples/ragged-float-demo/*.json -text
 /examples/ragged-float-demo/*.parquet -text
 /examples/ragged-float-demo-kit.zip -text
+
+/examples/absolute-tolerance/*.json -text
+/absolute-tolerance-*-observed.json -text
