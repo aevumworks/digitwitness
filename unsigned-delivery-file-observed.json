@@ -1,0 +1,124 @@
+{
+  "xarray": "2026.12.0",
+  "netCDF4": "1.7.6",
+  "rows": [
+    {
+      "dtype": "int16",
+      "case": "preserved",
+      "matches": true,
+      "issues": [],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "int16",
+      "case": "lost",
+      "matches": false,
+      "issues": [
+        "sign_declaration",
+        "decoded_values"
+      ],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "int16",
+      "case": "preserved-with-unused-fill",
+      "matches": true,
+      "issues": [],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "int16",
+      "case": "wrong-word",
+      "matches": false,
+      "issues": [
+        "raw_values",
+        "decoded_values"
+      ],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "int16",
+      "case": "different-dimension",
+      "matches": false,
+      "issues": [
+        "dimension_order"
+      ],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "int16",
+      "case": "different-marker",
+      "matches": false,
+      "issues": [
+        "sign_declaration",
+        "decoded_values"
+      ],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "uint16",
+      "case": "preserved",
+      "matches": true,
+      "issues": [],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "uint16",
+      "case": "lost",
+      "matches": false,
+      "issues": [
+        "sign_declaration",
+        "decoded_values"
+      ],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "uint16",
+      "case": "preserved-with-unused-fill",
+      "matches": true,
+      "issues": [],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "uint16",
+      "case": "wrong-word",
+      "matches": false,
+      "issues": [
+        "raw_values",
+        "decoded_values"
+      ],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "uint16",
+      "case": "different-dimension",
+      "matches": false,
+      "issues": [
+        "dimension_order"
+      ],
+      "source_count": 4,
+      "delivered_count": 4
+    },
+    {
+      "dtype": "uint16",
+      "case": "different-marker",
+      "matches": false,
+      "issues": [
+        "sign_declaration",
+        "decoded_values"
+      ],
+      "source_count": 4,
+      "delivered_count": 4
+    }
+  ]
+}

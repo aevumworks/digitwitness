@@ -27,3 +27,26 @@ It is not a netCDF parser or a full CF compliance test; the input
 is an explicit raw/decoded inventory. The supported native replay
 uses `python -B unsigned_delivery_native.py`.
 [Observed results](unsigned-delivery-observed.json).
+
+## Compare the actual local files
+
+Install xarray and netCDF4 in your own scientific Python
+environment, then run:
+
+```sh
+python -B unsigned_delivery_file.py original.nc delivered.nc --variable v
+```
+
+This optional adapter reads one explicitly selected local integer
+variable using two native readers, preserves file bytes, and
+reports only issue categories and element counts. It also checks
+shape and dimension order. It rejects scaled variables, masked
+values, and unsupported types or size before acceptance. Use
+trusted local netCDF files; it is not a general format validator.
+
+In [12 actual file-pair controls](unsigned-delivery-file-observed.json)
+four correct deliveries pass and eight altered deliveries fail,
+including the same integer words and wrong interpretation, changing
+word order, and changing the dimension name. The actual CLI result
+agrees with the receipt and the files' SHA-256 values remain unchanged.
+Replay using `python -B unsigned_delivery_file_native.py`.

@@ -19,4 +19,5 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install xarray==2026.12.0 netCDF4==1.7.6 numpy==2.3.5
       - run: python -B unsigned_delivery_native.py > actual.json && cmp actual.json unsigned-delivery-observed.json
+      - run: python -B unsigned_delivery_file_native.py > actual-files.json && cmp actual-files.json unsigned-delivery-file-observed.json
       - run: python -S -B -m unittest test_unsigned_delivery_receipt
