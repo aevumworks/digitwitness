@@ -151,3 +151,5 @@ padding-output-demo.json -text
 predicate-filter-demo.json -text
 
 /fixed-offset-memory-observed.json -text
+
+/fixed-offset-rss-observed.json -text

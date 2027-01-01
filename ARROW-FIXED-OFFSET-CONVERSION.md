@@ -47,3 +47,44 @@ python -B -m unittest test_fixed_offset_conversion fixed_offset_native_checks
 
 The [actual observed counts](fixed-offset-memory-observed.json) are
 retained; native CI uses wide ratio bounds rather than exact block counts.
+
+## Actual Linux process-memory stress
+
+The allocated-block finding was followed by a real resident-memory experiment
+in 12 fresh CPython 3.12.16 Linux processes: both Arrow versions, native full
+list, adapted list, adapted streaming consumer, two alternating repetitions.
+Each processes four rounds of 250,000 distinct signed microsecond ticks
+(1,000,000 values) from a fixed +01:00 input array. All outputs had the same
+independent integer-tick SHA-256; the offset of every value was checked.
+The streaming consumer does not retain an output list. All modes use the
+same input, consume every value, and hash in the same order. NumPy 2.3.5
+constructs the bounded input array.
+
+Median memory increase from the warmed baseline (KiB):
+
+| Arrow | Native list, current / peak | Adapter list, current / peak | Streaming, current / peak |
+|---|---:|---:|---:|
+| 25.0.1 | 68,476 / 68,450 | 4,576 / 13,786 | 356 / 256 |
+| 27.0.0 | 68,472 / 68,374 | 4,104 / 14,336 | 356 / 384 |
+
+Current RSS is independently read from Linux procfs before and after a
+garbage collection; peak is the change in process historical high-water RSS
+reported by resource.getrusage. They need not have exactly identical
+accounting. Neither is total process memory, object size, or proof of zero
+retained memory. The list mode intentionally materializes comparable
+results; streaming is useful when the downstream consumer does not need a
+list. This is a synthetic memory experiment, not a production throughput
+benchmark, and the numerical observations may vary by machine.
+
+```sh
+python -m pip install pyarrow==27.0.0 numpy==2.3.5
+python -B fixed_offset_rss_native.py native
+python -B fixed_offset_rss_native.py list
+python -B fixed_offset_rss_native.py stream
+python -S -B -m unittest test_fixed_offset_rss_evidence
+```
+
+See [all 12 raw process observations](fixed-offset-rss-observed.json).
+Each invocation is an independent process. Native CI checks the exact
+million-value checksum and broad relative resident-memory behavior rather
+than requiring the captured KiB numbers.

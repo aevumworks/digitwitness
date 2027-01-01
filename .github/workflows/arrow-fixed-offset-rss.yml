@@ -1,0 +1,36 @@
+name: Native fixed offset process memory
+on:
+  push:
+    paths: ['fixed_offset_rss_native.py','fixed_offset_conversion.py','test_fixed_offset_rss_evidence.py','fixed-offset-rss-observed.json','ARROW-FIXED-OFFSET-CONVERSION.md','.github/workflows/arrow-fixed-offset-rss.yml']
+  pull_request:
+    paths: ['fixed_offset_rss_native.py','fixed_offset_conversion.py','test_fixed_offset_rss_evidence.py','fixed-offset-rss-observed.json','ARROW-FIXED-OFFSET-CONVERSION.md','.github/workflows/arrow-fixed-offset-rss.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arrow: ['25.0.1','27.0.0']
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_fixed_offset_rss_evidence
+      - run: python -m pip install pyarrow==${{ matrix.arrow }} numpy==2.3.5
+      - run: |
+          python -B fixed_offset_rss_native.py native > native-rss.json
+          python -B fixed_offset_rss_native.py list > list-rss.json
+          python -B fixed_offset_rss_native.py stream > stream-rss.json
+          python - <<'PY'
+          import json
+          rows=[json.load(open(mode+"-rss.json")) for mode in ("native","list","stream")]
+          assert all(r["sha256"]=="c52cda56d5397202fe04e18f68bfb1d2cf8e0ee35bf21e2866df56f44a3514b9" and r["values"]==1000000 for r in rows)
+          deltas=[r["rss_after_kib"]-r["rss_before_kib"] for r in rows]
+          assert deltas[0]>deltas[1]+16000 and deltas[0]>deltas[2]+16000,deltas
+          print(rows)
+          PY
