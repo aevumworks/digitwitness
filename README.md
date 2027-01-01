@@ -21,6 +21,7 @@ The fictional trial shows why matching group sums can hide incorrect member assi
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
 | The same returned enum label belongs to a different application domain | `python -S -B -m unittest test_enum_domain_receipt` | [Enum domain receipt](ENUM-DOMAIN-RECEIPT.md) |
+| Recurring events move or overlap while keeping their original occurrence ID | `python -S -B -m unittest test_occurrence_receipt` | [Calendar occurrence identity](OCCURRENCE-RECEIPT.md) |
 | Ordinary event logs change shape or lose identity after import | `python -S -B -m unittest test_event_log_receipt` | [Event log receipt](EVENT-LOG-RECEIPT.md) |
 | Local dataset identity should survive relocation, not content changes | `python -S -B dataset_source_key_trial.py` | [Dataset source key](DATASET-SOURCE-KEY.md) |
 | Group metadata leaves null counts unknown | `python -S -B -m unittest test_null_count_interval_receipt` | [Null-count interval receipt](NULL-COUNT-INTERVAL-RECEIPT.md) |

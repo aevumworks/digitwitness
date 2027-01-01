@@ -1,0 +1,24 @@
+name: Native calendar occurrence identity
+on:
+  push:
+    paths: ['.github/workflows/occurrence-native.yml','occurrence*.py','test_occurrence_receipt.py','occurrence-observed.json','OCCURRENCE-RECEIPT.md']
+  pull_request:
+    paths: ['.github/workflows/occurrence-native.yml','occurrence*.py','test_occurrence_receipt.py','occurrence-observed.json','OCCURRENCE-RECEIPT.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_occurrence_receipt
+      - run: python -m pip install icalendar==7.3.3 recurring-ical-events==3.10.3 python-dateutil==4.0.0 tzdata==2026.6 x-wr-timezone==3.0.0 typing-extensions==4.16.0
+      - run: |
+          python -B occurrence_native_replay.py > actual.json
+          cmp actual.json occurrence-observed.json

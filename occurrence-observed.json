@@ -1,0 +1,1130 @@
+{
+  "cases": [
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "moved_across_dst_overlap",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 4,
+        "expected_count": 4,
+        "extra": [],
+        "matches": true,
+        "missing": [],
+        "time_changed": []
+      },
+      "route": "native"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "moved_across_dst_overlap",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 3,
+        "expected_count": 4,
+        "extra": [],
+        "matches": false,
+        "missing": [
+          [
+            "a",
+            "2026-03-07T14:00:00Z"
+          ]
+        ],
+        "time_changed": []
+      },
+      "route": "dedup_current_start"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "moved_across_dst_overlap",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 1,
+        "expected_count": 4,
+        "extra": [],
+        "matches": false,
+        "missing": [
+          [
+            "a",
+            "2026-03-06T14:00:00Z"
+          ],
+          [
+            "a",
+            "2026-03-07T14:00:00Z"
+          ],
+          [
+            "a",
+            "2026-03-08T13:00:00Z"
+          ]
+        ],
+        "time_changed": []
+      },
+      "route": "dedup_uid"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "moved_across_dst_overlap",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 3,
+        "expected_count": 4,
+        "extra": [],
+        "matches": false,
+        "missing": [
+          [
+            "a",
+            "2026-03-07T14:00:00Z"
+          ]
+        ],
+        "time_changed": []
+      },
+      "route": "replace_original_identity"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T15:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T15:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T15:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T14:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "moved_across_dst_overlap",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 4,
+        "expected_count": 4,
+        "extra": [],
+        "matches": false,
+        "missing": [],
+        "time_changed": [
+          [
+            "a",
+            "2026-03-07T14:00:00Z"
+          ],
+          [
+            "a",
+            "2026-03-08T13:00:00Z"
+          ],
+          [
+            "a",
+            "2026-03-09T13:00:00Z"
+          ]
+        ]
+      },
+      "route": "fixed_offset_after_dst"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "excluded_occurrence",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 3,
+        "expected_count": 3,
+        "extra": [],
+        "matches": true,
+        "missing": [],
+        "time_changed": []
+      },
+      "route": "native"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "excluded_occurrence",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 2,
+        "expected_count": 3,
+        "extra": [],
+        "matches": false,
+        "missing": [
+          [
+            "a",
+            "2026-03-07T14:00:00Z"
+          ]
+        ],
+        "time_changed": []
+      },
+      "route": "dedup_current_start"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "excluded_occurrence",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 1,
+        "expected_count": 3,
+        "extra": [],
+        "matches": false,
+        "missing": [
+          [
+            "a",
+            "2026-03-06T14:00:00Z"
+          ],
+          [
+            "a",
+            "2026-03-07T14:00:00Z"
+          ]
+        ],
+        "time_changed": []
+      },
+      "route": "dedup_uid"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "excluded_occurrence",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 2,
+        "expected_count": 3,
+        "extra": [],
+        "matches": false,
+        "missing": [
+          [
+            "a",
+            "2026-03-07T14:00:00Z"
+          ]
+        ],
+        "time_changed": []
+      },
+      "route": "replace_original_identity"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T15:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T15:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T14:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "excluded_occurrence",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 3,
+        "expected_count": 3,
+        "extra": [],
+        "matches": false,
+        "missing": [],
+        "time_changed": [
+          [
+            "a",
+            "2026-03-07T14:00:00Z"
+          ],
+          [
+            "a",
+            "2026-03-08T13:00:00Z"
+          ]
+        ]
+      },
+      "route": "fixed_offset_after_dst"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-07T16:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-07T15:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "moved_without_overlap",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-07T16:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-07T15:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 4,
+        "expected_count": 4,
+        "extra": [],
+        "matches": true,
+        "missing": [],
+        "time_changed": []
+      },
+      "route": "native"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-07T16:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-07T15:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "moved_without_overlap",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-07T16:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-07T15:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 4,
+        "expected_count": 4,
+        "extra": [],
+        "matches": true,
+        "missing": [],
+        "time_changed": []
+      },
+      "route": "dedup_current_start"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "moved_without_overlap",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-07T16:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-07T15:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 1,
+        "expected_count": 4,
+        "extra": [],
+        "matches": false,
+        "missing": [
+          [
+            "a",
+            "2026-03-06T14:00:00Z"
+          ],
+          [
+            "a",
+            "2026-03-07T14:00:00Z"
+          ],
+          [
+            "a",
+            "2026-03-08T13:00:00Z"
+          ]
+        ],
+        "time_changed": []
+      },
+      "route": "dedup_uid"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-07T16:00:00Z",
+          "recurrence_id": "2026-03-07T15:00:00Z",
+          "start": "2026-03-07T15:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "moved_without_overlap",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-07T16:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-07T15:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 4,
+        "expected_count": 4,
+        "extra": [
+          [
+            "a",
+            "2026-03-07T15:00:00Z"
+          ]
+        ],
+        "matches": false,
+        "missing": [
+          [
+            "a",
+            "2026-03-07T14:00:00Z"
+          ]
+        ],
+        "time_changed": []
+      },
+      "route": "replace_original_identity"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-07T16:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-07T15:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T15:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T15:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T14:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "case": "moved_without_overlap",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-07T16:00:00Z",
+          "recurrence_id": "2026-03-07T14:00:00Z",
+          "start": "2026-03-07T15:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-08T14:00:00Z",
+          "recurrence_id": "2026-03-08T13:00:00Z",
+          "start": "2026-03-08T13:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-09T14:00:00Z",
+          "recurrence_id": "2026-03-09T13:00:00Z",
+          "start": "2026-03-09T13:00:00Z",
+          "uid": "a"
+        }
+      ],
+      "receipt": {
+        "actual_count": 4,
+        "expected_count": 4,
+        "extra": [],
+        "matches": false,
+        "missing": [],
+        "time_changed": [
+          [
+            "a",
+            "2026-03-08T13:00:00Z"
+          ],
+          [
+            "a",
+            "2026-03-09T13:00:00Z"
+          ]
+        ]
+      },
+      "route": "fixed_offset_after_dst"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "b"
+        }
+      ],
+      "case": "two_series_same_start",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "b"
+        }
+      ],
+      "receipt": {
+        "actual_count": 2,
+        "expected_count": 2,
+        "extra": [],
+        "matches": true,
+        "missing": [],
+        "time_changed": []
+      },
+      "route": "native"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "b"
+        }
+      ],
+      "case": "two_series_same_start",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "b"
+        }
+      ],
+      "receipt": {
+        "actual_count": 1,
+        "expected_count": 2,
+        "extra": [],
+        "matches": false,
+        "missing": [
+          [
+            "a",
+            "2026-03-06T14:00:00Z"
+          ]
+        ],
+        "time_changed": []
+      },
+      "route": "dedup_current_start"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "b"
+        }
+      ],
+      "case": "two_series_same_start",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "b"
+        }
+      ],
+      "receipt": {
+        "actual_count": 2,
+        "expected_count": 2,
+        "extra": [],
+        "matches": true,
+        "missing": [],
+        "time_changed": []
+      },
+      "route": "dedup_uid"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "b"
+        }
+      ],
+      "case": "two_series_same_start",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "b"
+        }
+      ],
+      "receipt": {
+        "actual_count": 2,
+        "expected_count": 2,
+        "extra": [],
+        "matches": true,
+        "missing": [],
+        "time_changed": []
+      },
+      "route": "replace_original_identity"
+    },
+    {
+      "actual": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "b"
+        }
+      ],
+      "case": "two_series_same_start",
+      "expected": [
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "a"
+        },
+        {
+          "end": "2026-03-06T15:00:00Z",
+          "recurrence_id": "2026-03-06T14:00:00Z",
+          "start": "2026-03-06T14:00:00Z",
+          "uid": "b"
+        }
+      ],
+      "receipt": {
+        "actual_count": 2,
+        "expected_count": 2,
+        "extra": [],
+        "matches": true,
+        "missing": [],
+        "time_changed": []
+      },
+      "route": "fixed_offset_after_dst"
+    }
+  ],
+  "dateutil": "4.0.0",
+  "icalendar": "7.3.3",
+  "recurring_ical_events": "3.10.3"
+}
