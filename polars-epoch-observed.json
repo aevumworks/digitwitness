@@ -1,0 +1,444 @@
+[
+  {
+    "candidate_matches": true,
+    "count": 15,
+    "exact_seconds": [
+      "-1.001",
+      "-1",
+      "-0.999",
+      "-0.001",
+      "0",
+      "0.001",
+      "0.999",
+      "1",
+      "1.001",
+      null,
+      "-14831769600",
+      "-9223459200",
+      "0",
+      "9223372800",
+      "253402300799"
+    ],
+    "expression": "EXTRACT(EPOCH FROM ts)",
+    "native_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "12"
+    ],
+    "native_null_for_value": [
+      "10",
+      "11",
+      "13",
+      "14"
+    ],
+    "native_values": [
+      -1.001,
+      -1.0,
+      -0.999,
+      -0.0009999999999998899,
+      0.0,
+      0.001,
+      0.9990000000000001,
+      1.0,
+      1.001,
+      null,
+      null,
+      null,
+      0.0,
+      null,
+      null
+    ],
+    "native_wrong_float": [
+      "3",
+      "6"
+    ],
+    "oracle_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "12",
+      "13",
+      "14"
+    ],
+    "status": "returned",
+    "unit": "ms"
+  },
+  {
+    "candidate_matches": true,
+    "count": 15,
+    "exact_seconds": [
+      "-1.001",
+      "-1",
+      "-0.999",
+      "-0.001",
+      "0",
+      "0.001",
+      "0.999",
+      "1",
+      "1.001",
+      null,
+      "-14831769600",
+      "-9223459200",
+      "0",
+      "9223372800",
+      "253402300799"
+    ],
+    "expression": "DATE_PART('epoch', ts)",
+    "native_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "12"
+    ],
+    "native_null_for_value": [
+      "10",
+      "11",
+      "13",
+      "14"
+    ],
+    "native_values": [
+      -1.001,
+      -1.0,
+      -0.999,
+      -0.0009999999999998899,
+      0.0,
+      0.001,
+      0.9990000000000001,
+      1.0,
+      1.001,
+      null,
+      null,
+      null,
+      0.0,
+      null,
+      null
+    ],
+    "native_wrong_float": [
+      "3",
+      "6"
+    ],
+    "oracle_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "12",
+      "13",
+      "14"
+    ],
+    "status": "returned",
+    "unit": "ms"
+  },
+  {
+    "candidate_matches": true,
+    "count": 15,
+    "exact_seconds": [
+      "-1.000001",
+      "-1",
+      "-0.999999",
+      "-0.000001",
+      "0",
+      "0.000001",
+      "0.999999",
+      "1",
+      "1.000001",
+      null,
+      "-14831769600",
+      "-9223459200",
+      "0",
+      "9223372800",
+      "253402300799"
+    ],
+    "expression": "EXTRACT(EPOCH FROM ts)",
+    "native_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "12"
+    ],
+    "native_null_for_value": [
+      "10",
+      "11",
+      "13",
+      "14"
+    ],
+    "native_values": [
+      -1.000001,
+      -1.0,
+      -0.999999,
+      -9.999999999177334e-07,
+      0.0,
+      1.0000000000000002e-06,
+      0.9999990000000001,
+      1.0,
+      1.000001,
+      null,
+      null,
+      null,
+      0.0,
+      null,
+      null
+    ],
+    "native_wrong_float": [
+      "3",
+      "5",
+      "6"
+    ],
+    "oracle_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "12",
+      "13",
+      "14"
+    ],
+    "status": "returned",
+    "unit": "us"
+  },
+  {
+    "candidate_matches": true,
+    "count": 15,
+    "exact_seconds": [
+      "-1.000001",
+      "-1",
+      "-0.999999",
+      "-0.000001",
+      "0",
+      "0.000001",
+      "0.999999",
+      "1",
+      "1.000001",
+      null,
+      "-14831769600",
+      "-9223459200",
+      "0",
+      "9223372800",
+      "253402300799"
+    ],
+    "expression": "DATE_PART('epoch', ts)",
+    "native_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "12"
+    ],
+    "native_null_for_value": [
+      "10",
+      "11",
+      "13",
+      "14"
+    ],
+    "native_values": [
+      -1.000001,
+      -1.0,
+      -0.999999,
+      -9.999999999177334e-07,
+      0.0,
+      1.0000000000000002e-06,
+      0.9999990000000001,
+      1.0,
+      1.000001,
+      null,
+      null,
+      null,
+      0.0,
+      null,
+      null
+    ],
+    "native_wrong_float": [
+      "3",
+      "5",
+      "6"
+    ],
+    "oracle_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "12",
+      "13",
+      "14"
+    ],
+    "status": "returned",
+    "unit": "us"
+  },
+  {
+    "candidate_matches": true,
+    "count": 12,
+    "exact_seconds": [
+      "-1.000000001",
+      "-1",
+      "-0.999999999",
+      "-0.000000001",
+      "0",
+      "0.000000001",
+      "0.999999999",
+      "1",
+      "1.000000001",
+      null,
+      "-9223372036.854775807",
+      "9223372036.854775807"
+    ],
+    "expression": "EXTRACT(EPOCH FROM ts)",
+    "native_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "11"
+    ],
+    "native_null_for_value": [],
+    "native_values": [
+      -1.000000001,
+      -1.0,
+      -0.999999999,
+      -9.999999717180685e-10,
+      0.0,
+      1e-09,
+      0.999999999,
+      1.0,
+      1.000000001,
+      null,
+      -9223372036.854776,
+      9223372036.854776
+    ],
+    "native_wrong_float": [
+      "3"
+    ],
+    "oracle_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "11"
+    ],
+    "status": "returned",
+    "unit": "ns"
+  },
+  {
+    "candidate_matches": true,
+    "count": 12,
+    "exact_seconds": [
+      "-1.000000001",
+      "-1",
+      "-0.999999999",
+      "-0.000000001",
+      "0",
+      "0.000000001",
+      "0.999999999",
+      "1",
+      "1.000000001",
+      null,
+      "-9223372036.854775807",
+      "9223372036.854775807"
+    ],
+    "expression": "DATE_PART('epoch', ts)",
+    "native_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "11"
+    ],
+    "native_null_for_value": [],
+    "native_values": [
+      -1.000000001,
+      -1.0,
+      -0.999999999,
+      -9.999999717180685e-10,
+      0.0,
+      1e-09,
+      0.999999999,
+      1.0,
+      1.000000001,
+      null,
+      -9223372036.854776,
+      9223372036.854776
+    ],
+    "native_wrong_float": [
+      "3"
+    ],
+    "oracle_nonnegative": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "11"
+    ],
+    "status": "returned",
+    "unit": "ns"
+  },
+  {
+    "candidate_matches": true,
+    "count": 9,
+    "error": "InvalidOperationError",
+    "exact_seconds": [
+      "-14831769600",
+      "-9223459200",
+      "0",
+      "9223372800",
+      "253402214400",
+      "-86400",
+      "0",
+      "86400",
+      null
+    ],
+    "expression": "EXTRACT(EPOCH FROM ts)",
+    "filter_error": "InvalidOperationError",
+    "oracle_nonnegative": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "7"
+    ],
+    "status": "error",
+    "unit": "day"
+  },
+  {
+    "candidate_matches": true,
+    "count": 9,
+    "error": "InvalidOperationError",
+    "exact_seconds": [
+      "-14831769600",
+      "-9223459200",
+      "0",
+      "9223372800",
+      "253402214400",
+      "-86400",
+      "0",
+      "86400",
+      null
+    ],
+    "expression": "DATE_PART('epoch', ts)",
+    "filter_error": "InvalidOperationError",
+    "oracle_nonnegative": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "7"
+    ],
+    "status": "error",
+    "unit": "day"
+  }
+]

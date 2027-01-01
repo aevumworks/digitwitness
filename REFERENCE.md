@@ -2062,3 +2062,5 @@ synthetic NPY fixtures and compares a list-materialized reference to
 the streamed receipt. Mismatch lists still consume memory proportional
 to the actual discrepancies. These are local function measurements,
 not whole-process RSS or a general NumPy performance guarantee.
+
+[Exact epoch projection](POLARS-EPOCH-PROJECTION.md): independently preserve epoch seconds and nonnegative IDs before a native-unit narrowing.
