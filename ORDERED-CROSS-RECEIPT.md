@@ -110,3 +110,17 @@ independently checked and published without overwriting existing files.
 A separate source plan pins both input byte SHA-256 values and the basis.
 The tool requires an ordinary local filesystem supporting hard links
 for new-file publication; read-only mode has no such requirement.
+
+### Pressure replay: 50,000 records
+
+The pinned synthetic pressure run uses reversed right-hand record labels,
+50,000 rows and 150,000 exact cross components. A real staged CSV delivery
+of 2,076,472 bytes is read back and independently compared to the actual
+native xarray batch. Every component matches; the verified output SHA-256
+is `6dbacf8848548f116d2ab98191fbc440f1705fd31282a0c95ed0fcb2af0c7841`.
+
+Run `python -B ordered_cross_csv_pressure.py --timings` with the pinned
+native runtime. One local Linux run measured 0.204 s for the in-memory
+native batch and 1.549 s for source CSV parse, independent exact
+arithmetic, export and actual file readback. These operations do different
+amounts of work; this is not a speed ratio or hardware guarantee.

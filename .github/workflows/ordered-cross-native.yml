@@ -1,7 +1,7 @@
 name: Native ordered cross product
 on:
   push:
-    paths: ['ordered_cross*.py','test_ordered_cross_receipt.py','test_ordered_cross_csv.py','examples/cross-csv-demo/**','examples/ordered-cross-demo/**','ordered-cross-*.json','ORDERED-CROSS-RECEIPT.md','.github/workflows/ordered-cross-native.yml']
+    paths: ['ordered_cross*.py','test_ordered_cross_receipt.py','test_ordered_cross_csv.py','examples/cross-csv-demo/**','examples/ordered-cross-demo/**','ordered-cross-*.json','ordered-cross-csv-pressure.json','ORDERED-CROSS-RECEIPT.md','.github/workflows/ordered-cross-native.yml']
   pull_request:
 permissions:
   contents: read
@@ -28,6 +28,8 @@ jobs:
           python -B -m unittest ordered_cross_native_checks
           python -B ordered_cross_native.py > actual.json
           cmp actual.json ordered-cross-${{ matrix.tag }}-observed.json
+          python -B ordered_cross_csv_pressure.py > pressure.json
+          cmp pressure.json ordered-cross-csv-pressure.json
   offline:
     strategy:
       matrix:
