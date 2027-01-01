@@ -102,3 +102,5 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 48 MultiIndex join cases rejected, 48 corresponding merge cases accepted. Run `python -S -B try_group_join.py` to verify actual captured results without pandas.
 
 [Error-bar label ownership](BAR-ERROR-LABEL-RECEIPT.md): check actual annotation anchors independently of bar and error-artist ordering, with two native Matplotlib replays.
+
+[Ordered vector cross products](ORDERED-CROSS-RECEIPT.md) · compare exact named components against an explicitly ordered basis, with two xarray replays.

@@ -1,0 +1,1169 @@
+{
+  "rows": [
+    {
+      "basis": [
+        "lon",
+        "lat",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": -3,
+        "z": -3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": 6,
+          "lon": -3,
+          "z": -3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": null,
+      "removed_from": "neither"
+    },
+    {
+      "basis": [
+        "lon",
+        "lat",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 3,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lon",
+          "lat",
+          "z"
+        ],
+        "expected": {
+          "lat": 12,
+          "lon": -3,
+          "z": -8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lon",
+        "lat",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": 15,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lon",
+          "lat",
+          "z"
+        ],
+        "expected": {
+          "lat": 6,
+          "lon": -15,
+          "z": 5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lon",
+        "lat",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": -12,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lon",
+          "lat",
+          "z"
+        ],
+        "expected": {
+          "lat": -6,
+          "lon": 12,
+          "z": -3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lon",
+        "lat",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": 3,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lon",
+          "lat",
+          "z"
+        ],
+        "expected": {
+          "lat": -6,
+          "lon": -3,
+          "z": 5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lon",
+        "lat",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": -12,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lon",
+          "lat",
+          "z"
+        ],
+        "expected": {
+          "lat": 6,
+          "lon": 12,
+          "z": -8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lon",
+        "lat",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 15,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lon",
+          "lat",
+          "z"
+        ],
+        "expected": {
+          "lat": 12,
+          "lon": -15,
+          "z": -3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lon",
+        "z",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": 3,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -6,
+          "lon": 3,
+          "z": 3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": null,
+      "removed_from": "neither"
+    },
+    {
+      "basis": [
+        "lon",
+        "z",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 3,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -12,
+          "lon": 3,
+          "z": 8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lon",
+        "z",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": -12,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": 6,
+          "lon": -12,
+          "z": 3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lon",
+        "z",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": 15,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -6,
+          "lon": 15,
+          "z": -5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lon",
+        "z",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": 3,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": 6,
+          "lon": 3,
+          "z": -5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lon",
+        "z",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 15,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -12,
+          "lon": 15,
+          "z": 3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lon",
+        "z",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": -12,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -6,
+          "lon": -12,
+          "z": 8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lat",
+        "lon",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": 3,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -6,
+          "lon": 3,
+          "z": 3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": null,
+      "removed_from": "neither"
+    },
+    {
+      "basis": [
+        "lat",
+        "lon",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": 15,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -6,
+          "lon": 15,
+          "z": -5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lat",
+        "lon",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 3,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -12,
+          "lon": 3,
+          "z": 8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lat",
+        "lon",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": -12,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": 6,
+          "lon": -12,
+          "z": 3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lat",
+        "lon",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": -12,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -6,
+          "lon": -12,
+          "z": 8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lat",
+        "lon",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": 3,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": 6,
+          "lon": 3,
+          "z": -5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lat",
+        "lon",
+        "z"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 15,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -12,
+          "lon": 15,
+          "z": 3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lat",
+        "z",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": -3,
+        "z": -3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": 6,
+          "lon": -3,
+          "z": -3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": null,
+      "removed_from": "neither"
+    },
+    {
+      "basis": [
+        "lat",
+        "z",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": 15,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lat",
+          "z",
+          "lon"
+        ],
+        "expected": {
+          "lat": 6,
+          "lon": -15,
+          "z": 5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lat",
+        "z",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": -12,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lat",
+          "z",
+          "lon"
+        ],
+        "expected": {
+          "lat": -6,
+          "lon": 12,
+          "z": -3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lat",
+        "z",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 3,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lat",
+          "z",
+          "lon"
+        ],
+        "expected": {
+          "lat": 12,
+          "lon": -3,
+          "z": -8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "lat",
+        "z",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": -12,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lat",
+          "z",
+          "lon"
+        ],
+        "expected": {
+          "lat": 6,
+          "lon": 12,
+          "z": -8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lat",
+        "z",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 15,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lat",
+          "z",
+          "lon"
+        ],
+        "expected": {
+          "lat": 12,
+          "lon": -15,
+          "z": -3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "lat",
+        "z",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": 3,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "lat",
+          "z",
+          "lon"
+        ],
+        "expected": {
+          "lat": -6,
+          "lon": -3,
+          "z": 5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "z",
+        "lon",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": -3,
+        "z": -3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": 6,
+          "lon": -3,
+          "z": -3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": null,
+      "removed_from": "neither"
+    },
+    {
+      "basis": [
+        "z",
+        "lon",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": -12,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "z",
+          "lon",
+          "lat"
+        ],
+        "expected": {
+          "lat": -6,
+          "lon": 12,
+          "z": -3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "z",
+        "lon",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 3,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "z",
+          "lon",
+          "lat"
+        ],
+        "expected": {
+          "lat": 12,
+          "lon": -3,
+          "z": -8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "z",
+        "lon",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": 15,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "z",
+          "lon",
+          "lat"
+        ],
+        "expected": {
+          "lat": 6,
+          "lon": -15,
+          "z": 5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "z",
+        "lon",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 15,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "z",
+          "lon",
+          "lat"
+        ],
+        "expected": {
+          "lat": 12,
+          "lon": -15,
+          "z": -3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "z",
+        "lon",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": 3,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "z",
+          "lon",
+          "lat"
+        ],
+        "expected": {
+          "lat": -6,
+          "lon": -3,
+          "z": 5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "z",
+        "lon",
+        "lat"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": -12,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": false,
+        "different_components": [
+          "z",
+          "lon",
+          "lat"
+        ],
+        "expected": {
+          "lat": 6,
+          "lon": 12,
+          "z": -8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "z",
+        "lat",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": 3,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -6,
+          "lon": 3,
+          "z": 3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": null,
+      "removed_from": "neither"
+    },
+    {
+      "basis": [
+        "z",
+        "lat",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": -12,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": 6,
+          "lon": -12,
+          "z": 3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "z",
+        "lat",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": 15,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -6,
+          "lon": 15,
+          "z": -5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "z",
+        "lat",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 3,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -12,
+          "lon": 3,
+          "z": 8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "left"
+    },
+    {
+      "basis": [
+        "z",
+        "lat",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -12,
+        "lon": 15,
+        "z": 3
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -12,
+          "lon": 15,
+          "z": 3
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "z",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "z",
+        "lat",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": -6,
+        "lon": -12,
+        "z": 8
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": -6,
+          "lon": -12,
+          "z": 8
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lat",
+      "removed_from": "right"
+    },
+    {
+      "basis": [
+        "z",
+        "lat",
+        "lon"
+      ],
+      "corrected": true,
+      "observed": {
+        "lat": 6,
+        "lon": 3,
+        "z": -5
+      },
+      "receipt": {
+        "accepted": true,
+        "different_components": [],
+        "expected": {
+          "lat": 6,
+          "lon": 3,
+          "z": -5
+        },
+        "extra_components": [],
+        "missing_components": []
+      },
+      "removed": "lon",
+      "removed_from": "right"
+    }
+  ],
+  "xarray": "2026.12.0"
+}

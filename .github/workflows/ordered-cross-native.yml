@@ -1,0 +1,28 @@
+name: Native ordered cross product
+on:
+  push:
+    paths: ['ordered_cross*.py','test_ordered_cross_receipt.py','ordered-cross-*.json','ORDERED-CROSS-RECEIPT.md','.github/workflows/ordered-cross-native.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '2026.9.0', tag: '2609'}
+          - {version: '2026.12.0', tag: '2612'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_ordered_cross_receipt
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 xarray==${{ matrix.version }}
+      - run: |
+          python -B ordered_cross_native.py > actual.json
+          cmp actual.json ordered-cross-${{ matrix.tag }}-observed.json
