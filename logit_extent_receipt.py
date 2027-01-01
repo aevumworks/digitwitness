@@ -18,7 +18,7 @@ def logit_extent(values):
     high = 0.0
     zeros = ones = interior = 0
     for value in values:
-        if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 1:
+        if type(value) not in (int, float) or not 0 <= value <= 1 or not math.isfinite(value):
             raise ValueError('expected finite probability in [0, 1]')
         p = float(value)
         if p == 0:

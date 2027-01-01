@@ -1,9 +1,9 @@
 name: Native logit probability extent
 on:
   push:
-    paths: ['logit_extent_*.py','test_logit_extent_receipt.py','logit-extent-*-observed.json','LOGIT-EXTENT-RECEIPT.md','.github/workflows/logit-extent-native.yml']
+    paths: ['logit_extent_*.py','logit_chart_export.py','verify_logit_chart_export.py','examples/logit-probability-chart/**','test_logit_extent_receipt.py','logit-extent-*-observed.json','LOGIT-EXTENT-RECEIPT.md','.github/workflows/logit-extent-native.yml']
   pull_request:
-    paths: ['logit_extent_*.py','test_logit_extent_receipt.py','logit-extent-*-observed.json','LOGIT-EXTENT-RECEIPT.md','.github/workflows/logit-extent-native.yml']
+    paths: ['logit_extent_*.py','logit_chart_export.py','verify_logit_chart_export.py','examples/logit-probability-chart/**','test_logit_extent_receipt.py','logit-extent-*-observed.json','LOGIT-EXTENT-RECEIPT.md','.github/workflows/logit-extent-native.yml']
 permissions:
   contents: read
 jobs:
@@ -29,3 +29,4 @@ jobs:
       - run: |
           python -B logit_extent_native.py > actual.json
           cmp actual.json logit-extent-${{ matrix.capture }}-observed.json
+          python -B verify_logit_chart_export.py

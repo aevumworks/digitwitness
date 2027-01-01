@@ -35,3 +35,25 @@ python -B logit_extent_native.py
 
 Captures: [3.10.8](logit-extent-3108-observed.json),
 [3.11.2](logit-extent-3112-observed.json).
+
+## Export an actual chart with endpoint omissions disclosed
+
+The sample contains 203 invented normal-CDF and endpoint values: 183
+interior samples, one exact zero and 19 exact ones. The exporter leaves
+endpoint gaps in the plotted series (no interpolation across an omitted
+row), verifies that original interior values are represented exactly in
+the artist, checks visible in-range axis text bounds, decodes the staged
+960 × 540 PNG, and publishes only to a new destination. The JSON receipt
+binds the approved source bytes, PNG bytes, row indices of endpoints and
+actual axis limits. No original file is modified. A receipt is not proof
+of cross-platform raster identity; fonts and rendering may vary.
+
+![Rendered sample probability chart](examples/logit-probability-chart/normal-cdf.png)
+
+```sh
+python -B logit_chart_export.py examples/logit-probability-chart/normal-cdf.json my-chart.png --source-sha256 76e61b5d05524f4b5f3ac1b751db29e815b95ea65fa365ae9f385743b38c448f
+python -B verify_logit_chart_export.py
+```
+
+[Source](examples/logit-probability-chart/normal-cdf.json) ·
+[Published sample receipt](examples/logit-probability-chart/normal-cdf-receipt.json).
