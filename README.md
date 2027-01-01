@@ -104,3 +104,5 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 [Error-bar label ownership](BAR-ERROR-LABEL-RECEIPT.md): check actual annotation anchors independently of bar and error-artist ordering, with two native Matplotlib replays.
 
 [Ordered vector cross products](ORDERED-CROSS-RECEIPT.md) · compare exact named components against an explicitly ordered basis, with two xarray replays.
+
+- [Logit probability extent](LOGIT-EXTENT-RECEIPT.md): preserve finite tail samples and explicitly report zero/one endpoints; 56 native draw comparisons.

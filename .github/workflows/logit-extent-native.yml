@@ -1,0 +1,31 @@
+name: Native logit probability extent
+on:
+  push:
+    paths: ['logit_extent_*.py','test_logit_extent_receipt.py','logit-extent-*-observed.json','LOGIT-EXTENT-RECEIPT.md','.github/workflows/logit-extent-native.yml']
+  pull_request:
+    paths: ['logit_extent_*.py','test_logit_extent_receipt.py','logit-extent-*-observed.json','LOGIT-EXTENT-RECEIPT.md','.github/workflows/logit-extent-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '3.10.8'
+            capture: '3108'
+          - version: '3.11.2'
+            capture: '3112'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_logit_extent_receipt
+      - run: python -m pip install matplotlib==${{ matrix.version }} numpy==2.3.5
+      - run: |
+          python -B logit_extent_native.py > actual.json
+          cmp actual.json logit-extent-${{ matrix.capture }}-observed.json
