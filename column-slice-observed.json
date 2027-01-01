@@ -1,0 +1,140 @@
+{
+  "cases_sha256": "a58dd58fbf0bff2e60477f7b0a1b249529381b98f87afeb109ae5864be4dbb3b",
+  "mismatches": 96,
+  "mismatches_by_step": {
+    "-1": 35,
+    "-2": 35,
+    "-3": 26
+  },
+  "selected": [
+    {
+      "expected": [
+        "last",
+        "\u00e9",
+        "\u9500\u552e"
+      ],
+      "native": [
+        "last",
+        "\u00e9"
+      ],
+      "native_ok": false,
+      "start": "last",
+      "step": -2,
+      "stop": "\u9500\u552e"
+    },
+    {
+      "expected": [
+        "last",
+        "\ud840\udc00",
+        "\u00e9",
+        "c",
+        "\u9500\u552e",
+        "B",
+        "a"
+      ],
+      "native": [
+        "last",
+        "\ud840\udc00",
+        "\u00e9",
+        "c",
+        "\u9500\u552e",
+        "B",
+        "a"
+      ],
+      "native_ok": true,
+      "start": null,
+      "step": -1,
+      "stop": null
+    },
+    {
+      "expected": [
+        "last",
+        "\ud840\udc00",
+        "\u00e9",
+        "c",
+        "\u9500\u552e",
+        "B",
+        "a"
+      ],
+      "native": [
+        "last",
+        "\ud840\udc00",
+        "\u00e9",
+        "c",
+        "\u9500\u552e"
+      ],
+      "native_ok": false,
+      "start": null,
+      "step": -1,
+      "stop": "a"
+    },
+    {
+      "expected": [
+        "B",
+        "a"
+      ],
+      "native": [],
+      "native_ok": false,
+      "start": "B",
+      "step": -1,
+      "stop": "a"
+    },
+    {
+      "expected": [
+        "B"
+      ],
+      "native": [],
+      "native_ok": false,
+      "start": "B",
+      "step": -1,
+      "stop": "B"
+    },
+    {
+      "expected": [
+        "c",
+        "\u9500\u552e",
+        "B",
+        "a"
+      ],
+      "native": [
+        "c",
+        "\u9500\u552e"
+      ],
+      "native_ok": false,
+      "start": "c",
+      "step": -1,
+      "stop": "a"
+    },
+    {
+      "expected": [
+        "\u9500\u552e"
+      ],
+      "native": [
+        "\u9500\u552e"
+      ],
+      "native_ok": true,
+      "start": "\u9500\u552e",
+      "step": 1,
+      "stop": "\u9500\u552e"
+    },
+    {
+      "expected": [
+        "a",
+        "\u9500\u552e",
+        "\u00e9",
+        "last"
+      ],
+      "native": [
+        "a",
+        "\u9500\u552e",
+        "\u00e9",
+        "last"
+      ],
+      "native_ok": true,
+      "start": "a",
+      "step": 2,
+      "stop": "last"
+    }
+  ],
+  "total": 384
+}

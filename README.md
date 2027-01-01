@@ -123,3 +123,7 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 - [Global numeric extrema receipt](EXTREME-COORDINATE-RECEIPT.md): preserve numeric value and coordinate position when labels repeat, including signed-infinity and missing-value boundaries.
 
 - [Fixed-width binary row receipt](FIXED-BYTE-ROSTER.md): verify physical byte width and explicit row identity, independent of pandas object-only column discovery.
+
+## Named-column projection
+
+[Inclusive named-column slice receipt](COLUMN-SLICE-RECEIPT.md) audits exact CSV header order; 384 native Polars selections per version expose missing reverse-slice endpoints, while explicit ordered selection preserves values.

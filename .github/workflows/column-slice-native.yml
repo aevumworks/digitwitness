@@ -1,0 +1,27 @@
+name: Native Polars named-column projection
+on:
+  push:
+    paths: ['column_slice*.py','test_column_slice_receipt.py','column-slice-observed.json','COLUMN-SLICE-RECEIPT.md','.github/workflows/column-slice-native.yml']
+  pull_request:
+    paths: ['column_slice*.py','test_column_slice_receipt.py','column-slice-observed.json','COLUMN-SLICE-RECEIPT.md','.github/workflows/column-slice-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        version: ['1.44.2','2.2.0']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_column_slice_receipt
+      - run: |
+          python -m pip install polars==${{ matrix.version }}
+          python -B column_slice_native.py > actual.json
+          cmp actual.json column-slice-observed.json
