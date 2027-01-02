@@ -187,3 +187,6 @@ square-csv-demo/*.pyz binary
 sqlite-fts-*-observed.json -text
 
 sqlite-fts-rebuild-*-observed.json -text
+
+fts-kit-demo/*.pyz binary
+fts-kit-demo/*.db binary

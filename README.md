@@ -150,3 +150,5 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 [SQLite external-content FTS5 receipt](SQLITE-FTS-MEMBERSHIP.md) verifies actual normalized term, row, column and position membership even when counts and integrity checks agree.
 
 [Verified FTS5 rebuild copy](SQLITE-FTS-REBUILD-COPY.md) stages a new index rebuild and verifies literal source rows plus token positions before delivery.
+
+[Portable FTS5 stale-index demo](SQLITE-FTS-PORTABLE.md) · 3.5 KB no-install audit/rebuild and real synthetic database, with native phrase-query readback.
