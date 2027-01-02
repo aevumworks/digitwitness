@@ -162,3 +162,9 @@ predicate-filter-demo.json -text
 /causal_label_receipt.py text eol=lf
 /LICENSE text eol=lf
 /examples/causal-label/causal-label.pyz -text
+
+/nullable_add_csv.py -text
+/nullable_add_receipt.py -text
+/nullable-add-csv-demo/*.csv -text
+/nullable-add-csv-demo/*.json -text
+/nullable-add-csv-demo/*.pyz binary

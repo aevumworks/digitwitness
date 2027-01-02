@@ -1,0 +1,25 @@
+name: Native nullable integer CSV delivery
+on:
+  push:
+    paths: ['nullable_add_csv*.py','nullable-add-csv-*.json','nullable-add-csv-demo/**','build_nullable_add_csv.py','test_nullable_add_csv.py','.github/workflows/nullable-add-csv-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {version: '2.2.3', tag: '223'}
+          - {version: '3.1.2', tag: '312'}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==${{ matrix.version }}
+      - run: python nullable_add_csv_native.py nullable-add-csv-demo > fresh.json && diff -u nullable-add-csv-${{ matrix.tag }}-observed.json fresh.json
+      - run: python -S -m unittest test_nullable_add_csv

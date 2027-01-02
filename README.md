@@ -1,5 +1,6 @@
 # DigitWitness
 
+[Portable exact CSV addition](NULLABLE-ADD-CSV.md): merge two nullable integer spreadsheets by explicit row and column IDs without rounding large integers or overwriting an existing result.
 [Extended-year timestamps](EXTENDED-YEAR-INDEX.md): construct and verify actual fixed-offset microsecond indexes without silently substituting the original year.
 
 [Classifier threshold CSV trial](CLASSIFIER-THRESHOLD-RECEIPT.md#try-actual-captured-csvs-without-installing-sklearn): replay twelve actual native threshold deliveries without installing sklearn.
