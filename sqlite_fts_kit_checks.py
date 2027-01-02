@@ -3,7 +3,7 @@ import hashlib,json,sqlite3,subprocess,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).parent/"fts-kit-demo"
 PIN="acc2ba0e0f1912f8deeee20b65cde333e4a57889994df4cbeefa69ce3c40098d"
-KIT="91abbba81c738f4f3be14a56c3f18ec781dfc0e72cba22bf2288ff927b4cb728"
+KIT="137559e5422ab10dcf1afc85452d1bf622c6673c9cc974c9d1b360ba813761f2"
 def filehash(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def query(p):
     c=sqlite3.connect(p.resolve().as_uri()+"?mode=ro",uri=True)

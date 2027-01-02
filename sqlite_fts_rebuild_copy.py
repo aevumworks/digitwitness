@@ -8,6 +8,7 @@ def standalone(p):
     return not any(os.path.lexists(str(p)+suffix) for suffix in ("-wal","-shm","-journal"))
 
 def snapshot(p):
+    p=Path(p).resolve(strict=True)
     if not standalone(p):raise ValueError("database sidecar")
     c=sqlite3.connect(p.as_uri()+"?mode=ro",uri=True)
     try:
@@ -25,6 +26,8 @@ def snapshot(p):
 
 def rebuild(source,dest,pin):
     src=Path(source).resolve(strict=True);dest=Path(dest)
+    # Python 3.10 TemporaryDirectory may return a relative path if dir is relative.
+    dest=dest.parent.resolve(strict=True)/dest.name
     if os.path.lexists(dest) or not standalone(dest):raise ValueError("destination exists or has sidecar")
     old=audit(src,pin);before=snapshot(src)
     with tempfile.TemporaryDirectory(dir=dest.parent,prefix=".fts-rebuild-") as td:
