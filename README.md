@@ -148,3 +148,5 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 [Portable exact CSV assignment](SQUARE-ASSIGNMENT-CSV.md) · 10 KB no-install producer, certificate, and delivered CSV acceptance.
 
 [SQLite external-content FTS5 receipt](SQLITE-FTS-MEMBERSHIP.md) verifies actual normalized term, row, column and position membership even when counts and integrity checks agree.
+
+[Verified FTS5 rebuild copy](SQLITE-FTS-REBUILD-COPY.md) stages a new index rebuild and verifies literal source rows plus token positions before delivery.
