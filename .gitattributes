@@ -183,3 +183,5 @@ square-assignment-*-observed.json -text
 square-csv-demo/*.csv -text
 square-csv-demo/*.json -text
 square-csv-demo/*.pyz binary
+
+sqlite-fts-*-observed.json -text

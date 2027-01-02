@@ -1,0 +1,23 @@
+name: Native SQLite FTS5 membership qualification
+on:
+  push:
+    paths: ['sqlite_fts_membership*.py','sqlite_fts_membership_checks.py','sqlite-fts-*-observed.json','.github/workflows/sqlite-fts-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10','3.12']
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -S -B sqlite_fts_membership_native.py > fresh.json
+      - run: python -c "import json; a=json.load(open('fresh.json')); b=json.load(open('sqlite-fts-355-observed.json')); assert a['observations']==b['observations']; print(a['sqlite'])"
+      - run: python -S -B -m unittest sqlite_fts_membership_checks

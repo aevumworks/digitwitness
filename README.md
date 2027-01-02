@@ -146,3 +146,5 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 [Exact square assignment centering](SQUARE-ASSIGNMENT-EXACT.md) verifies native float-based solver candidates against exact original integer costs.
 
 [Portable exact CSV assignment](SQUARE-ASSIGNMENT-CSV.md) · 10 KB no-install producer, certificate, and delivered CSV acceptance.
+
+[SQLite external-content FTS5 receipt](SQLITE-FTS-MEMBERSHIP.md) verifies actual normalized term, row, column and position membership even when counts and integrity checks agree.
