@@ -92,3 +92,12 @@ not an end-to-end or general hardware speedup guarantee.
 python -S -B mixed_numeric_join_benchmark.py
 python -S -B -m unittest test_mixed_numeric_join_stage
 ```
+
+## Try the captured native failure without installing pandas
+
+[Download the portable ZIP](mixed-numeric-join-kit.zip), extract to an empty
+directory and follow README.md. The tiny kit includes an actual native wrong
+merge result, the independently pinned typed plan, the exact staged producer
+and rational-key receipt. Four local CLI verdicts distinguish the wrong
+native output, new exact file, independently accepted new file and refusal
+to overwrite. It includes only fictional data, no private records.

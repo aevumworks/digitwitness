@@ -192,3 +192,7 @@ fts-kit-demo/*.pyz binary
 fts-kit-demo/*.db binary
 
 /mixed-numeric-join-*-observed.json -text
+/mixed-numeric-join-kit.zip binary
+/mixed-numeric-join-demo/*.json -text
+/mixed_numeric_join.py text eol=lf
+/mixed_numeric_join_stage.py text eol=lf
