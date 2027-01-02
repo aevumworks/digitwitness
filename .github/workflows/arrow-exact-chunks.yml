@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pyarrow==${{ matrix.version }} numpy==2.3.5
-      - run: python -B -m unittest test_arrow_exact_chunks arrow_exact_chunks_native_checks -v
+      - run: python -B -m unittest test_arrow_exact_chunks arrow_exact_chunks_native_checks arrow_exact_chunks_ipc_native_checks -v
       - run: |
           python -B arrow_exact_chunks_native.py > actual.json
           cmp actual.json arrow-exact-chunks-${{ matrix.capture }}.json

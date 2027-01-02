@@ -51,3 +51,23 @@ The native reports list every partition-size observation, error class,
 schema/value verdict, and explicit control sizes. No user data, external
 model, API or service. The optional tests require PyArrow; all native
 controls were actually executed on both pinned versions.
+
+## Actual local IPC delivery
+
+For a local Arrow IPC **file** (not a stream), independently pin its SHA256. Install the tested PyArrow version, then run:
+
+```sh
+python arrow_exact_chunks_ipc.py produce source.arrow APPROVED_SHA256 new-directory 5
+python arrow_exact_chunks_ipc.py accept source.arrow APPROVED_SHA256 new-directory 5
+```
+
+The producer exclusively creates a new directory; the receiver rereads the original
+and each expected part. It checks exact file roster, balanced contiguous row ranges,
+Arrow schema and metadata, and Arrow logical equality (not physical-buffer identity).
+Missing or duplicated empty partitions fail even if the total row count is unchanged.
+An incomplete write may leave a partial directory; it must not be accepted or reused
+until independently checked. The source is never rewritten. This is an offline
+single-writer workflow, not an atomic multi-process publication protocol.
+It reads the full approved file in memory; use sized inputs. Arrow equality semantics
+apply (including its treatment of NaN); no floating-point tolerance or physical
+buffer identity is claimed.
