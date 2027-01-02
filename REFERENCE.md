@@ -1,5 +1,7 @@
 # DigitWitness
 
+[Compile simultaneous column stages](SNAPSHOT-STAGE-COMPILE.md): preserve original column bindings with default Polars optimizer settings and validate the actual output.
+
 **The screen and accessible name can agree on the wrong number. Where did
 the number first change?**
 

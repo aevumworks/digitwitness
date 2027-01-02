@@ -1,0 +1,31 @@
+name: Native snapshot compiler
+on:
+  push:
+    paths: ['snapshot_stage_compile*.py','test_snapshot_stage_compile.py','snapshot-compile-*.json','SNAPSHOT-STAGE-COMPILE.md','.github/workflows/snapshot-compile.yml']
+  pull_request:
+    paths: ['snapshot_stage_compile*.py','test_snapshot_stage_compile.py','snapshot-compile-*.json','SNAPSHOT-STAGE-COMPILE.md','.github/workflows/snapshot-compile.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.37.1'
+            capture: snapshot-compile-1371-observed.json
+          - version: '2.2.0'
+            capture: snapshot-compile-220-observed.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_snapshot_stage_compile test_snapshot_stage_receipt
+      - run: |
+          python -m pip install polars==${{ matrix.version }}
+          python -B snapshot_stage_compile_native.py > actual.json
+          cmp actual.json ${{ matrix.capture }}

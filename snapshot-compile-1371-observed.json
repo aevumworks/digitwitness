@@ -1,0 +1,35 @@
+{
+  "cases": 168,
+  "cli": [
+    {
+      "existing_refused": true,
+      "kind": "cluster",
+      "output": "5a9154d4672cb16cfd8630b0b5d19e41283fcb9555fc8fb258bbfda530d33f2e"
+    },
+    {
+      "existing_refused": true,
+      "kind": "cluster",
+      "output": "23176447588fd22a9dacf7e4e25a5c43e7a5cc7982509d323b8ddfddf89f0db9"
+    },
+    {
+      "existing_refused": true,
+      "kind": "cluster",
+      "output": "516022a6d7d988d56c64c30f4b366678816bd4f922c267244f54ca0783fefbdd"
+    },
+    {
+      "existing_refused": true,
+      "kind": "cluster",
+      "output": "3d5aa9787355c867b5b834775270763f297c3858b6b19c812c509ca92bcdb941"
+    },
+    {
+      "existing_refused": true,
+      "kind": "seeded",
+      "output": "19b4d788aacc8d8b30dbac2eb8c88074a49653921b54fddb874857aea52b4957"
+    }
+  ],
+  "disabled_mismatches": 0,
+  "normal_mismatches": 0,
+  "polars": "1.37.1",
+  "records_sha256": "8c046a5943523b1eb02a538ffda6e2a9bb1f668b3e2b2e4f3fe809c26ea1379b",
+  "unique_mismatches": 0
+}
