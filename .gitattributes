@@ -170,3 +170,5 @@ predicate-filter-demo.json -text
 /nullable-add-csv-demo/*.pyz binary
 
 /maxflow-demo/*.json -text
+
+/mincost-demo/*.json -text
