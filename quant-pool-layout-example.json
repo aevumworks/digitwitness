@@ -1,0 +1,29 @@
+{
+  "shape": [
+    1,
+    2,
+    2,
+    2
+  ],
+  "values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "layout": "NHWC",
+  "observed_shape": [
+    1,
+    2,
+    1,
+    1
+  ],
+  "observed_values": [
+    2,
+    6
+  ]
+}

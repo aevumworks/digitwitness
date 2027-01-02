@@ -1,0 +1,1241 @@
+{
+  "opencv": "5.1.0",
+  "onnx": "1.24.0",
+  "onnxruntime": "1.32.0",
+  "numpy": "2.3.5",
+  "opencl_enabled": false,
+  "rows": [
+    {
+      "logical_shape": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "layout": "NCHW",
+      "pattern": "ramp",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        4,
+        5
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "expected_values": [
+        4,
+        5
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "layout": "NCHW",
+      "pattern": "ramp",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        4,
+        5
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "expected_values": [
+        4,
+        5
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "layout": "NCHW",
+      "pattern": "channel",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        17,
+        47
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "expected_values": [
+        17,
+        47
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "layout": "NCHW",
+      "pattern": "channel",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        17,
+        47
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "expected_values": [
+        17,
+        47
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "layout": "NHWC",
+      "pattern": "ramp",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        2,
+        6
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "expected_values": [
+        4,
+        5
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "layout": "NHWC",
+      "pattern": "ramp",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        2,
+        6
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "expected_values": [
+        4,
+        5
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "layout": "NHWC",
+      "pattern": "channel",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        32,
+        32
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "expected_values": [
+        17,
+        47
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "layout": "NHWC",
+      "pattern": "channel",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        32,
+        32
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "expected_values": [
+        17,
+        47
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "layout": "NCHW",
+      "pattern": "ramp",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        13,
+        14,
+        15
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "expected_values": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "layout": "NCHW",
+      "pattern": "ramp",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        13,
+        14,
+        15
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "expected_values": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "layout": "NCHW",
+      "pattern": "channel",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        17,
+        47,
+        77
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "expected_values": [
+        17,
+        47,
+        77
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "layout": "NCHW",
+      "pattern": "channel",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        17,
+        47,
+        77
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "expected_values": [
+        17,
+        47,
+        77
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "layout": "NHWC",
+      "pattern": "ramp",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        5,
+        14,
+        23
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "expected_values": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "layout": "NHWC",
+      "pattern": "ramp",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        5,
+        14,
+        23
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "expected_values": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "layout": "NHWC",
+      "pattern": "channel",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        47,
+        47,
+        47
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "expected_values": [
+        17,
+        47,
+        77
+      ]
+    },
+    {
+      "logical_shape": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "layout": "NHWC",
+      "pattern": "channel",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        47,
+        47,
+        47
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "expected_values": [
+        17,
+        47,
+        77
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "NCHW",
+      "pattern": "ramp",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        4,
+        5,
+        12,
+        13
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "expected_values": [
+        4,
+        5,
+        12,
+        13
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "NCHW",
+      "pattern": "ramp",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        4,
+        5,
+        12,
+        13
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "expected_values": [
+        4,
+        5,
+        12,
+        13
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "NCHW",
+      "pattern": "channel",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        17,
+        47,
+        21,
+        51
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "expected_values": [
+        17,
+        47,
+        21,
+        51
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "NCHW",
+      "pattern": "channel",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        17,
+        47,
+        21,
+        51
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "expected_values": [
+        17,
+        47,
+        21,
+        51
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "NHWC",
+      "pattern": "ramp",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        2,
+        6,
+        10,
+        14
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "expected_values": [
+        4,
+        5,
+        12,
+        13
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "NHWC",
+      "pattern": "ramp",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        2,
+        6,
+        10,
+        14
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "expected_values": [
+        4,
+        5,
+        12,
+        13
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "NHWC",
+      "pattern": "channel",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        32,
+        32,
+        36,
+        36
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "expected_values": [
+        17,
+        47,
+        21,
+        51
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "NHWC",
+      "pattern": "channel",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "native_values": [
+        32,
+        32,
+        36,
+        36
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "expected_values": [
+        17,
+        47,
+        21,
+        51
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "layout": "NCHW",
+      "pattern": "ramp",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        13,
+        14,
+        15,
+        40,
+        41,
+        42
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "expected_values": [
+        13,
+        14,
+        15,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "layout": "NCHW",
+      "pattern": "ramp",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        13,
+        14,
+        15,
+        40,
+        41,
+        42
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "expected_values": [
+        13,
+        14,
+        15,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "layout": "NCHW",
+      "pattern": "channel",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        17,
+        47,
+        77,
+        21,
+        51,
+        81
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "expected_values": [
+        17,
+        47,
+        77,
+        21,
+        51,
+        81
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "layout": "NCHW",
+      "pattern": "channel",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        17,
+        47,
+        77,
+        21,
+        51,
+        81
+      ],
+      "matches": true,
+      "shape_matches": true,
+      "values_match": true,
+      "expected_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "expected_values": [
+        17,
+        47,
+        77,
+        21,
+        51,
+        81
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "layout": "NHWC",
+      "pattern": "ramp",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        5,
+        14,
+        23,
+        32,
+        41,
+        50
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "expected_values": [
+        13,
+        14,
+        15,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "layout": "NHWC",
+      "pattern": "ramp",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        5,
+        14,
+        23,
+        32,
+        41,
+        50
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "expected_values": [
+        13,
+        14,
+        15,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "layout": "NHWC",
+      "pattern": "channel",
+      "op": "QLinearGlobalAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        47,
+        47,
+        47,
+        51,
+        51,
+        51
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "expected_values": [
+        17,
+        47,
+        77,
+        21,
+        51,
+        81
+      ]
+    },
+    {
+      "logical_shape": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "layout": "NHWC",
+      "pattern": "channel",
+      "op": "QLinearAveragePool",
+      "ort_matches": true,
+      "native_shape": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "native_values": [
+        47,
+        47,
+        47,
+        51,
+        51,
+        51
+      ],
+      "matches": false,
+      "shape_matches": false,
+      "values_match": false,
+      "expected_shape": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "expected_values": [
+        17,
+        47,
+        77,
+        21,
+        51,
+        81
+      ]
+    }
+  ]
+}
