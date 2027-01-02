@@ -1,9 +1,9 @@
 name: Native classifier threshold consistency
 on:
   push:
-    paths: ['classifier_threshold*.py','test_classifier_threshold_receipt.py','test_classifier_threshold_csv.py','classifier-threshold-*.json','CLASSIFIER-THRESHOLD-RECEIPT.md','.github/workflows/classifier-threshold-native.yml']
+    paths: ['classifier_threshold*.py','test_classifier_threshold_receipt.py','test_classifier_threshold_csv.py','classifier-threshold-*.json','classifier_file_trial*.py','build_classifier_file_trial.py','classifier-file-trial-*.json','examples/classifier-file-trial/**','CLASSIFIER-THRESHOLD-RECEIPT.md','.github/workflows/classifier-threshold-native.yml']
   pull_request:
-    paths: ['classifier_threshold*.py','test_classifier_threshold_receipt.py','test_classifier_threshold_csv.py','classifier-threshold-*.json','CLASSIFIER-THRESHOLD-RECEIPT.md','.github/workflows/classifier-threshold-native.yml']
+    paths: ['classifier_threshold*.py','test_classifier_threshold_receipt.py','test_classifier_threshold_csv.py','classifier-threshold-*.json','classifier_file_trial*.py','build_classifier_file_trial.py','classifier-file-trial-*.json','examples/classifier-file-trial/**','CLASSIFIER-THRESHOLD-RECEIPT.md','.github/workflows/classifier-threshold-native.yml']
 permissions:
   contents: read
 jobs:
@@ -28,3 +28,11 @@ jobs:
       - run: python -m pip install scikit-learn==${{ matrix.version }} numpy==2.6.0 scipy==1.18.1
       - run: python -B classifier_threshold_native.py > actual.json && cmp actual.json classifier-threshold-${{ matrix.capture }}.json
       - run: python -B classifier_threshold_csv_native.py > actual-csv.json && cmp actual-csv.json classifier-threshold-csv-${{ matrix.capture }}.json
+      - run: |
+          python -B classifier_file_trial_capture.py > file-capture.json
+          cmp file-capture.json classifier-file-trial-${{ matrix.capture }}.json
+          python -S -B build_classifier_file_trial.py > trial.zip
+          cmp trial.zip examples/classifier-file-trial/classifier-file-trial.zip
+          python -m zipfile -e trial.zip replay
+          cd replay
+          python -S -B classifier_file_trial.py

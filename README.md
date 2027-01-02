@@ -1,5 +1,7 @@
 # DigitWitness
 
+[Classifier threshold CSV trial](CLASSIFIER-THRESHOLD-RECEIPT.md#try-actual-captured-csvs-without-installing-sklearn): replay twelve actual native threshold deliveries without installing sklearn.
+
 [Wall-clock label acceptance](WALLCLOCK-RECEIPT.md): native DuckDB timestamps can preserve the instant while rendering the wrong requested local zone.
 
 **Find where a number, identity or row first changed, even when a report looks right.**

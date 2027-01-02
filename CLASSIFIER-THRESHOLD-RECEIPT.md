@@ -102,3 +102,23 @@ python -B classifier_threshold_csv_native.py
 ```
 
 Native captures: `classifier-threshold-csv-191.json`, `classifier-threshold-csv-110.json`.
+
+## Try actual captured CSVs without installing sklearn
+
+[Download the 14 KB trial ZIP](examples/classifier-file-trial/classifier-file-trial.zip),
+extract to a new directory, then run `python -S -B classifier_file_trial.py`.
+It contains fictional score CSVs and real previously captured ROC and
+integer confusion-matrix threshold CSV outputs from sklearn 1.9.1 and 1.10.0.
+Eight deliveries match; four boundary ROC deliveries are rejected. The
+script checks file digests before invoking the standalone CSV receiver.
+It does not re-run sklearn or modify the input files. The native capture
+can be regenerated with the relevant SDK version:
+
+```sh
+python -B classifier_file_trial_capture.py
+python -S -B build_classifier_file_trial.py > trial.zip
+```
+
+The captured example manifest is part of the trial, not authority over
+real external files. For your own data retain an independent approved
+source pin and explicit finite/infinity roster policy.
