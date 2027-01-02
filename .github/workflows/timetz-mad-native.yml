@@ -1,0 +1,37 @@
+name: Native DuckDB exact linear time dispersion
+on:
+  push:
+    paths: ['timetz_mad_receipt.py','timetz_mad_native.py','test_timetz_mad_receipt.py','timetz-mad-*-observed.json','TIMETZ-MAD-RECEIPT.md','examples/timetz-mad/**','.github/workflows/timetz-mad-native.yml']
+  pull_request:
+    paths: ['timetz_mad_receipt.py','timetz_mad_native.py','test_timetz_mad_receipt.py','timetz-mad-*-observed.json','TIMETZ-MAD-RECEIPT.md','examples/timetz-mad/**','.github/workflows/timetz-mad-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.5.6'
+            capture: 'd15'
+          - version: '2.0.1'
+            capture: 'd20'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_timetz_mad_receipt -v
+      - run: python -m pip install duckdb==${{ matrix.version }}
+      - run: |
+          python -B timetz_mad_native.py > actual.json
+          cmp actual.json timetz-mad-${{ matrix.capture }}-observed.json
+      - run: |
+          pin=49f9bca2aa1c7b7f697f9bcc7fd380b7eb0a9b27befed3ea5c13bfb7860c1db1
+          python -S -B timetz_mad_receipt.py examples/timetz-mad/approved.json examples/timetz-mad/native-normalized.json --require-approved-sha256 "$pin"
+          code=0
+          python -S -B timetz_mad_receipt.py examples/timetz-mad/approved.json examples/timetz-mad/native-direct.json --require-approved-sha256 "$pin" || code=$?
+          test "$code" = 1
