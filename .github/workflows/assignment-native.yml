@@ -1,0 +1,27 @@
+name: Native maximum-cardinality minimum-cost assignment
+on:
+  push:
+    paths: ['assignment*.py','assignment-*.json','assignment-demo/**','maxflow_certificate.py','mincost_certificate.py','test_assignment_certificate.py','.github/workflows/assignment-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {version: '3.6.1', tag: '361'}
+          - {version: '3.7', tag: '370'}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install networkx==${{ matrix.version }}
+      - run: python assignment_native.py > fresh.json
+      - run: python -c "import json; x=json.load(open('fresh.json')); y=json.load(open('assignment-${{ matrix.tag }}-observed.json')); assert x==y and len(x['observations'])==104"
+      - run: python -S -m unittest test_assignment_certificate test_maxflow_certificate test_mincost_certificate
+      - run: python -S assignment_certificate.py assignment-demo/plan.json assignment-demo/certificate.json --sha256 3366635a910799cee6cd274d1133ca45db3d2b3b400c27bc6e3bea56d62943c2

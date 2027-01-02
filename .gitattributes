@@ -172,3 +172,6 @@ predicate-filter-demo.json -text
 /maxflow-demo/*.json -text
 
 /mincost-demo/*.json -text
+
+assignment-demo/*.json -text
+assignment-*-observed.json -text

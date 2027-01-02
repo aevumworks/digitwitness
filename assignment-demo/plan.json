@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    "flex",
+    "special",
+    "overflow"
+  ],
+  "workers": {
+    "A": 1,
+    "B": 1
+  },
+  "eligible": [
+    {
+      "task": "flex",
+      "worker": "A",
+      "cost": 0
+    },
+    {
+      "task": "flex",
+      "worker": "B",
+      "cost": 3
+    },
+    {
+      "task": "special",
+      "worker": "A",
+      "cost": 1
+    }
+  ]
+}

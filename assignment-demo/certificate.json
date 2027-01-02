@@ -1,0 +1,113 @@
+{
+  "maxflow": {
+    "value": 2,
+    "flows": [
+      {
+        "u": "source",
+        "v": "t:flex",
+        "flow": 1
+      },
+      {
+        "u": "source",
+        "v": "t:special",
+        "flow": 1
+      },
+      {
+        "u": "source",
+        "v": "t:overflow",
+        "flow": 0
+      },
+      {
+        "u": "t:flex",
+        "v": "w:A",
+        "flow": 0
+      },
+      {
+        "u": "t:flex",
+        "v": "w:B",
+        "flow": 1
+      },
+      {
+        "u": "t:special",
+        "v": "w:A",
+        "flow": 1
+      },
+      {
+        "u": "w:A",
+        "v": "sink",
+        "flow": 1
+      },
+      {
+        "u": "w:B",
+        "v": "sink",
+        "flow": 1
+      }
+    ],
+    "source_side": [
+      "source",
+      "t:flex",
+      "t:overflow",
+      "t:special",
+      "w:A",
+      "w:B"
+    ]
+  },
+  "mincost": {
+    "cost": 4,
+    "flows": [
+      {
+        "u": "source",
+        "v": "t:flex",
+        "flow": 1
+      },
+      {
+        "u": "source",
+        "v": "t:special",
+        "flow": 1
+      },
+      {
+        "u": "source",
+        "v": "t:overflow",
+        "flow": 0
+      },
+      {
+        "u": "t:flex",
+        "v": "w:A",
+        "flow": 0
+      },
+      {
+        "u": "t:flex",
+        "v": "w:B",
+        "flow": 1
+      },
+      {
+        "u": "t:special",
+        "v": "w:A",
+        "flow": 1
+      },
+      {
+        "u": "w:A",
+        "v": "sink",
+        "flow": 1
+      },
+      {
+        "u": "w:B",
+        "v": "sink",
+        "flow": 1
+      }
+    ],
+    "potentials": {
+      "source": -4,
+      "t:flex": -3,
+      "t:special": -4,
+      "t:overflow": -4,
+      "w:A": -3,
+      "w:B": 0,
+      "sink": 0
+    }
+  },
+  "assignment": {
+    "flex": "B",
+    "special": "A"
+  }
+}
