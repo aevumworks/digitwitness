@@ -63,6 +63,7 @@ Try the small offline data kit with `python -S -B try_data_kit.py`: a real captu
 | HDF5 read/write reorders selected indices | `python -S -B -m unittest test_hdf5_index_receipt` | [HDF5 selection receipt](HDF5-INDEX-RECEIPT.md) |
 | A percentile report repeats expensive sorting or omits a result ID | `python -S -B -m unittest test_discrete_quantile_receipt` | [Named batch quantile receipt](DISCRETE-QUANTILE-RECEIPT.md#review-a-whole-percentile-report-with-one-sort) |
 | Discrete quantile returns wrong ordered rank | `python -S -B -m unittest test_discrete_quantile_receipt` | [Discrete quantile receipt](DISCRETE-QUANTILE-RECEIPT.md) |
+| Same-day window median uses local instead of UTC ordering | `python -S -B -m unittest test_timetz_window_receipt` | [UTC window median receipt](TIMETZ-WINDOW-RECEIPT.md) |
 | A later same-named column binds to old inputs | `python -S -B -m unittest test_rebound_column_receipt` | [Rebound column membership](REBOUND-COLUMN-RECEIPT.md) |
 | Missing polar bars become zero or shift angle | `python -S -B -m unittest test_polar_bar_receipt` | [Polar bar identity](POLAR-BAR-RECEIPT.md) |
 | Fixed-scale decimal rounding changes exact amounts | `python -S -B -m unittest test_decimal_round_receipt` | [Fixed-scale decimal receipt](DECIMAL-ROUND-RECEIPT.md) |

@@ -60,3 +60,5 @@ python -S -B timetz_mad_receipt.py examples/timetz-mad/approved.json examples/ti
 The first exits 0; the second exits 1. The independently pinned roster
 is three UTC clocks at 09:00, 10:00 and 12:00; its exact median absolute
 deviation is one hour.
+
+See also [exact odd UTC window median receipt](TIMETZ-WINDOW-RECEIPT.md) for independent acceptance of native window outputs.

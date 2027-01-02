@@ -1,0 +1,32 @@
+name: Native DuckDB UTC window median receipt
+on:
+  push:
+    paths: ['timetz_window_*.py','test_timetz_window_receipt.py','timetz-window-*-observed.json','TIMETZ-WINDOW-RECEIPT.md','examples/timetz-window/**','.github/workflows/timetz-window-native.yml']
+  pull_request:
+    paths: ['timetz_window_*.py','test_timetz_window_receipt.py','timetz-window-*-observed.json','TIMETZ-WINDOW-RECEIPT.md','examples/timetz-window/**','.github/workflows/timetz-window-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '1.5.6'
+            capture: 'd15'
+          - version: '2.0.1'
+            capture: 'd20'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_timetz_window_receipt -v
+      - run: python -m pip install duckdb==${{ matrix.version }}
+      - run: |
+          python -B timetz_window_native.py > actual.json
+          cmp actual.json timetz-window-${{ matrix.capture }}-observed.json
