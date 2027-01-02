@@ -179,3 +179,7 @@ assignment-demo/*.pyz binary
 
 square-assignment-demo/*.json -text
 square-assignment-*-observed.json -text
+
+square-csv-demo/*.csv -text
+square-csv-demo/*.json -text
+square-csv-demo/*.pyz binary

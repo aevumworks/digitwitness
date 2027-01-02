@@ -144,3 +144,5 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 [Task assignment certificate](ASSIGNMENT-CERTIFICATE.md) · maximize completed eligible tasks, then minimize exact cost; verify delivered assignments independently.
 
 [Exact square assignment centering](SQUARE-ASSIGNMENT-EXACT.md) verifies native float-based solver candidates against exact original integer costs.
+
+[Portable exact CSV assignment](SQUARE-ASSIGNMENT-CSV.md) · 10 KB no-install producer, certificate, and delivered CSV acceptance.
