@@ -1,7 +1,7 @@
 name: Native mixed numeric join identity
 on:
   push:
-    paths: ['mixed_numeric_join*.py','mixed-numeric-join-*-observed.json','test_mixed_numeric_join.py','.github/workflows/mixed-numeric-join-native.yml']
+    paths: ['mixed_numeric_join*.py','mixed-numeric-join-*-observed.json','test_mixed_numeric_join.py','test_mixed_numeric_join_stage.py','.github/workflows/mixed-numeric-join-native.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +20,6 @@ jobs:
       - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_mixed_numeric_join
+      - run: python -S -B -m unittest test_mixed_numeric_join test_mixed_numeric_join_stage
       - run: python -m pip install numpy==2.3.5 pandas==${{ matrix.version }}
       - run: python -B mixed_numeric_join_native.py > fresh.json && diff -u mixed-numeric-join-${{ matrix.tag }}-observed.json fresh.json

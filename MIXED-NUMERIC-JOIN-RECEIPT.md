@@ -54,3 +54,41 @@ The native replay and 600 seeded independent exact-pair test cases exercise
 duplicates, unmatched rows and both join kinds; the boundary tests also
 cover signed zero, a subnormal, fractional/nonfinite keys and incorrect
 source pins. All files are read-only.
+
+## Produce a checked pair file, instead of only reviewing an existing output
+
+For an independently pinned typed plan, the local stage command produces a
+new JSON source-pair file without pandas:
+
+```sh
+python -S -B mixed_numeric_join_stage.py approved.json new-pairs.json --plan-sha256 APPROVED_DIGEST
+python -I -S mixed_numeric_join.py approved.json new-pairs.json --plan-sha256 APPROVED_DIGEST
+```
+
+The producer validates each entire side, then uses integer-key buckets. A
+finite nonintegral binary64 value cannot equal an integer; an integral
+binary64 is converted to its exact integer only if it is in the int64 range.
+The independently implemented rational-key receipt reads back the staged
+file; only a matching result is published by an exclusive same-filesystem
+hard link. The source is rechecked and existing destinations never replaced.
+Use controlled input/output paths and a filesystem supporting hard links;
+this is not a protection against concurrent adversarial modification.
+
+600 additional seeded comparisons against the rational implementation cover
+duplicate keys, nonintegral values, signed zero, subnormal numbers and
+signed-int64 limits. Actual file controls cover refusal of existing output,
+wrong pin, pair limits and a refused delivery receipt.
+
+One local Python 3.12.16 run generated 124,999 pairs from 100,000 fictional
+rows on each side. Over five alternated in-process trials, median generation
+was 0.811 seconds with rational keys versus 0.456 seconds with integral
+buckets (about 1.78x for generation alone); both byte hashes were
+`4dfac6244bbc0e2ce3774da3802c5f236b413ab9ea7c0920b278e4438de3d7ac`.
+The actual staged output separately matched the independent read-only
+receipt. Timing excludes serialization and independent verification and is
+not an end-to-end or general hardware speedup guarantee.
+
+```sh
+python -S -B mixed_numeric_join_benchmark.py
+python -S -B -m unittest test_mixed_numeric_join_stage
+```
