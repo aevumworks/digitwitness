@@ -30,6 +30,7 @@ Try the small offline data kit with `python -S -B try_data_kit.py`: a real captu
 | Problem | Run from the repository | Apply to your data |
 | --- | --- | --- |
 | Joined totals match globally but belong to the wrong group | `python -S -B -m unittest test_keyed_join_aggregate_receipt` | [Join aggregate receipt](KEYED-JOIN-AGGREGATE-RECEIPT.md) |
+| Mixed integer/float join keys match the wrong source row | `python -S -B -m unittest test_mixed_numeric_join` | [Exact mixed numeric join receipt](MIXED-NUMERIC-JOIN-RECEIPT.md) |
 | A scalar left-join SUM fails despite valid integer inputs | `python -S -B -m unittest test_scalar_join_sum_receipt` | [Exact scalar SUM](SCALAR-JOIN-SUM-RECEIPT.md) |
 | SQL filter simplification preserves count but changes selected IDs | `python -S -B try_predicate_filter.py` | [Predicate filter receipt](PREDICATE-FILTER-RECEIPT.md) |
 | The same returned enum label belongs to a different application domain | `python -S -B -m unittest test_enum_domain_receipt` | [Enum domain receipt](ENUM-DOMAIN-RECEIPT.md) |

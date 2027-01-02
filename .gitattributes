@@ -190,3 +190,5 @@ sqlite-fts-rebuild-*-observed.json -text
 
 fts-kit-demo/*.pyz binary
 fts-kit-demo/*.db binary
+
+/mixed-numeric-join-*-observed.json -text

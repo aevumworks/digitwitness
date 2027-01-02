@@ -1,0 +1,731 @@
+{
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "calls": 72,
+  "native_mismatches": 48,
+  "extra": 352,
+  "missing": 96,
+  "control_pass": 72,
+  "results": [
+    {
+      "base": 1048576,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": -1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": -1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": -1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": 1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": 1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 1048576,
+      "sign": 1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": -1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": -1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": -1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": 1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": 1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 4503599627370496,
+      "sign": 1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": true,
+      "missing": 0,
+      "extra": 0,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 0,
+      "extra": 1,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": -1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 1,
+      "extra": 1,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 0,
+      "extra": 1,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": -1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 1,
+      "extra": 1,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 0,
+      "extra": 2,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": -1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 1,
+      "extra": 2,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 0,
+      "extra": 1,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": 1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 1,
+      "extra": 1,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 0,
+      "extra": 1,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": 1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 1,
+      "extra": 1,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 0,
+      "extra": 2,
+      "controls_pass": true
+    },
+    {
+      "base": 9007199254740992,
+      "sign": 1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 1,
+      "extra": 2,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 0,
+      "extra": 3,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": -1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 3,
+      "extra": 3,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 0,
+      "extra": 3,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": -1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 3,
+      "extra": 3,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 0,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": -1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 3,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 0,
+      "extra": 3,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": 1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 3,
+      "extra": 3,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 0,
+      "extra": 3,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": 1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 3,
+      "extra": 3,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 0,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 18014398509481984,
+      "sign": 1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 3,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 0,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": -1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 6,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 0,
+      "extra": 12,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": -1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 6,
+      "extra": 12,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 0,
+      "extra": 18,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": -1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 6,
+      "extra": 18,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 0,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": 1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 6,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 0,
+      "extra": 12,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": 1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 6,
+      "extra": 12,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 0,
+      "extra": 18,
+      "controls_pass": true
+    },
+    {
+      "base": 1152921504606846976,
+      "sign": 1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 6,
+      "extra": 18,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 0,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": -1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 6,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 0,
+      "extra": 12,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": -1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 6,
+      "extra": 12,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": -1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 0,
+      "extra": 18,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": -1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 6,
+      "extra": 18,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 0,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": 1,
+      "how": "left",
+      "rhs": 1,
+      "accepted": false,
+      "missing": 6,
+      "extra": 6,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 0,
+      "extra": 12,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": 1,
+      "how": "left",
+      "rhs": 2,
+      "accepted": false,
+      "missing": 6,
+      "extra": 12,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": 1,
+      "how": "inner",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 0,
+      "extra": 18,
+      "controls_pass": true
+    },
+    {
+      "base": 4611686018427387904,
+      "sign": 1,
+      "how": "left",
+      "rhs": 3,
+      "accepted": false,
+      "missing": 6,
+      "extra": 18,
+      "controls_pass": true
+    }
+  ]
+}
