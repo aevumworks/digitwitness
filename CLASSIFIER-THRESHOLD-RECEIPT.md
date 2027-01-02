@@ -66,3 +66,39 @@ repeated scan checks; one local measurement was 0.00881 s versus 1.354 s
 `e74f94d5d44c3d9ac31e67d68dfae56b95b5eb6400937095f8b8078f71e94ac7`.
 This compares these two local algorithms on one input, not sklearn speed
 or a universal performance result. It does not select a policy or train a model.
+
+## Check actual threshold CSV delivery
+
+For an independent, complete **unweighted** operating-point roster, use
+a score file with header `score,label` and exact signed integer decimal
+values. The actual threshold file must have header `threshold,fp,tp`,
+with finite thresholds in descending distinct order and integer counts.
+Select the required format explicitly: `finite` (no infinity sentinel)
+or `with-infinity` (the first row must be +inf,0,0).
+
+```sh
+python -S -B classifier_threshold_csv.py scores.csv APPROVED_SHA256 thresholds.csv --roster finite
+```
+
+This checks every expected cutoff, order, count, missing and extra rows,
+not just the reported subset. It reads source and delivered CSV without
+modification. No binary64 conversion, fractional scores, weighted rates
+or threshold selection policy. For JSON or incomplete operating-point
+subsets, use the original receipt above.
+
+The actual sklearn `confusion_matrix_at_thresholds` native function in
+versions 1.9.1 and 1.10.0 preserves the tested integer thresholds.
+Each wrote 24 actual score/threshold CSV pairs covering ties and large
+signed integer values (342 finite rows per version). All 48 native
+deliveries passed the independent sweep-based receipt. A further 192
+real file comparisons rejected a missing row, reversed order, changed
+threshold despite unchanged counts, or changed count despite unchanged thresholds. This is a
+tested alternative for the specific unweighted integer use case,
+not proof of every sklearn scoring path.
+
+```sh
+python -S -B -m unittest test_classifier_threshold_csv
+python -B classifier_threshold_csv_native.py
+```
+
+Native captures: `classifier-threshold-csv-191.json`, `classifier-threshold-csv-110.json`.
