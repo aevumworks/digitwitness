@@ -1,0 +1,23 @@
+name: Native nullable integer addition qualification
+on:
+  push:
+    paths: ['nullable_add*.py','nullable-add-*.json','test_nullable_add_receipt.py','.github/workflows/nullable-add-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pandas:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {version: '2.2.3', tag: '223'}
+          - {version: '3.1.2', tag: '312'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==${{ matrix.version }}
+      - run: python nullable_add_native.py > fresh.json && diff -u nullable-add-${{ matrix.tag }}-observed.json fresh.json
+      - run: python -m unittest test_nullable_add_receipt
