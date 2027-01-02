@@ -1,0 +1,26 @@
+name: Native integer max-flow certificate qualification
+on:
+  push:
+    paths: ['maxflow*.py','maxflow-*.json','maxflow-demo/**','test_maxflow_certificate.py','.github/workflows/maxflow-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {version: '3.6.1', tag: '361'}
+          - {version: '3.7', tag: '370'}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install networkx==${{ matrix.version }}
+      - run: python maxflow_native.py > fresh.json
+      - run: python -S -m unittest test_maxflow_certificate
+      - run: python -c "import json; x=json.load(open('fresh.json')); y=json.load(open('maxflow-${{ matrix.tag }}-observed.json')); assert len(x['observations'])==len(y['observations'])==60; assert all(a['case']==b['case'] and a['algorithm']==b['algorithm'] and a['oracle']==b['oracle'] and a['report']['accepted'] for a,b in zip(x['observations'],y['observations']))"
