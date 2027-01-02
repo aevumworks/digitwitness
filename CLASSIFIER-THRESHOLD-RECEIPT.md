@@ -40,3 +40,29 @@ Exit 0 matches, 1 differs, 2 evidence unavailable. Inputs stay unchanged.
 Native captures record actual returned integer-valued threshold and count
 rows, discrepancy positions and explicit integer controls. The CLI uses
 standard Python only; native replay requires the versioned scientific stack.
+
+## Generate all exact integer operating points
+
+For the unweighted binary signed-int64 scope, the standalone sweep
+aggregates tied scores before emitting exact FP/TP counts at every distinct
+threshold, plus an initial positive-infinity row. It uses one count
+aggregation and one descending sort, rather than rescanning all
+observations per cutoff. The resulting JSON can be fed directly to the
+independent receipt above.
+
+```sh
+python -S -B classifier_threshold_sweep.py approved.json APPROVED_SHA256 > curve.json
+python -S -B classifier_threshold_receipt.py approved.json APPROVED_SHA256 curve.json
+python -S -B -m unittest test_classifier_threshold_sweep
+python -S -B classifier_threshold_sweep_benchmark.py
+```
+
+The generator emits denominators and exact integer counts, not floating-point
+rates or thresholds. 200 seeded independent oracle comparisons across
+signed values, ties and large integers passed. A 2,000-observation case
+with 2,001 distinct operating points produced exactly the same rows as
+repeated scan checks; one local measurement was 0.00881 s versus 1.354 s
+(~154x) with output SHA-256
+`e74f94d5d44c3d9ac31e67d68dfae56b95b5eb6400937095f8b8078f71e94ac7`.
+This compares these two local algorithms on one input, not sklearn speed
+or a universal performance result. It does not select a policy or train a model.
