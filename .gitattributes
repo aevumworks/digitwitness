@@ -176,3 +176,6 @@ predicate-filter-demo.json -text
 assignment-demo/*.json -text
 assignment-*-observed.json -text
 assignment-demo/*.pyz binary
+
+square-assignment-demo/*.json -text
+square-assignment-*-observed.json -text

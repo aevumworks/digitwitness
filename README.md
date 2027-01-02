@@ -142,3 +142,5 @@ expected integer totals by stable left-row ID. Two actual pandas versions,
 [Snapshot-stage receipt](SNAPSHOT-STAGE-RECEIPT.md) compares actual delivered integer/null rows against independent simultaneous expressions; two native Polars versions show overwritten-input behavior.
 
 [Task assignment certificate](ASSIGNMENT-CERTIFICATE.md) · maximize completed eligible tasks, then minimize exact cost; verify delivered assignments independently.
+
+[Exact square assignment centering](SQUARE-ASSIGNMENT-EXACT.md) verifies native float-based solver candidates against exact original integer costs.
