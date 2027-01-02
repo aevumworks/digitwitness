@@ -1,9 +1,9 @@
 name: Native pandas extended-year index
 on:
   push:
-    paths: ['extended_year*.py','test_extended_year_index.py','extended-year-*-observed.json','EXTENDED-YEAR-INDEX.md','.github/workflows/extended-year-native.yml']
+    paths: ['extended_year*.py','test_extended_year_index.py','test_extended_year_parquet.py','extended-year-*-observed.json','EXTENDED-YEAR-INDEX.md','EXTENDED-YEAR-PARQUET.md','.github/workflows/extended-year-native.yml']
   pull_request:
-    paths: ['extended_year*.py','test_extended_year_index.py','extended-year-*-observed.json','EXTENDED-YEAR-INDEX.md','.github/workflows/extended-year-native.yml']
+    paths: ['extended_year*.py','test_extended_year_index.py','test_extended_year_parquet.py','extended-year-*-observed.json','EXTENDED-YEAR-INDEX.md','EXTENDED-YEAR-PARQUET.md','.github/workflows/extended-year-native.yml']
 permissions:
   contents: read
 jobs:
@@ -13,8 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {pandas: '2.2.3', numpy: '2.3.5', report: '223'}
-          - {pandas: '3.0.6', numpy: '2.5.4', report: '306'}
+          - {pandas: '2.2.3', numpy: '2.3.5', arrow: '25.0.1', report: '223'}
+          - {pandas: '3.0.6', numpy: '2.5.4', arrow: '27.0.0', report: '306'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,8 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_extended_year_index -v
-      - run: python -m pip install pandas==${{ matrix.pandas }} numpy==${{ matrix.numpy }}
+      - run: python -S -B -m unittest test_extended_year_index test_extended_year_parquet -v
+      - run: python -m pip install pandas==${{ matrix.pandas }} numpy==${{ matrix.numpy }} pyarrow==${{ matrix.arrow }}
       - run: |
           python -B extended_year_native.py > actual.json
           python -c "import json; assert json.load(open('actual.json'))==json.load(open('extended-year-${{ matrix.report }}-observed.json'))"
+      - run: |
+          python -B extended_year_parquet_native.py > actual-parquet.json
+          python -c "import json; assert json.load(open('actual-parquet.json'))==json.load(open('extended-year-parquet-${{ matrix.report }}-observed.json'))"

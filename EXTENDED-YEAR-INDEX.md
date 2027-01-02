@@ -28,6 +28,8 @@ through 100000, one million rows maximum, integer offset minutes within
 DST, leap seconds, nanosecond precision, parsing arbitrary date strings,
 or recovery of a date once its source is lost.
 
+[Verify an actual Parquet delivery](EXTENDED-YEAR-PARQUET.md), including row identity, physical UTC ticks and fixed-offset metadata.
+
 ## Actual library experiment
 
 Nine civil dates per offset (including leap days and boundary-crossing
