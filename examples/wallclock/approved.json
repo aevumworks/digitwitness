@@ -1,0 +1,17 @@
+[
+  {
+    "id": "Asia/Kathmandu:2024-12-31T23:59:59Z",
+    "utc": "2024-12-31T23:59:59Z",
+    "offset_minutes": 345
+  },
+  {
+    "id": "America/New_York:2024-11-03T05:30:00Z",
+    "utc": "2024-11-03T05:30:00Z",
+    "offset_minutes": -240
+  },
+  {
+    "id": "America/New_York:2024-11-03T06:30:00Z",
+    "utc": "2024-11-03T06:30:00Z",
+    "offset_minutes": -300
+  }
+]

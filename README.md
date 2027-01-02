@@ -1,5 +1,7 @@
 # DigitWitness
 
+[Wall-clock label acceptance](WALLCLOCK-RECEIPT.md): native DuckDB timestamps can preserve the instant while rendering the wrong requested local zone.
+
 **Find where a number, identity or row first changed, even when a report looks right.**
 
 An offline collection of small, independently reproducible data-delivery checks. Use it to compare an approved original against a receiver's actual output instead of trusting row counts, successful exports or matching screenshots.

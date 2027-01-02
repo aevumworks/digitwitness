@@ -1,0 +1,37 @@
+name: Native DuckDB wall-clock label acceptance
+on:
+  push:
+    paths: ['wallclock_receipt.py','wallclock_native.py','test_wallclock_receipt.py','wallclock-*-observed.json','WALLCLOCK-RECEIPT.md','examples/wallclock/**','.github/workflows/wallclock-native.yml']
+  pull_request:
+    paths: ['wallclock_receipt.py','wallclock_native.py','test_wallclock_receipt.py','wallclock-*-observed.json','WALLCLOCK-RECEIPT.md','examples/wallclock/**','.github/workflows/wallclock-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.5.6'
+            capture: 'd15'
+          - version: '2.0.1'
+            capture: 'd20'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_wallclock_receipt -v
+      - run: python -m pip install duckdb==${{ matrix.version }}
+      - run: |
+          python -B wallclock_native.py > actual.json
+          cmp actual.json wallclock-${{ matrix.capture }}-observed.json
+      - run: |
+          pin=88257dd3fd077c2355d380c183f46ff1ea4dae61f07102ceb88454c4cacb7db3
+          python -S -B wallclock_receipt.py examples/wallclock/approved.json examples/wallclock/data-first.json --require-approved-sha256 "$pin"
+          code=0
+          python -S -B wallclock_receipt.py examples/wallclock/approved.json examples/wallclock/format-first.json --require-approved-sha256 "$pin" || code=$?
+          test "$code" = 1
